@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rasika Theme Gallery</title>
+<link rel="stylesheet" href="../../css/rasika.css">
+<!-- Layout only: no colour, radius, shadow or font is declared here; all of it comes from rasika.css. -->
+<style>
+  main { max-width: calc(var(--rasika-space-16) * 14); margin: 0 auto; padding: var(--rasika-space-8); }
+  section { margin-block: var(--rasika-space-12); }
+  header, .row { display: flex; gap: var(--rasika-space-4); align-items: center; flex-wrap: wrap; }
+  header { justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: var(--rasika-space-3); }
+  .brand img { width: var(--rasika-space-12); display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--rasika-space-16) * 2), 1fr)); gap: var(--rasika-space-4); }
+  figure { margin: 0; display: grid; gap: var(--rasika-space-2); justify-items: center; }
+  .scroll { overflow-x: auto; }
+  .rk-table { border-collapse: collapse; width: 100%; }
+  .rk-table td, .rk-table th { padding: var(--rasika-space-2) var(--rasika-space-3); text-align: left; vertical-align: middle; border-bottom: var(--rasika-border-width) solid var(--rasika-semantic-border); }
+  .chip { display: inline-block; width: var(--rasika-space-4); height: var(--rasika-space-4); vertical-align: middle; }
+  .clear { padding: calc(var(--rasika-space-12) / 4); display: inline-block; border: var(--rasika-border-width) dashed var(--rasika-semantic-border); }
+  .clear img { width: var(--rasika-space-12); display: block; }
+  h1, h2 { font-family: var(--rasika-type-heading-family); font-weight: var(--rasika-type-heading-weight); margin: 0 0 var(--rasika-space-4); }
+  h1 { font-size: var(--rasika-type-display-size); line-height: 1.05; }
+  h2 { font-size: var(--rasika-type-heading-size); line-height: 1.15; }
+  .rk-code-block { overflow-x: auto; margin: 0; }
+  svg { width: var(--rasika-space-6); height: var(--rasika-space-6); }
+</style>
+</head>
+<body>
+<!--@sprite-->
+<main>
+  <header>
+    <div class="brand"><img src="../../assets/mark/rasika-mark.png" alt="Rasika mark"><span class="rk-type-heading">Rasika</span></div>
+    <button class="rk-button" id="switch" aria-pressed="false">Switch to light</button>
+  </header>
+
+  <section id="brand">
+    <h1>Haskell, savoured.</h1>
+    <p class="rk-type-body">A design language, not a UI kit. Tokens answer “how should this look?”; the application answers “what does this do?”.</p>
+    <div class="row">
+      <span class="clear"><img src="../../assets/mark/rasika-mark.png" alt="Mark with a quarter-width clear space"></span>
+      <span class="rk-type-caption">Clear space: 25% of the mark’s width on every side. Minimum 20px (lockup 24px).</span>
+    </div>
+  </section>
+
+  <section id="colours"><h2>Colour</h2>
+<!--@colours-->
+  </section>
+
+  <section id="semantics"><h2>Semantics</h2>
+    <p class="rk-type-body">Violet means do this. Saffron means you are here. Chili means fix this. Cardamom means it worked.</p>
+<!--@semantics-->
+  </section>
+
+  <section id="typography"><h2>Typography</h2>
+<!--@types-->
+  </section>
+
+  <section id="icons"><h2>Icons</h2>
+<!--@icons-->
+  </section>
+
+  <section id="components"><h2>Components</h2>
+    <p class="rk-type-body">Every component in every state, generated from one visual contract.</p>
+<!--@components-->
+  </section>
+
+  <section id="syntax"><h2>Haskell syntax</h2>
+<!--@syntax-->
+  </section>
+
+  <section id="diagnostics"><h2>Diagnostics</h2>
+<!--@diagnostics-->
+  </section>
+
+  <section id="accessibility"><h2>Accessibility</h2>
+<!--@contrast-->
+  </section>
+</main>
+<script>
+  // Behaviour belongs to the application: the theme only exposes data-theme.
+  const b = document.getElementById('switch'), r = document.documentElement;
+  b.addEventListener('click', () => {
+    const light = r.dataset.theme !== 'light';
+    r.dataset.theme = light ? 'light' : 'dark';
+    b.setAttribute('aria-pressed', String(light));
+    b.textContent = light ? 'Switch to dark' : 'Switch to light';
+  });
+</script>
+</body>
+</html>

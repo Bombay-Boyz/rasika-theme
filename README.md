@@ -1,0 +1,78 @@
+# rasika-theme 0.1.0 — Phase 1
+
+*Haskell, savoured.* A design **language**, not a UI kit: one typed canon, thin adapters. Phase 1 consumers: the
+Rasika Haskell editor (Haskell API + ANSI) and the Rasika Haskell website (CSS).
+
+> The theme answers "how should this look?" The application answers "what does this do?"
+
+## Quick start
+
+```sh
+unzip rasika-theme.zip && cd rasika-theme
+./run-terminal.sh          # or ./run-terminal.sh light   (needs GHC >= 9.4, cabal)
+./run-website.sh           # then open http://localhost:8000/examples/website/index.html
+cabal test                 # needs hspec + QuickCheck (cabal fetches them)
+```
+
+## Architecture
+
+```
+Brand (12+2 swatches × 2 modes)        Rasika.Core.Brand      only file with colour literals
+   │  meaning :: Meaning -> Swatch     Rasika.Core.Meaning    the semantic grammar (mode-independent)
+   ▼
+Domain canon: Scale · Typography · Syntax · Icon · Mark · Diagnostic · Component (derived visual contracts)
+   │
+   ▼  flatten                          Rasika.Core.Canon      ONE manifest of Entry{name,value,provenance}
+Adapters (pure, total)                 Json · Css · Ansi · Svg · Markdown · Html
+   │
+   ▼  Rasika.Build.artifacts           pure path ↦ contents; app/Generate.hs only writes / --check
+tokens/*.json  themes/*.json  css/*.css  assets/icons/*.svg  docs/generated/*  examples/website/index.html
+```
+
+Dependency direction is acyclic and points at the core; adapters import the core, never the reverse.
+
+**Extension discipline (0.2).** Closed sums (compiler-guided): `Swatch`, `Meaning`, `Syntax`, `Component`, `State`,
+`Icon`, `Severity`, `Role`. Adding a case is a compile error at every site that must learn it. The one open axis is
+*adapters*: a Phase 2 target is a function `[Entry] -> [(FilePath, String)]`, added to `Rasika.Build`.
+
+## Use it
+
+Editor (Haskell): `import qualified Rasika as R` → `R.colour R.dark R.Error`, `R.syntaxStyle R.HsHole`,
+`Rasika.Adapter.Ansi.render term theme style text`. See `examples/editor/Main.hs` (no RGB literals).
+Website: `<link rel="stylesheet" href="css/rasika.css">`, set `data-theme="dark|light"` (default: OS preference) and
+`data-density="compact"`. Use `var(--rasika-semantic-*)`; use generated classes `.rk-button`, `.hs-keyword`, …
+Component states bind to `:hover`, `:focus-visible`, `[aria-selected]`, `[aria-current]`, `[aria-invalid]`,
+`:disabled`, or `data-state="…"`.
+
+Build and verify: `cabal run rasika-generate` (writes) · `cabal run rasika-generate -- --check` · `cabal test`.
+
+## Overrides
+
+Safe: density (`withDensity`, `data-density`), layout, component dimensions, *new* application semantic roles.
+Brand-breaking, and **unrepresentable** in `Theme` (no field exists): changing saffron or violet's meaning, replacing
+Fraunces, adding gradients or shadows, leaving the 4px grid, recolouring the mark. CSS consumers can still write
+bad CSS; the generated stylesheet never does, and `test` greps it for `box-shadow` / `gradient`.
+
+## Mark
+
+`assets/mark/rasika-mark.png` is the supplied brush asset, extracted from the PDF (image + soft mask → RGBA) and
+used unmodified. Minimum 20px (lockup 24px); clear space 25% of width on every side.
+
+## Versioning
+
+PVP/SemVer. Public surface: `Rasika`, the generated `--rasika-*` variables, and `tokens/*.json`. Anything else
+(`Rasika.Core.*` internals included) may change in a minor release. Breaking changes to token names bump MAJOR.
+
+## Phase 2
+
+Add `Rasika.Adapter.X :: [Entry] -> [(FilePath,String)]` and one line in `Rasika.Build.artifacts`. No core change.
+
+## Deviations from the Engineering Standard (ADR, 5.9)
+
+| Rule | Status | Why |
+|---|---|---|
+| 5.6 criterion benchmarks | not done | generators are one-shot build steps, not per-request paths; revisit if used at runtime |
+| 5.1/5.3 hlint, weeder, ormolu in CI | not run here | tools unavailable offline; `-Wall -Werror` + unused-* flags are enforced by the compiler |
+| 2.15 dedicated error module | partial | the only failures are I/O in `app/Generate.hs` (`GenerateError`, closed, path-bearing); the core has no failure paths — it is total |
+| 5.7 prior-art bug log | not done | no third-party parser/renderer is implemented; the nearest class (hand-built JSON escaping) is covered by `esc` and generated-file equality tests |
+| 2.12 freeze file | not done | only GHC boot packages + hspec/QuickCheck; add `cabal.project.freeze` on first online build |

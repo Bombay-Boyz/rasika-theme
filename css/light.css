@@ -1,0 +1,43 @@
+/* Generated from the Rasika canon (Rasika.Core.Canon). Do not edit. */
+:root {
+  color-scheme: light;
+  --rasika-color-ink: #F8F5FC;
+  --rasika-color-surface: #FFFFFF;
+  --rasika-color-raised: #EFE9F7;
+  --rasika-color-line: #DDD3EC;
+  --rasika-color-text: #231A33;
+  --rasika-color-muted: #6B5F82;
+  --rasika-color-violet: #6A44B8;
+  --rasika-color-saffron: #F4B03E;
+  --rasika-color-saffron-ink: #A85F00;
+  --rasika-color-cardamom: #2F8A5B;
+  --rasika-color-cardamom-ink: #2A7D52;
+  --rasika-color-chili: #C93A45;
+  --rasika-color-indigo: #2563B0;
+  --rasika-color-lotus: #B93D74;
+  --rasika-color-bg: var(--rasika-color-ink);
+  --rasika-semantic-foreground: var(--rasika-color-text);
+  --rasika-semantic-subtle: var(--rasika-color-muted);
+  --rasika-semantic-border: var(--rasika-color-line);
+  --rasika-semantic-action: var(--rasika-color-violet);
+  --rasika-semantic-focus: var(--rasika-color-violet);
+  --rasika-semantic-current: var(--rasika-color-saffron-ink);
+  --rasika-semantic-success: var(--rasika-color-cardamom-ink);
+  --rasika-semantic-warning: var(--rasika-color-saffron-ink);
+  --rasika-semantic-error: var(--rasika-color-chili);
+  --rasika-semantic-info: var(--rasika-color-indigo);
+  --rasika-semantic-link: var(--rasika-color-indigo);
+  --rasika-semantic-hole: var(--rasika-color-chili);
+  --rasika-semantic-type: var(--rasika-color-violet);
+  --rasika-semantic-constructor: var(--rasika-color-violet);
+  --rasika-semantic-function: var(--rasika-color-indigo);
+  --rasika-semantic-keyword: var(--rasika-color-saffron-ink);
+  --rasika-semantic-literal: var(--rasika-color-cardamom-ink);
+  --rasika-semantic-number: var(--rasika-color-lotus);
+  --rasika-semantic-pragma: var(--rasika-color-lotus);
+  --rasika-semantic-comment: var(--rasika-color-muted);
+  --rasika-semantic-canvas: var(--rasika-color-ink);
+  --rasika-semantic-surface: var(--rasika-color-surface);
+  --rasika-semantic-raised: var(--rasika-color-raised);
+  --rasika-border-colour: var(--rasika-semantic-border);
+}

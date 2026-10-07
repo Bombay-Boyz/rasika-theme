@@ -1,0 +1,72 @@
+{
+  "balance": {
+    "surfaces": {
+      "$value": 60,
+      "$provenance": "specified",
+      "$description": "PDF p.4: surfaces 60, text 25, violet remainder."
+    },
+    "text": {
+      "$value": 25,
+      "$provenance": "specified",
+      "$description": "PDF p.4: surfaces 60, text 25, violet remainder."
+    },
+    "violet": {
+      "$value": 15,
+      "$provenance": "specified",
+      "$description": "PDF p.4: surfaces 60, text 25, violet remainder."
+    }
+  },
+  "density": {
+    "compact": {
+      "pad-x": {
+        "$value": "8px",
+        "$provenance": "inferred",
+        "$description": "Control padding; the one sanctioned override axis."
+      },
+      "pad-y": {
+        "$value": "4px",
+        "$provenance": "inferred",
+        "$description": "Control padding; the one sanctioned override axis."
+      }
+    },
+    "cozy": {
+      "pad-x": {
+        "$value": "12px",
+        "$provenance": "inferred",
+        "$description": "Control padding; the one sanctioned override axis."
+      },
+      "pad-y": {
+        "$value": "8px",
+        "$provenance": "inferred",
+        "$description": "Control padding; the one sanctioned override axis."
+      }
+    }
+  },
+  "mark": {
+    "asset": {
+      "$value": "assets/mark/rasika-mark.png",
+      "$provenance": "specified",
+      "$description": "The supplied brush artwork, used unmodified."
+    },
+    "clear-space": {
+      "$value": 25,
+      "$provenance": "specified",
+      "$description": "PDF p.2: a quarter of the mark's width, every side (percent)."
+    },
+    "lockup-min-width": {
+      "$value": "24px",
+      "$provenance": "specified",
+      "$description": "PDF p.2."
+    },
+    "min-width": {
+      "$value": "20px",
+      "$provenance": "specified",
+      "$description": "PDF p.2."
+    },
+    "wordmark-tracking": {
+      "$value": "-0.02em",
+      "$provenance": "inferred",
+      "$description": "PDF says 'tight tracking' without a value."
+    }
+  }
+}

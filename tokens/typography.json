@@ -1,0 +1,180 @@
+{
+  "type": {
+    "body": {
+      "family": {
+        "$value": "{type.family.figtree}",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "leading": {
+        "$value": "1.50",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "size": {
+        "$value": "14px",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "weight": {
+        "$value": 400,
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      }
+    },
+    "caption": {
+      "family": {
+        "$value": "{type.family.figtree}",
+        "$provenance": "inferred",
+        "$description": "Derived conservatively from the PDF scale."
+      },
+      "leading": {
+        "$value": "1.50",
+        "$provenance": "inferred",
+        "$description": "Derived conservatively from the PDF scale."
+      },
+      "size": {
+        "$value": "12px",
+        "$provenance": "inferred",
+        "$description": "Derived conservatively from the PDF scale."
+      },
+      "weight": {
+        "$value": 400,
+        "$provenance": "inferred",
+        "$description": "Derived conservatively from the PDF scale."
+      }
+    },
+    "code": {
+      "family": {
+        "$value": "{type.family.jet-brains-mono}",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "leading": {
+        "$value": "1.75",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "ligatures": {
+        "$value": "on",
+        "$provenance": "specified",
+        "$description": "PDF p.6: ligatures on."
+      },
+      "size": {
+        "$value": "13px",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "weight": {
+        "$value": 400,
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      }
+    },
+    "display": {
+      "family": {
+        "$value": "{type.family.fraunces}",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "leading": {
+        "$value": "1.05",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "size": {
+        "$value": "56px",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "weight": {
+        "$value": 600,
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      }
+    },
+    "family": {
+      "figtree": {
+        "$value": ["Figtree", "system-ui", "sans-serif"],
+        "$provenance": "specified",
+        "$description": "PDF p.6."
+      },
+      "fraunces": {
+        "$value": ["Fraunces", "Georgia", "serif"],
+        "$provenance": "specified",
+        "$description": "PDF p.6."
+      },
+      "jet-brains-mono": {
+        "$value": ["JetBrains Mono", "ui-monospace", "monospace"],
+        "$provenance": "specified",
+        "$description": "PDF p.6."
+      }
+    },
+    "heading": {
+      "family": {
+        "$value": "{type.family.fraunces}",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "leading": {
+        "$value": "1.15",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "size": {
+        "$value": "32px",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "weight": {
+        "$value": 600,
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      }
+    },
+    "label": {
+      "family": {
+        "$value": "{type.family.figtree}",
+        "$provenance": "inferred",
+        "$description": "Derived conservatively from the PDF scale."
+      },
+      "leading": {
+        "$value": "1.30",
+        "$provenance": "inferred",
+        "$description": "Derived conservatively from the PDF scale."
+      },
+      "size": {
+        "$value": "14px",
+        "$provenance": "inferred",
+        "$description": "Derived conservatively from the PDF scale."
+      },
+      "weight": {
+        "$value": 500,
+        "$provenance": "inferred",
+        "$description": "Derived conservatively from the PDF scale."
+      }
+    },
+    "title": {
+      "family": {
+        "$value": "{type.family.figtree}",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "leading": {
+        "$value": "1.30",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "size": {
+        "$value": "18px",
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      },
+      "weight": {
+        "$value": 600,
+        "$provenance": "specified",
+        "$description": "PDF p.6-7 scale."
+      }
+    }
+  }
+}

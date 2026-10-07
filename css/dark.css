@@ -1,0 +1,43 @@
+/* Generated from the Rasika canon (Rasika.Core.Canon). Do not edit. */
+:root {
+  color-scheme: dark;
+  --rasika-color-ink: #17111F;
+  --rasika-color-surface: #1F1829;
+  --rasika-color-raised: #2A2138;
+  --rasika-color-line: #3A2F4D;
+  --rasika-color-text: #EDE7F5;
+  --rasika-color-muted: #9C90B3;
+  --rasika-color-violet: #9B7BE0;
+  --rasika-color-saffron: #F4B03E;
+  --rasika-color-saffron-ink: #F4B03E;
+  --rasika-color-cardamom: #7CC49A;
+  --rasika-color-cardamom-ink: #7CC49A;
+  --rasika-color-chili: #F0646E;
+  --rasika-color-indigo: #6FB1E8;
+  --rasika-color-lotus: #EE8FB5;
+  --rasika-color-bg: var(--rasika-color-ink);
+  --rasika-semantic-foreground: var(--rasika-color-text);
+  --rasika-semantic-subtle: var(--rasika-color-muted);
+  --rasika-semantic-border: var(--rasika-color-line);
+  --rasika-semantic-action: var(--rasika-color-violet);
+  --rasika-semantic-focus: var(--rasika-color-violet);
+  --rasika-semantic-current: var(--rasika-color-saffron-ink);
+  --rasika-semantic-success: var(--rasika-color-cardamom-ink);
+  --rasika-semantic-warning: var(--rasika-color-saffron-ink);
+  --rasika-semantic-error: var(--rasika-color-chili);
+  --rasika-semantic-info: var(--rasika-color-indigo);
+  --rasika-semantic-link: var(--rasika-color-indigo);
+  --rasika-semantic-hole: var(--rasika-color-chili);
+  --rasika-semantic-type: var(--rasika-color-violet);
+  --rasika-semantic-constructor: var(--rasika-color-violet);
+  --rasika-semantic-function: var(--rasika-color-indigo);
+  --rasika-semantic-keyword: var(--rasika-color-saffron-ink);
+  --rasika-semantic-literal: var(--rasika-color-cardamom-ink);
+  --rasika-semantic-number: var(--rasika-color-lotus);
+  --rasika-semantic-pragma: var(--rasika-color-lotus);
+  --rasika-semantic-comment: var(--rasika-color-muted);
+  --rasika-semantic-canvas: var(--rasika-color-ink);
+  --rasika-semantic-surface: var(--rasika-color-surface);
+  --rasika-semantic-raised: var(--rasika-color-raised);
+  --rasika-border-colour: var(--rasika-semantic-border);
+}

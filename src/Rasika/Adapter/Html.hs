@@ -1,0 +1,68 @@
+-- | HTML fragments for the gallery, rendered from the canon. They use ONLY generated classes and variables:
+-- the gallery proves the tokens are expressive enough, it does not restyle anything by hand.
+module Rasika.Adapter.Html (fragments) where
+
+import Data.Char (isSpace)
+import Data.List (intercalate)
+import Rasika.Adapter.Svg (iconSvg, sprite)
+import Rasika.Core.Brand (Mode (..), Swatch, swatch)
+import Rasika.Core.Colour (hex)
+import Rasika.Core.Component (Component, State)
+import Rasika.Core.Contrast
+import Rasika.Core.Diagnostic
+import Rasika.Core.Icon (catalogueHue)
+import Rasika.Core.Meaning (Meaning, meaning)
+import Rasika.Core.Token
+import Rasika.Core.Typography (Role)
+import Rasika.Showcase (sampleSource)
+import Rasika.Core.Syntax (Syntax)
+
+escape :: String -> String
+escape = concatMap (\c -> case c of '<' -> "&lt;"; '>' -> "&gt;"; '&' -> "&amp;"; _ -> [c])
+
+el :: String -> [(String, String)] -> String -> String
+el tag as body = "<" ++ tag ++ concat [" " ++ k ++ "=\"" ++ v ++ "\"" | (k, v) <- as] ++ ">" ++ body ++ "</" ++ tag ++ ">"
+
+table :: [String] -> [[String]] -> String
+table hs rs = el "table" [("class", "rk-table")] (el "tr" [] (concatMap (el "th" []) hs) ++ concatMap (el "tr" [] . concatMap (el "td" [])) rs)
+
+chip :: Mode -> Swatch -> String
+chip m s = el "span" [("class", "chip"), ("data-theme", if m == Dark then "dark" else "light"), ("style", "background: var(--rasika-color-" ++ slug s ++ ")")] "" ++ " " ++ el "code" [] (hex (swatch m s))
+
+colourTable :: String
+colourTable = table ["Token", "Dark", "Light", "Semantic roles"]
+  [ [el "code" [] ("color." ++ slug s), chip Dark s, chip Light s, unwords [slug m | m <- everything :: [Meaning], meaning m == s]] | s <- everything ]
+
+semanticTable :: String
+semanticTable = table ["Semantic token", "Colour"] [[el "code" [] ("semantic." ++ slug m), el "span" [("style", "color: var(--rasika-semantic-" ++ slug m ++ ")")] (slug (meaning m))] | m <- everything :: [Meaning]]
+
+iconGrid :: String
+iconGrid = el "div" [("class", "grid")] (concat [el "figure" [("style", "color: var(--rasika-color-" ++ slug (catalogueHue i) ++ ")")] (iconSvg i ++ el "figcaption" [("class", "rk-type-caption")] (slug i)) | i <- everything])
+
+componentMatrix :: String
+componentMatrix = el "div" [("class", "scroll")] (table ("Component" : map slug states) [slug c : [el "div" [("class", "rk-" ++ slug c), ("data-state", slug s)] "Aa" | s <- states] | c <- everything :: [Component]])
+  where states = everything :: [State]
+
+syntaxBlock :: String
+syntaxBlock = el "pre" [("class", "rk-code-block")] (el "code" [] (intercalate "\n" (map (concatMap tok) sampleSource)))
+  where tok (Nothing, x) = escape x
+        tok (Just s, x) = el "span" [("class", "hs-" ++ kebab (drop 2 (show (s :: Syntax))))] (escape x)
+
+diagnostics :: String
+diagnostics = concat [el "p" [("class", "rk-diagnostic"), ("data-state", st s)] (iconSvg (aIcon a) ++ " " ++ el "span" [("class", "diag-" ++ slug s)] (aLabel a)) | s <- everything :: [Severity], let a = appearance s]
+  where st s = case s of DError -> "error"; DWarning -> "warning"; DHole -> "error"; DInfo -> "info"; DSuccess -> "success"
+
+contrastHtml :: String
+contrastHtml = table ["Mode", "Foreground", "Background", "Use", "Ratio", "Required", "Result"]
+  [ [show (rMode r), slug (rFg r), slug (rBg r), slug (rUse r), show (fromIntegral (round (rRatio r * 100) :: Int) / 100 :: Double), show (required (rUse r)), if passes r then "PASS" else "FAIL (waived)"] | r <- audit ]
+
+typeSpecimens :: String
+typeSpecimens = concat [el "p" [("class", "rk-type-" ++ slug r)] (slug r) | r <- everything :: [Role]]
+
+-- | Marker name → fragment. The template places each with a line holding @<!--@name-->@.
+fragments :: String -> String
+fragments = unlines . concatMap expand . lines
+  where
+    expand l = maybe [l] (: []) (lookup (dropWhile isSpace l) table')
+    table' = [ ("<!--@colours-->", colourTable), ("<!--@semantics-->", semanticTable), ("<!--@icons-->", iconGrid), ("<!--@components-->", componentMatrix)
+             , ("<!--@syntax-->", syntaxBlock), ("<!--@diagnostics-->", diagnostics), ("<!--@contrast-->", contrastHtml), ("<!--@types-->", typeSpecimens), ("<!--@sprite-->", sprite) ]

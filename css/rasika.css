@@ -1,0 +1,2148 @@
+/* Generated from the Rasika canon (Rasika.Core.Canon). Do not edit. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap");
+
+:root {
+  --rasika-type-family-fraunces: Fraunces, Georgia, serif;
+  --rasika-type-family-figtree: Figtree, system-ui, sans-serif;
+  --rasika-type-family-jet-brains-mono: "JetBrains Mono", ui-monospace, monospace;
+  --rasika-type-display-family: var(--rasika-type-family-fraunces);
+  --rasika-type-display-weight: 600;
+  --rasika-type-display-size: 56px;
+  --rasika-type-display-leading: 1.05;
+  --rasika-type-heading-family: var(--rasika-type-family-fraunces);
+  --rasika-type-heading-weight: 600;
+  --rasika-type-heading-size: 32px;
+  --rasika-type-heading-leading: 1.15;
+  --rasika-type-title-family: var(--rasika-type-family-figtree);
+  --rasika-type-title-weight: 600;
+  --rasika-type-title-size: 18px;
+  --rasika-type-title-leading: 1.30;
+  --rasika-type-body-family: var(--rasika-type-family-figtree);
+  --rasika-type-body-weight: 400;
+  --rasika-type-body-size: 14px;
+  --rasika-type-body-leading: 1.50;
+  --rasika-type-label-family: var(--rasika-type-family-figtree);
+  --rasika-type-label-weight: 500;
+  --rasika-type-label-size: 14px;
+  --rasika-type-label-leading: 1.30;
+  --rasika-type-caption-family: var(--rasika-type-family-figtree);
+  --rasika-type-caption-weight: 400;
+  --rasika-type-caption-size: 12px;
+  --rasika-type-caption-leading: 1.50;
+  --rasika-type-code-family: var(--rasika-type-family-jet-brains-mono);
+  --rasika-type-code-weight: 400;
+  --rasika-type-code-size: 13px;
+  --rasika-type-code-leading: 1.75;
+  --rasika-type-code-ligatures: on;
+  --rasika-space-1: 4px;
+  --rasika-space-2: 8px;
+  --rasika-space-3: 12px;
+  --rasika-space-4: 16px;
+  --rasika-space-5: 20px;
+  --rasika-space-6: 24px;
+  --rasika-space-8: 32px;
+  --rasika-space-10: 40px;
+  --rasika-space-12: 48px;
+  --rasika-space-16: 64px;
+  --rasika-radius-flush: 0px;
+  --rasika-radius-small: 4px;
+  --rasika-radius-control: 6px;
+  --rasika-radius-panel: 12px;
+  --rasika-radius-dialog: 16px;
+  --rasika-border-width: 1px;
+  --rasika-elevation-shadow: none;
+  --rasika-focus-ring-width: 2px;
+  --rasika-focus-ring-offset: var(--rasika-space-1);
+  --rasika-icon-size: 24px;
+  --rasika-icon-stroke: 1.75;
+  --rasika-icon-linecap: round;
+  --rasika-icon-linejoin: round;
+  --rasika-motion-fast: 100ms;
+  --rasika-motion-normal: 160ms;
+  --rasika-motion-slow: 240ms;
+  --rasika-motion-easing: ease-out;
+  --rasika-balance-surfaces: 60;
+  --rasika-balance-text: 25;
+  --rasika-balance-violet: 15;
+  --rasika-mark-min-width: 20px;
+  --rasika-mark-lockup-min-width: 24px;
+  --rasika-mark-clear-space: 25;
+  --rasika-mark-wordmark-tracking: -0.02em;
+  --rasika-density-compact-pad-y: 4px;
+  --rasika-density-compact-pad-x: 8px;
+  --rasika-density-cozy-pad-y: 8px;
+  --rasika-density-cozy-pad-x: 12px;
+  --rasika-pad-y: var(--rasika-density-cozy-pad-y);
+  --rasika-pad-x: var(--rasika-density-cozy-pad-x);
+}
+
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --rasika-color-ink: #17111F;
+  --rasika-color-surface: #1F1829;
+  --rasika-color-raised: #2A2138;
+  --rasika-color-line: #3A2F4D;
+  --rasika-color-text: #EDE7F5;
+  --rasika-color-muted: #9C90B3;
+  --rasika-color-violet: #9B7BE0;
+  --rasika-color-saffron: #F4B03E;
+  --rasika-color-saffron-ink: #F4B03E;
+  --rasika-color-cardamom: #7CC49A;
+  --rasika-color-cardamom-ink: #7CC49A;
+  --rasika-color-chili: #F0646E;
+  --rasika-color-indigo: #6FB1E8;
+  --rasika-color-lotus: #EE8FB5;
+  --rasika-color-bg: var(--rasika-color-ink);
+  --rasika-semantic-foreground: var(--rasika-color-text);
+  --rasika-semantic-subtle: var(--rasika-color-muted);
+  --rasika-semantic-border: var(--rasika-color-line);
+  --rasika-semantic-action: var(--rasika-color-violet);
+  --rasika-semantic-focus: var(--rasika-color-violet);
+  --rasika-semantic-current: var(--rasika-color-saffron-ink);
+  --rasika-semantic-success: var(--rasika-color-cardamom-ink);
+  --rasika-semantic-warning: var(--rasika-color-saffron-ink);
+  --rasika-semantic-error: var(--rasika-color-chili);
+  --rasika-semantic-info: var(--rasika-color-indigo);
+  --rasika-semantic-link: var(--rasika-color-indigo);
+  --rasika-semantic-hole: var(--rasika-color-chili);
+  --rasika-semantic-type: var(--rasika-color-violet);
+  --rasika-semantic-constructor: var(--rasika-color-violet);
+  --rasika-semantic-function: var(--rasika-color-indigo);
+  --rasika-semantic-keyword: var(--rasika-color-saffron-ink);
+  --rasika-semantic-literal: var(--rasika-color-cardamom-ink);
+  --rasika-semantic-number: var(--rasika-color-lotus);
+  --rasika-semantic-pragma: var(--rasika-color-lotus);
+  --rasika-semantic-comment: var(--rasika-color-muted);
+  --rasika-semantic-canvas: var(--rasika-color-ink);
+  --rasika-semantic-surface: var(--rasika-color-surface);
+  --rasika-semantic-raised: var(--rasika-color-raised);
+  --rasika-border-colour: var(--rasika-semantic-border);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+  color-scheme: light;
+  --rasika-color-ink: #F8F5FC;
+  --rasika-color-surface: #FFFFFF;
+  --rasika-color-raised: #EFE9F7;
+  --rasika-color-line: #DDD3EC;
+  --rasika-color-text: #231A33;
+  --rasika-color-muted: #6B5F82;
+  --rasika-color-violet: #6A44B8;
+  --rasika-color-saffron: #F4B03E;
+  --rasika-color-saffron-ink: #A85F00;
+  --rasika-color-cardamom: #2F8A5B;
+  --rasika-color-cardamom-ink: #2A7D52;
+  --rasika-color-chili: #C93A45;
+  --rasika-color-indigo: #2563B0;
+  --rasika-color-lotus: #B93D74;
+  --rasika-color-bg: var(--rasika-color-ink);
+  --rasika-semantic-foreground: var(--rasika-color-text);
+  --rasika-semantic-subtle: var(--rasika-color-muted);
+  --rasika-semantic-border: var(--rasika-color-line);
+  --rasika-semantic-action: var(--rasika-color-violet);
+  --rasika-semantic-focus: var(--rasika-color-violet);
+  --rasika-semantic-current: var(--rasika-color-saffron-ink);
+  --rasika-semantic-success: var(--rasika-color-cardamom-ink);
+  --rasika-semantic-warning: var(--rasika-color-saffron-ink);
+  --rasika-semantic-error: var(--rasika-color-chili);
+  --rasika-semantic-info: var(--rasika-color-indigo);
+  --rasika-semantic-link: var(--rasika-color-indigo);
+  --rasika-semantic-hole: var(--rasika-color-chili);
+  --rasika-semantic-type: var(--rasika-color-violet);
+  --rasika-semantic-constructor: var(--rasika-color-violet);
+  --rasika-semantic-function: var(--rasika-color-indigo);
+  --rasika-semantic-keyword: var(--rasika-color-saffron-ink);
+  --rasika-semantic-literal: var(--rasika-color-cardamom-ink);
+  --rasika-semantic-number: var(--rasika-color-lotus);
+  --rasika-semantic-pragma: var(--rasika-color-lotus);
+  --rasika-semantic-comment: var(--rasika-color-muted);
+  --rasika-semantic-canvas: var(--rasika-color-ink);
+  --rasika-semantic-surface: var(--rasika-color-surface);
+  --rasika-semantic-raised: var(--rasika-color-raised);
+  --rasika-border-colour: var(--rasika-semantic-border);
+}
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --rasika-color-ink: #F8F5FC;
+  --rasika-color-surface: #FFFFFF;
+  --rasika-color-raised: #EFE9F7;
+  --rasika-color-line: #DDD3EC;
+  --rasika-color-text: #231A33;
+  --rasika-color-muted: #6B5F82;
+  --rasika-color-violet: #6A44B8;
+  --rasika-color-saffron: #F4B03E;
+  --rasika-color-saffron-ink: #A85F00;
+  --rasika-color-cardamom: #2F8A5B;
+  --rasika-color-cardamom-ink: #2A7D52;
+  --rasika-color-chili: #C93A45;
+  --rasika-color-indigo: #2563B0;
+  --rasika-color-lotus: #B93D74;
+  --rasika-color-bg: var(--rasika-color-ink);
+  --rasika-semantic-foreground: var(--rasika-color-text);
+  --rasika-semantic-subtle: var(--rasika-color-muted);
+  --rasika-semantic-border: var(--rasika-color-line);
+  --rasika-semantic-action: var(--rasika-color-violet);
+  --rasika-semantic-focus: var(--rasika-color-violet);
+  --rasika-semantic-current: var(--rasika-color-saffron-ink);
+  --rasika-semantic-success: var(--rasika-color-cardamom-ink);
+  --rasika-semantic-warning: var(--rasika-color-saffron-ink);
+  --rasika-semantic-error: var(--rasika-color-chili);
+  --rasika-semantic-info: var(--rasika-color-indigo);
+  --rasika-semantic-link: var(--rasika-color-indigo);
+  --rasika-semantic-hole: var(--rasika-color-chili);
+  --rasika-semantic-type: var(--rasika-color-violet);
+  --rasika-semantic-constructor: var(--rasika-color-violet);
+  --rasika-semantic-function: var(--rasika-color-indigo);
+  --rasika-semantic-keyword: var(--rasika-color-saffron-ink);
+  --rasika-semantic-literal: var(--rasika-color-cardamom-ink);
+  --rasika-semantic-number: var(--rasika-color-lotus);
+  --rasika-semantic-pragma: var(--rasika-color-lotus);
+  --rasika-semantic-comment: var(--rasika-color-muted);
+  --rasika-semantic-canvas: var(--rasika-color-ink);
+  --rasika-semantic-surface: var(--rasika-color-surface);
+  --rasika-semantic-raised: var(--rasika-color-raised);
+  --rasika-border-colour: var(--rasika-semantic-border);
+}
+
+[data-density="compact"] {
+  --rasika-pad-y: var(--rasika-density-compact-pad-y);
+  --rasika-pad-x: var(--rasika-density-compact-pad-x);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rasika-motion-fast: 0ms;
+    --rasika-motion-normal: 0ms;
+    --rasika-motion-slow: 0ms;
+  }
+}
+
+html { background: var(--rasika-semantic-canvas); color: var(--rasika-semantic-foreground); font-family: var(--rasika-type-body-family); font-size: var(--rasika-type-body-size); font-weight: var(--rasika-type-body-weight); line-height: var(--rasika-type-body-leading); }
+a { color: var(--rasika-semantic-link); }
+:focus-visible { outline: var(--rasika-focus-ring-width) solid var(--rasika-semantic-focus); outline-offset: var(--rasika-focus-ring-offset); }
+::selection { background: var(--rasika-semantic-raised); }
+input, textarea, .rk-code-editor, .rk-terminal { caret-color: var(--rasika-semantic-current); }
+code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--rasika-type-code-size); font-weight: var(--rasika-type-code-weight); line-height: var(--rasika-type-code-leading); font-variant-ligatures: contextual common-ligatures; }
+
+.rk-type-display {
+  font-family: var(--rasika-type-display-family);
+  font-size: var(--rasika-type-display-size);
+  font-weight: var(--rasika-type-display-weight);
+  line-height: var(--rasika-type-display-leading);
+}
+.rk-type-heading {
+  font-family: var(--rasika-type-heading-family);
+  font-size: var(--rasika-type-heading-size);
+  font-weight: var(--rasika-type-heading-weight);
+  line-height: var(--rasika-type-heading-leading);
+}
+.rk-type-title {
+  font-family: var(--rasika-type-title-family);
+  font-size: var(--rasika-type-title-size);
+  font-weight: var(--rasika-type-title-weight);
+  line-height: var(--rasika-type-title-leading);
+}
+.rk-type-body {
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+}
+.rk-type-label {
+  font-family: var(--rasika-type-label-family);
+  font-size: var(--rasika-type-label-size);
+  font-weight: var(--rasika-type-label-weight);
+  line-height: var(--rasika-type-label-leading);
+}
+.rk-type-caption {
+  font-family: var(--rasika-type-caption-family);
+  font-size: var(--rasika-type-caption-size);
+  font-weight: var(--rasika-type-caption-weight);
+  line-height: var(--rasika-type-caption-leading);
+}
+.rk-type-code {
+  font-family: var(--rasika-type-code-family);
+  font-size: var(--rasika-type-code-size);
+  font-weight: var(--rasika-type-code-weight);
+  line-height: var(--rasika-type-code-leading);
+  font-variant-ligatures: contextual common-ligatures;
+}
+.rk-button {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-control);
+  padding: var(--rasika-pad-y) var(--rasika-pad-x);
+  font-family: var(--rasika-type-label-family);
+  font-size: var(--rasika-type-label-size);
+  font-weight: var(--rasika-type-label-weight);
+  line-height: var(--rasika-type-label-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-button:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-button[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-button:focus-visible,
+.rk-button[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-button:active,
+.rk-button[aria-pressed="true"],
+.rk-button[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-button[aria-selected="true"],
+.rk-button[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-button[aria-current="true"],
+.rk-button[aria-current="page"],
+.rk-button[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-button[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-button[aria-invalid="true"],
+.rk-button[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-button[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-button[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-button[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-button:disabled,
+.rk-button[aria-disabled="true"],
+.rk-button[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-icon-button {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-control);
+  padding: var(--rasika-pad-y) var(--rasika-pad-x);
+  font-family: var(--rasika-type-label-family);
+  font-size: var(--rasika-type-label-size);
+  font-weight: var(--rasika-type-label-weight);
+  line-height: var(--rasika-type-label-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-icon-button:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-icon-button[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-icon-button:focus-visible,
+.rk-icon-button[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-icon-button:active,
+.rk-icon-button[aria-pressed="true"],
+.rk-icon-button[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-icon-button[aria-selected="true"],
+.rk-icon-button[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-icon-button[aria-current="true"],
+.rk-icon-button[aria-current="page"],
+.rk-icon-button[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-icon-button[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-icon-button[aria-invalid="true"],
+.rk-icon-button[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-icon-button[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-icon-button[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-icon-button[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-icon-button:disabled,
+.rk-icon-button[aria-disabled="true"],
+.rk-icon-button[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-input {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-control);
+  padding: var(--rasika-pad-y) var(--rasika-pad-x);
+  font-family: var(--rasika-type-label-family);
+  font-size: var(--rasika-type-label-size);
+  font-weight: var(--rasika-type-label-weight);
+  line-height: var(--rasika-type-label-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-input:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-input[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-input:focus-visible,
+.rk-input[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-input:active,
+.rk-input[aria-pressed="true"],
+.rk-input[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-input[aria-selected="true"],
+.rk-input[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-input[aria-current="true"],
+.rk-input[aria-current="page"],
+.rk-input[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-input[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-input[aria-invalid="true"],
+.rk-input[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-input[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-input[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-input[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-input:disabled,
+.rk-input[aria-disabled="true"],
+.rk-input[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-select {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-control);
+  padding: var(--rasika-pad-y) var(--rasika-pad-x);
+  font-family: var(--rasika-type-label-family);
+  font-size: var(--rasika-type-label-size);
+  font-weight: var(--rasika-type-label-weight);
+  line-height: var(--rasika-type-label-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-select:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-select[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-select:focus-visible,
+.rk-select[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-select:active,
+.rk-select[aria-pressed="true"],
+.rk-select[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-select[aria-selected="true"],
+.rk-select[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-select[aria-current="true"],
+.rk-select[aria-current="page"],
+.rk-select[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-select[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-select[aria-invalid="true"],
+.rk-select[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-select[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-select[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-select[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-select:disabled,
+.rk-select[aria-disabled="true"],
+.rk-select[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-checkbox {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-control);
+  padding: var(--rasika-pad-y) var(--rasika-pad-x);
+  font-family: var(--rasika-type-label-family);
+  font-size: var(--rasika-type-label-size);
+  font-weight: var(--rasika-type-label-weight);
+  line-height: var(--rasika-type-label-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-checkbox:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-checkbox[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-checkbox:focus-visible,
+.rk-checkbox[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-checkbox:active,
+.rk-checkbox[aria-pressed="true"],
+.rk-checkbox[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-checkbox[aria-selected="true"],
+.rk-checkbox[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-checkbox[aria-current="true"],
+.rk-checkbox[aria-current="page"],
+.rk-checkbox[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-checkbox[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-checkbox[aria-invalid="true"],
+.rk-checkbox[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-checkbox[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-checkbox[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-checkbox[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-checkbox:disabled,
+.rk-checkbox[aria-disabled="true"],
+.rk-checkbox[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-radio {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-control);
+  padding: var(--rasika-pad-y) var(--rasika-pad-x);
+  font-family: var(--rasika-type-label-family);
+  font-size: var(--rasika-type-label-size);
+  font-weight: var(--rasika-type-label-weight);
+  line-height: var(--rasika-type-label-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-radio:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-radio[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-radio:focus-visible,
+.rk-radio[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-radio:active,
+.rk-radio[aria-pressed="true"],
+.rk-radio[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-radio[aria-selected="true"],
+.rk-radio[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-radio[aria-current="true"],
+.rk-radio[aria-current="page"],
+.rk-radio[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-radio[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-radio[aria-invalid="true"],
+.rk-radio[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-radio[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-radio[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-radio[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-radio:disabled,
+.rk-radio[aria-disabled="true"],
+.rk-radio[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-tabs {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-control);
+  padding: var(--rasika-pad-y) var(--rasika-pad-x);
+  font-family: var(--rasika-type-label-family);
+  font-size: var(--rasika-type-label-size);
+  font-weight: var(--rasika-type-label-weight);
+  line-height: var(--rasika-type-label-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-tabs:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-tabs[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-tabs:focus-visible,
+.rk-tabs[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-tabs:active,
+.rk-tabs[aria-pressed="true"],
+.rk-tabs[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-tabs[aria-selected="true"],
+.rk-tabs[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-tabs[aria-current="true"],
+.rk-tabs[aria-current="page"],
+.rk-tabs[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-tabs[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-tabs[aria-invalid="true"],
+.rk-tabs[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-tabs[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-tabs[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-tabs[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-tabs:disabled,
+.rk-tabs[aria-disabled="true"],
+.rk-tabs[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-tab {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-control);
+  padding: var(--rasika-pad-y) var(--rasika-pad-x);
+  font-family: var(--rasika-type-label-family);
+  font-size: var(--rasika-type-label-size);
+  font-weight: var(--rasika-type-label-weight);
+  line-height: var(--rasika-type-label-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-tab:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-tab[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-tab:focus-visible,
+.rk-tab[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-tab:active,
+.rk-tab[aria-pressed="true"],
+.rk-tab[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-tab[aria-selected="true"],
+.rk-tab[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-tab[aria-current="true"],
+.rk-tab[aria-current="page"],
+.rk-tab[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-tab[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-tab[aria-invalid="true"],
+.rk-tab[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-tab[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-tab[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-tab[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-tab:disabled,
+.rk-tab[aria-disabled="true"],
+.rk-tab[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-panel {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-panel:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-panel[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-panel:focus-visible,
+.rk-panel[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-panel:active,
+.rk-panel[aria-pressed="true"],
+.rk-panel[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-panel[aria-selected="true"],
+.rk-panel[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-panel[aria-current="true"],
+.rk-panel[aria-current="page"],
+.rk-panel[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-panel[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-panel[aria-invalid="true"],
+.rk-panel[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-panel[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-panel[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-panel[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-panel:disabled,
+.rk-panel[aria-disabled="true"],
+.rk-panel[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-card {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-card:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-card[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-card:focus-visible,
+.rk-card[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-card:active,
+.rk-card[aria-pressed="true"],
+.rk-card[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-card[aria-selected="true"],
+.rk-card[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-card[aria-current="true"],
+.rk-card[aria-current="page"],
+.rk-card[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-card[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-card[aria-invalid="true"],
+.rk-card[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-card[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-card[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-card[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-card:disabled,
+.rk-card[aria-disabled="true"],
+.rk-card[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-dialog {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-dialog);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-dialog:focus-visible,
+.rk-dialog[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-dialog:active,
+.rk-dialog[aria-pressed="true"],
+.rk-dialog[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-dialog[aria-selected="true"],
+.rk-dialog[data-state="selected"] {
+  border-color: var(--rasika-semantic-action);
+}
+.rk-dialog[aria-current="true"],
+.rk-dialog[aria-current="page"],
+.rk-dialog[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-dialog[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-dialog[aria-invalid="true"],
+.rk-dialog[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-dialog[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-dialog[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-dialog[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-dialog:disabled,
+.rk-dialog[aria-disabled="true"],
+.rk-dialog[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-tooltip {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-tooltip:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-tooltip[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-tooltip:focus-visible,
+.rk-tooltip[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-tooltip:active,
+.rk-tooltip[aria-pressed="true"],
+.rk-tooltip[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-tooltip[aria-selected="true"],
+.rk-tooltip[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-tooltip[aria-current="true"],
+.rk-tooltip[aria-current="page"],
+.rk-tooltip[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-tooltip[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-tooltip[aria-invalid="true"],
+.rk-tooltip[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-tooltip[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-tooltip[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-tooltip[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-tooltip:disabled,
+.rk-tooltip[aria-disabled="true"],
+.rk-tooltip[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-menu {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-menu:focus-visible,
+.rk-menu[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-menu:active,
+.rk-menu[aria-pressed="true"],
+.rk-menu[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-menu[aria-selected="true"],
+.rk-menu[data-state="selected"] {
+  border-color: var(--rasika-semantic-action);
+}
+.rk-menu[aria-current="true"],
+.rk-menu[aria-current="page"],
+.rk-menu[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-menu[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-menu[aria-invalid="true"],
+.rk-menu[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-menu[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-menu[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-menu[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-menu:disabled,
+.rk-menu[aria-disabled="true"],
+.rk-menu[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-context-menu {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-context-menu:focus-visible,
+.rk-context-menu[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-context-menu:active,
+.rk-context-menu[aria-pressed="true"],
+.rk-context-menu[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-context-menu[aria-selected="true"],
+.rk-context-menu[data-state="selected"] {
+  border-color: var(--rasika-semantic-action);
+}
+.rk-context-menu[aria-current="true"],
+.rk-context-menu[aria-current="page"],
+.rk-context-menu[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-context-menu[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-context-menu[aria-invalid="true"],
+.rk-context-menu[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-context-menu[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-context-menu[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-context-menu[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-context-menu:disabled,
+.rk-context-menu[aria-disabled="true"],
+.rk-context-menu[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-status-bar {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-status-bar:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-status-bar[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-status-bar:focus-visible,
+.rk-status-bar[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-status-bar:active,
+.rk-status-bar[aria-pressed="true"],
+.rk-status-bar[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-status-bar[aria-selected="true"],
+.rk-status-bar[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-status-bar[aria-current="true"],
+.rk-status-bar[aria-current="page"],
+.rk-status-bar[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-status-bar[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-status-bar[aria-invalid="true"],
+.rk-status-bar[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-status-bar[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-status-bar[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-status-bar[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-status-bar:disabled,
+.rk-status-bar[aria-disabled="true"],
+.rk-status-bar[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-status-chip {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-small);
+  padding: var(--rasika-space-1) var(--rasika-space-2);
+  font-family: var(--rasika-type-caption-family);
+  font-size: var(--rasika-type-caption-size);
+  font-weight: var(--rasika-type-caption-weight);
+  line-height: var(--rasika-type-caption-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-status-chip:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-status-chip[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-status-chip:focus-visible,
+.rk-status-chip[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-status-chip:active,
+.rk-status-chip[aria-pressed="true"],
+.rk-status-chip[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-status-chip[aria-selected="true"],
+.rk-status-chip[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-status-chip[aria-current="true"],
+.rk-status-chip[aria-current="page"],
+.rk-status-chip[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-status-chip[data-state="modified"] {
+  color: var(--rasika-semantic-info);
+  border-color: var(--rasika-semantic-info);
+}
+.rk-status-chip[aria-invalid="true"],
+.rk-status-chip[data-state="error"] {
+  color: var(--rasika-semantic-error);
+  border-color: var(--rasika-semantic-error);
+}
+.rk-status-chip[data-state="warning"] {
+  color: var(--rasika-semantic-warning);
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-status-chip[data-state="success"] {
+  color: var(--rasika-semantic-success);
+  border-color: var(--rasika-semantic-success);
+}
+.rk-status-chip[data-state="info"] {
+  color: var(--rasika-semantic-info);
+  border-color: var(--rasika-semantic-info);
+}
+.rk-status-chip:disabled,
+.rk-status-chip[aria-disabled="true"],
+.rk-status-chip[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-badge {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-small);
+  padding: var(--rasika-space-1) var(--rasika-space-2);
+  font-family: var(--rasika-type-caption-family);
+  font-size: var(--rasika-type-caption-size);
+  font-weight: var(--rasika-type-caption-weight);
+  line-height: var(--rasika-type-caption-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-badge:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-badge[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-badge:focus-visible,
+.rk-badge[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-badge:active,
+.rk-badge[aria-pressed="true"],
+.rk-badge[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-badge[aria-selected="true"],
+.rk-badge[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-badge[aria-current="true"],
+.rk-badge[aria-current="page"],
+.rk-badge[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-badge[data-state="modified"] {
+  color: var(--rasika-semantic-info);
+  border-color: var(--rasika-semantic-info);
+}
+.rk-badge[aria-invalid="true"],
+.rk-badge[data-state="error"] {
+  color: var(--rasika-semantic-error);
+  border-color: var(--rasika-semantic-error);
+}
+.rk-badge[data-state="warning"] {
+  color: var(--rasika-semantic-warning);
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-badge[data-state="success"] {
+  color: var(--rasika-semantic-success);
+  border-color: var(--rasika-semantic-success);
+}
+.rk-badge[data-state="info"] {
+  color: var(--rasika-semantic-info);
+  border-color: var(--rasika-semantic-info);
+}
+.rk-badge:disabled,
+.rk-badge[aria-disabled="true"],
+.rk-badge[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-toast {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-toast:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-toast[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-toast:focus-visible,
+.rk-toast[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-toast:active,
+.rk-toast[aria-pressed="true"],
+.rk-toast[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-toast[aria-selected="true"],
+.rk-toast[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-toast[aria-current="true"],
+.rk-toast[aria-current="page"],
+.rk-toast[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-toast[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-toast[aria-invalid="true"],
+.rk-toast[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-toast[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-toast[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-toast[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-toast:disabled,
+.rk-toast[aria-disabled="true"],
+.rk-toast[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-notification {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-notification:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-notification[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-notification:focus-visible,
+.rk-notification[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-notification:active,
+.rk-notification[aria-pressed="true"],
+.rk-notification[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-notification[aria-selected="true"],
+.rk-notification[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-notification[aria-current="true"],
+.rk-notification[aria-current="page"],
+.rk-notification[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-notification[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-notification[aria-invalid="true"],
+.rk-notification[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-notification[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-notification[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-notification[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-notification:disabled,
+.rk-notification[aria-disabled="true"],
+.rk-notification[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-sidebar {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-sidebar:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-sidebar[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-sidebar:focus-visible,
+.rk-sidebar[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-sidebar:active,
+.rk-sidebar[aria-pressed="true"],
+.rk-sidebar[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-sidebar[aria-selected="true"],
+.rk-sidebar[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-sidebar[aria-current="true"],
+.rk-sidebar[aria-current="page"],
+.rk-sidebar[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-sidebar[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-sidebar[aria-invalid="true"],
+.rk-sidebar[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-sidebar[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-sidebar[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-sidebar[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-sidebar:disabled,
+.rk-sidebar[aria-disabled="true"],
+.rk-sidebar[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-toolbar {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-toolbar:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-toolbar[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-toolbar:focus-visible,
+.rk-toolbar[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-toolbar:active,
+.rk-toolbar[aria-pressed="true"],
+.rk-toolbar[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-toolbar[aria-selected="true"],
+.rk-toolbar[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-toolbar[aria-current="true"],
+.rk-toolbar[aria-current="page"],
+.rk-toolbar[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-toolbar[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-toolbar[aria-invalid="true"],
+.rk-toolbar[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-toolbar[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-toolbar[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-toolbar[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-toolbar:disabled,
+.rk-toolbar[aria-disabled="true"],
+.rk-toolbar[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-command-palette {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-dialog);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-command-palette:focus-visible,
+.rk-command-palette[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-command-palette:active,
+.rk-command-palette[aria-pressed="true"],
+.rk-command-palette[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-command-palette[aria-selected="true"],
+.rk-command-palette[data-state="selected"] {
+  border-color: var(--rasika-semantic-action);
+}
+.rk-command-palette[aria-current="true"],
+.rk-command-palette[aria-current="page"],
+.rk-command-palette[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-command-palette[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-command-palette[aria-invalid="true"],
+.rk-command-palette[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-command-palette[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-command-palette[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-command-palette[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-command-palette:disabled,
+.rk-command-palette[aria-disabled="true"],
+.rk-command-palette[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-tree {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-tree:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-tree[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-tree:focus-visible,
+.rk-tree[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-tree:active,
+.rk-tree[aria-pressed="true"],
+.rk-tree[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-tree[aria-selected="true"],
+.rk-tree[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-tree[aria-current="true"],
+.rk-tree[aria-current="page"],
+.rk-tree[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-tree[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-tree[aria-invalid="true"],
+.rk-tree[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-tree[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-tree[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-tree[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-tree:disabled,
+.rk-tree[aria-disabled="true"],
+.rk-tree[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-list {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-list:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-list[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-list:focus-visible,
+.rk-list[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-list:active,
+.rk-list[aria-pressed="true"],
+.rk-list[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-list[aria-selected="true"],
+.rk-list[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-list[aria-current="true"],
+.rk-list[aria-current="page"],
+.rk-list[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-list[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-list[aria-invalid="true"],
+.rk-list[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-list[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-list[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-list[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-list:disabled,
+.rk-list[aria-disabled="true"],
+.rk-list[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-table {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-table:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-table[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-table:focus-visible,
+.rk-table[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-table:active,
+.rk-table[aria-pressed="true"],
+.rk-table[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-table[aria-selected="true"],
+.rk-table[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-table[aria-current="true"],
+.rk-table[aria-current="page"],
+.rk-table[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-table[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-table[aria-invalid="true"],
+.rk-table[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-table[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-table[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-table[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-table:disabled,
+.rk-table[aria-disabled="true"],
+.rk-table[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-code-block {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-code-block:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-code-block[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-code-block:focus-visible,
+.rk-code-block[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-code-block:active,
+.rk-code-block[aria-pressed="true"],
+.rk-code-block[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-code-block[aria-selected="true"],
+.rk-code-block[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-code-block[aria-current="true"],
+.rk-code-block[aria-current="page"],
+.rk-code-block[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-code-block[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-code-block[aria-invalid="true"],
+.rk-code-block[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-code-block[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-code-block[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-code-block[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-code-block:disabled,
+.rk-code-block[aria-disabled="true"],
+.rk-code-block[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-code-editor {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-flush);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-code-family);
+  font-size: var(--rasika-type-code-size);
+  font-weight: var(--rasika-type-code-weight);
+  line-height: var(--rasika-type-code-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-canvas);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-code-editor:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-code-editor[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-code-editor:focus-visible,
+.rk-code-editor[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-code-editor:active,
+.rk-code-editor[aria-pressed="true"],
+.rk-code-editor[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-code-editor[aria-selected="true"],
+.rk-code-editor[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-code-editor[aria-current="true"],
+.rk-code-editor[aria-current="page"],
+.rk-code-editor[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-code-editor[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-code-editor[aria-invalid="true"],
+.rk-code-editor[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-code-editor[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-code-editor[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-code-editor[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-code-editor:disabled,
+.rk-code-editor[aria-disabled="true"],
+.rk-code-editor[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-terminal {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-flush);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-code-family);
+  font-size: var(--rasika-type-code-size);
+  font-weight: var(--rasika-type-code-weight);
+  line-height: var(--rasika-type-code-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-canvas);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-terminal:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-terminal[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-terminal:focus-visible,
+.rk-terminal[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-terminal:active,
+.rk-terminal[aria-pressed="true"],
+.rk-terminal[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-terminal[aria-selected="true"],
+.rk-terminal[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-terminal[aria-current="true"],
+.rk-terminal[aria-current="page"],
+.rk-terminal[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-terminal[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-terminal[aria-invalid="true"],
+.rk-terminal[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-terminal[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-terminal[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-terminal[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-terminal:disabled,
+.rk-terminal[aria-disabled="true"],
+.rk-terminal[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-diff {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-flush);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-code-family);
+  font-size: var(--rasika-type-code-size);
+  font-weight: var(--rasika-type-code-weight);
+  line-height: var(--rasika-type-code-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-canvas);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-diff:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-diff[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-diff:focus-visible,
+.rk-diff[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-diff:active,
+.rk-diff[aria-pressed="true"],
+.rk-diff[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-diff[aria-selected="true"],
+.rk-diff[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-diff[aria-current="true"],
+.rk-diff[aria-current="page"],
+.rk-diff[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-diff[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-diff[aria-invalid="true"],
+.rk-diff[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-diff[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-diff[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-diff[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-diff:disabled,
+.rk-diff[aria-disabled="true"],
+.rk-diff[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-diagnostic {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-diagnostic:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-diagnostic[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-diagnostic:focus-visible,
+.rk-diagnostic[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-diagnostic:active,
+.rk-diagnostic[aria-pressed="true"],
+.rk-diagnostic[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-diagnostic[aria-selected="true"],
+.rk-diagnostic[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-diagnostic[aria-current="true"],
+.rk-diagnostic[aria-current="page"],
+.rk-diagnostic[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-diagnostic[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-diagnostic[aria-invalid="true"],
+.rk-diagnostic[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-diagnostic[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-diagnostic[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-diagnostic[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-diagnostic:disabled,
+.rk-diagnostic[aria-disabled="true"],
+.rk-diagnostic[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.rk-type-tooltip {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-panel);
+  padding: var(--rasika-space-4);
+  font-family: var(--rasika-type-body-family);
+  font-size: var(--rasika-type-body-size);
+  font-weight: var(--rasika-type-body-weight);
+  line-height: var(--rasika-type-body-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-foreground);
+  border-color: var(--rasika-semantic-border);
+}
+.rk-type-tooltip:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-type-tooltip[data-state="hover"] {
+  background: var(--rasika-semantic-raised);
+}
+.rk-type-tooltip:focus-visible,
+.rk-type-tooltip[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-type-tooltip:active,
+.rk-type-tooltip[aria-pressed="true"],
+.rk-type-tooltip[data-state="active"] {
+  color: var(--rasika-semantic-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-type-tooltip[aria-selected="true"],
+.rk-type-tooltip[data-state="selected"] {
+  background: var(--rasika-semantic-raised);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-type-tooltip[aria-current="true"],
+.rk-type-tooltip[aria-current="page"],
+.rk-type-tooltip[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-type-tooltip[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-type-tooltip[aria-invalid="true"],
+.rk-type-tooltip[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-type-tooltip[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-type-tooltip[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-type-tooltip[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-type-tooltip:disabled,
+.rk-type-tooltip[aria-disabled="true"],
+.rk-type-tooltip[data-state="disabled"] {
+  color: var(--rasika-semantic-subtle);
+}
+.hs-keyword { color: var(--rasika-semantic-keyword); }
+.hs-type { color: var(--rasika-semantic-type); }
+.hs-constructor { color: var(--rasika-semantic-constructor); }
+.hs-function { color: var(--rasika-semantic-function); }
+.hs-variable { color: var(--rasika-semantic-foreground); }
+.hs-parameter { color: var(--rasika-semantic-foreground); }
+.hs-pattern { color: var(--rasika-semantic-foreground); }
+.hs-operator { color: var(--rasika-semantic-foreground); }
+.hs-type-operator { color: var(--rasika-semantic-foreground); }
+.hs-string { color: var(--rasika-semantic-literal); }
+.hs-char { color: var(--rasika-semantic-literal); }
+.hs-number { color: var(--rasika-semantic-number); }
+.hs-boolean { color: var(--rasika-semantic-constructor); }
+.hs-comment { color: var(--rasika-semantic-comment); font-style: italic; }
+.hs-pragma { color: var(--rasika-semantic-pragma); }
+.hs-module { color: var(--rasika-semantic-constructor); }
+.hs-import { color: var(--rasika-semantic-keyword); }
+.hs-qualified { color: var(--rasika-semantic-keyword); }
+.hs-annotation { color: var(--rasika-semantic-foreground); }
+.hs-hole { color: var(--rasika-semantic-hole); text-decoration: underline wavy var(--rasika-semantic-hole); text-underline-offset: var(--rasika-space-1); }
+.hs-error { color: var(--rasika-semantic-error); text-decoration: underline wavy var(--rasika-semantic-error); text-underline-offset: var(--rasika-space-1); }
+.diag-derror { color: var(--rasika-semantic-error); text-decoration: underline wavy var(--rasika-semantic-error); text-underline-offset: var(--rasika-space-1); }
+.diag-dwarning { color: var(--rasika-semantic-warning); text-decoration: underline; }
+.diag-dhole { color: var(--rasika-semantic-hole); text-decoration: underline wavy var(--rasika-semantic-hole); text-underline-offset: var(--rasika-space-1); }
+.diag-dinfo { color: var(--rasika-semantic-info); }
+.diag-dsuccess { color: var(--rasika-semantic-success); }

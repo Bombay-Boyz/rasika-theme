@@ -1,0 +1,24 @@
+{
+  "motion": {
+    "easing": {
+      "$value": "ease-out",
+      "$provenance": "inferred",
+      "$description": "Single decelerating curve."
+    },
+    "fast": {
+      "$value": "100ms",
+      "$provenance": "inferred",
+      "$description": "Calm: short, no bounce. The PDF sets no durations."
+    },
+    "normal": {
+      "$value": "160ms",
+      "$provenance": "inferred",
+      "$description": "Calm: short, no bounce. The PDF sets no durations."
+    },
+    "slow": {
+      "$value": "240ms",
+      "$provenance": "inferred",
+      "$description": "Calm: short, no bounce. The PDF sets no durations."
+    }
+  }
+}

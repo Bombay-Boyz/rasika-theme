@@ -1,0 +1,54 @@
+{
+  "space": {
+    "1": {
+      "$value": "4px",
+      "$provenance": "specified",
+      "$description": "PDF p.9: steps of 4px."
+    },
+    "10": {
+      "$value": "40px",
+      "$provenance": "specified",
+      "$description": "PDF p.9: steps of 4px."
+    },
+    "12": {
+      "$value": "48px",
+      "$provenance": "specified",
+      "$description": "PDF p.9: steps of 4px."
+    },
+    "16": {
+      "$value": "64px",
+      "$provenance": "specified",
+      "$description": "PDF p.9: steps of 4px."
+    },
+    "2": {
+      "$value": "8px",
+      "$provenance": "specified",
+      "$description": "PDF p.9: steps of 4px."
+    },
+    "3": {
+      "$value": "12px",
+      "$provenance": "specified",
+      "$description": "PDF p.9: steps of 4px."
+    },
+    "4": {
+      "$value": "16px",
+      "$provenance": "specified",
+      "$description": "PDF p.9: steps of 4px."
+    },
+    "5": {
+      "$value": "20px",
+      "$provenance": "specified",
+      "$description": "PDF p.9: steps of 4px."
+    },
+    "6": {
+      "$value": "24px",
+      "$provenance": "specified",
+      "$description": "PDF p.9: steps of 4px."
+    },
+    "8": {
+      "$value": "32px",
+      "$provenance": "specified",
+      "$description": "PDF p.9: steps of 4px."
+    }
+  }
+}

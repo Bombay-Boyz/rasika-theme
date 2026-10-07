@@ -1,0 +1,119 @@
+{
+  "semantic": {
+    "action": {
+      "$value": "{color.violet}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "border": {
+      "$value": "{color.line}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "canvas": {
+      "$value": "{color.ink}",
+      "$provenance": "specified",
+      "$description": "PDF p.3: Ink, Surface, Raised."
+    },
+    "comment": {
+      "$value": "{color.muted}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "constructor": {
+      "$value": "{color.violet}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "current": {
+      "$value": "{color.saffron-ink}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "error": {
+      "$value": "{color.chili}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "focus": {
+      "$value": "{color.violet}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "foreground": {
+      "$value": "{color.text}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "function": {
+      "$value": "{color.indigo}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "hole": {
+      "$value": "{color.chili}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "info": {
+      "$value": "{color.indigo}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "keyword": {
+      "$value": "{color.saffron-ink}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "link": {
+      "$value": "{color.indigo}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "literal": {
+      "$value": "{color.cardamom-ink}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "number": {
+      "$value": "{color.lotus}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "pragma": {
+      "$value": "{color.lotus}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "raised": {
+      "$value": "{color.raised}",
+      "$provenance": "specified",
+      "$description": "PDF p.3: Ink, Surface, Raised."
+    },
+    "subtle": {
+      "$value": "{color.muted}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "success": {
+      "$value": "{color.cardamom-ink}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "surface": {
+      "$value": "{color.surface}",
+      "$provenance": "specified",
+      "$description": "PDF p.3: Ink, Surface, Raised."
+    },
+    "type": {
+      "$value": "{color.violet}",
+      "$provenance": "specified",
+      "$description": "PDF p.3-5 semantics."
+    },
+    "warning": {
+      "$value": "{color.saffron-ink}",
+      "$provenance": "inferred",
+      "$description": "Saffron for warnings comes from the task's state map; the PDF is silent."
+    }
+  }
+}

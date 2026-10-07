@@ -1,0 +1,24 @@
+{
+  "icon": {
+    "linecap": {
+      "$value": "round",
+      "$provenance": "specified",
+      "$description": "PDF p.7."
+    },
+    "linejoin": {
+      "$value": "round",
+      "$provenance": "specified",
+      "$description": "PDF p.7."
+    },
+    "size": {
+      "$value": "24px",
+      "$provenance": "specified",
+      "$description": "PDF p.7: 24px grid."
+    },
+    "stroke": {
+      "$value": "1.75",
+      "$provenance": "specified",
+      "$description": "PDF p.7: 1.75px."
+    }
+  }
+}

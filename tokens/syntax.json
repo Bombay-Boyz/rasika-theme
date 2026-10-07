@@ -1,0 +1,298 @@
+{
+  "syntax": {
+    "annotation": {
+      "colour": {
+        "$value": "{semantic.foreground}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "boolean": {
+      "colour": {
+        "$value": "{semantic.constructor}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "char": {
+      "colour": {
+        "$value": "{semantic.literal}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "comment": {
+      "colour": {
+        "$value": "{semantic.comment}",
+        "$provenance": "specified"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "specified"
+      },
+      "slant": {
+        "$value": "italic",
+        "$provenance": "specified"
+      }
+    },
+    "constructor": {
+      "colour": {
+        "$value": "{semantic.constructor}",
+        "$provenance": "specified"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "specified"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "specified"
+      }
+    },
+    "error": {
+      "colour": {
+        "$value": "{semantic.error}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "wavy",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "function": {
+      "colour": {
+        "$value": "{semantic.function}",
+        "$provenance": "specified"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "specified"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "specified"
+      }
+    },
+    "hole": {
+      "colour": {
+        "$value": "{semantic.hole}",
+        "$provenance": "specified"
+      },
+      "line": {
+        "$value": "wavy",
+        "$provenance": "specified"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "specified"
+      }
+    },
+    "import": {
+      "colour": {
+        "$value": "{semantic.keyword}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "keyword": {
+      "colour": {
+        "$value": "{semantic.keyword}",
+        "$provenance": "specified"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "specified"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "specified"
+      }
+    },
+    "module": {
+      "colour": {
+        "$value": "{semantic.constructor}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "number": {
+      "colour": {
+        "$value": "{semantic.number}",
+        "$provenance": "specified"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "specified"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "specified"
+      }
+    },
+    "operator": {
+      "colour": {
+        "$value": "{semantic.foreground}",
+        "$provenance": "specified"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "specified"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "specified"
+      }
+    },
+    "parameter": {
+      "colour": {
+        "$value": "{semantic.foreground}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "pattern": {
+      "colour": {
+        "$value": "{semantic.foreground}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "pragma": {
+      "colour": {
+        "$value": "{semantic.pragma}",
+        "$provenance": "specified"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "specified"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "specified"
+      }
+    },
+    "qualified": {
+      "colour": {
+        "$value": "{semantic.keyword}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "string": {
+      "colour": {
+        "$value": "{semantic.literal}",
+        "$provenance": "specified"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "specified"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "specified"
+      }
+    },
+    "type": {
+      "colour": {
+        "$value": "{semantic.type}",
+        "$provenance": "specified"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "specified"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "specified"
+      }
+    },
+    "type-operator": {
+      "colour": {
+        "$value": "{semantic.foreground}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "variable": {
+      "colour": {
+        "$value": "{semantic.foreground}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    }
+  }
+}

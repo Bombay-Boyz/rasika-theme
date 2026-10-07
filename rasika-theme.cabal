@@ -1,0 +1,63 @@
+cabal-version: 3.0
+name:          rasika-theme
+version:       0.1.0.0
+synopsis:      Rasika design system: one typed canon, thin adapters (Haskell, ANSI, CSS).
+license:       MIT
+build-type:    Simple
+
+common warnings
+  default-language:   GHC2021
+  default-extensions: LambdaCase
+  ghc-options:
+    -Wall -Wcompat -Werror -Wincomplete-uni-patterns -Wincomplete-record-updates
+    -Wmissing-export-lists -Wunused-imports -Wunused-top-binds -Wunused-local-binds
+    -Wunused-matches -Wredundant-constraints -Wpartial-fields -Widentities
+
+library
+  import:           warnings
+  hs-source-dirs:   src
+  build-depends:    base >=4.17 && <5, containers
+  exposed-modules:
+    Rasika
+    Rasika.Core.Colour
+    Rasika.Core.Brand
+    Rasika.Core.Meaning
+    Rasika.Core.Scale
+    Rasika.Core.Typography
+    Rasika.Core.Style
+    Rasika.Core.Syntax
+    Rasika.Core.Diagnostic
+    Rasika.Core.Component
+    Rasika.Core.Icon
+    Rasika.Core.Mark
+    Rasika.Core.Theme
+    Rasika.Core.Token
+    Rasika.Core.Canon
+    Rasika.Core.Contrast
+    Rasika.Adapter.Json
+    Rasika.Adapter.Css
+    Rasika.Adapter.Ansi
+    Rasika.Adapter.Svg
+    Rasika.Adapter.Markdown
+    Rasika.Adapter.Html
+    Rasika.Showcase
+    Rasika.Build
+
+executable rasika-generate
+  import:           warnings
+  hs-source-dirs:   app
+  main-is:          Generate.hs
+  build-depends:    base, rasika-theme, directory, filepath
+
+executable rasika-editor-demo
+  import:           warnings
+  hs-source-dirs:   examples/editor
+  main-is:          Main.hs
+  build-depends:    base, rasika-theme
+
+test-suite rasika-theme-test
+  import:           warnings
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  build-depends:    base, rasika-theme, hspec, QuickCheck, directory, filepath, containers

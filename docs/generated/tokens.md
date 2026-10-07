@@ -1,0 +1,177 @@
+# Canonical tokens
+
+| Token | Value | Provenance |
+| --- | --- | --- |
+| `color.ink` | dark `#17111F` / light `#F8F5FC` | specified |
+| `color.surface` | dark `#1F1829` / light `#FFFFFF` | specified |
+| `color.raised` | dark `#2A2138` / light `#EFE9F7` | specified |
+| `color.line` | dark `#3A2F4D` / light `#DDD3EC` | specified |
+| `color.text` | dark `#EDE7F5` / light `#231A33` | specified |
+| `color.muted` | dark `#9C90B3` / light `#6B5F82` | specified |
+| `color.violet` | dark `#9B7BE0` / light `#6A44B8` | specified |
+| `color.saffron` | dark `#F4B03E` / light `#F4B03E` | specified |
+| `color.saffron-ink` | dark `#F4B03E` / light `#A85F00` | sampled |
+| `color.cardamom` | dark `#7CC49A` / light `#2F8A5B` | specified |
+| `color.cardamom-ink` | dark `#7CC49A` / light `#2A7D52` | sampled |
+| `color.chili` | dark `#F0646E` / light `#C93A45` | specified |
+| `color.indigo` | dark `#6FB1E8` / light `#2563B0` | specified |
+| `color.lotus` | dark `#EE8FB5` / light `#B93D74` | specified |
+| `color.bg` | → `color.ink` | inferred |
+| `semantic.foreground` | → `color.text` | specified |
+| `semantic.subtle` | → `color.muted` | specified |
+| `semantic.border` | → `color.line` | specified |
+| `semantic.action` | → `color.violet` | specified |
+| `semantic.focus` | → `color.violet` | specified |
+| `semantic.current` | → `color.saffron-ink` | specified |
+| `semantic.success` | → `color.cardamom-ink` | specified |
+| `semantic.warning` | → `color.saffron-ink` | inferred |
+| `semantic.error` | → `color.chili` | specified |
+| `semantic.info` | → `color.indigo` | specified |
+| `semantic.link` | → `color.indigo` | specified |
+| `semantic.hole` | → `color.chili` | specified |
+| `semantic.type` | → `color.violet` | specified |
+| `semantic.constructor` | → `color.violet` | specified |
+| `semantic.function` | → `color.indigo` | specified |
+| `semantic.keyword` | → `color.saffron-ink` | specified |
+| `semantic.literal` | → `color.cardamom-ink` | specified |
+| `semantic.number` | → `color.lotus` | specified |
+| `semantic.pragma` | → `color.lotus` | specified |
+| `semantic.comment` | → `color.muted` | specified |
+| `semantic.canvas` | → `color.ink` | specified |
+| `semantic.surface` | → `color.surface` | specified |
+| `semantic.raised` | → `color.raised` | specified |
+| `syntax.keyword.colour` | → `semantic.keyword` | specified |
+| `syntax.keyword.slant` | `upright` | specified |
+| `syntax.keyword.line` | `no-line` | specified |
+| `syntax.type.colour` | → `semantic.type` | specified |
+| `syntax.type.slant` | `upright` | specified |
+| `syntax.type.line` | `no-line` | specified |
+| `syntax.constructor.colour` | → `semantic.constructor` | specified |
+| `syntax.constructor.slant` | `upright` | specified |
+| `syntax.constructor.line` | `no-line` | specified |
+| `syntax.function.colour` | → `semantic.function` | specified |
+| `syntax.function.slant` | `upright` | specified |
+| `syntax.function.line` | `no-line` | specified |
+| `syntax.variable.colour` | → `semantic.foreground` | inferred |
+| `syntax.variable.slant` | `upright` | inferred |
+| `syntax.variable.line` | `no-line` | inferred |
+| `syntax.parameter.colour` | → `semantic.foreground` | inferred |
+| `syntax.parameter.slant` | `upright` | inferred |
+| `syntax.parameter.line` | `no-line` | inferred |
+| `syntax.pattern.colour` | → `semantic.foreground` | inferred |
+| `syntax.pattern.slant` | `upright` | inferred |
+| `syntax.pattern.line` | `no-line` | inferred |
+| `syntax.operator.colour` | → `semantic.foreground` | specified |
+| `syntax.operator.slant` | `upright` | specified |
+| `syntax.operator.line` | `no-line` | specified |
+| `syntax.type-operator.colour` | → `semantic.foreground` | inferred |
+| `syntax.type-operator.slant` | `upright` | inferred |
+| `syntax.type-operator.line` | `no-line` | inferred |
+| `syntax.string.colour` | → `semantic.literal` | specified |
+| `syntax.string.slant` | `upright` | specified |
+| `syntax.string.line` | `no-line` | specified |
+| `syntax.char.colour` | → `semantic.literal` | inferred |
+| `syntax.char.slant` | `upright` | inferred |
+| `syntax.char.line` | `no-line` | inferred |
+| `syntax.number.colour` | → `semantic.number` | specified |
+| `syntax.number.slant` | `upright` | specified |
+| `syntax.number.line` | `no-line` | specified |
+| `syntax.boolean.colour` | → `semantic.constructor` | inferred |
+| `syntax.boolean.slant` | `upright` | inferred |
+| `syntax.boolean.line` | `no-line` | inferred |
+| `syntax.comment.colour` | → `semantic.comment` | specified |
+| `syntax.comment.slant` | `italic` | specified |
+| `syntax.comment.line` | `no-line` | specified |
+| `syntax.pragma.colour` | → `semantic.pragma` | specified |
+| `syntax.pragma.slant` | `upright` | specified |
+| `syntax.pragma.line` | `no-line` | specified |
+| `syntax.module.colour` | → `semantic.constructor` | inferred |
+| `syntax.module.slant` | `upright` | inferred |
+| `syntax.module.line` | `no-line` | inferred |
+| `syntax.import.colour` | → `semantic.keyword` | inferred |
+| `syntax.import.slant` | `upright` | inferred |
+| `syntax.import.line` | `no-line` | inferred |
+| `syntax.qualified.colour` | → `semantic.keyword` | inferred |
+| `syntax.qualified.slant` | `upright` | inferred |
+| `syntax.qualified.line` | `no-line` | inferred |
+| `syntax.annotation.colour` | → `semantic.foreground` | inferred |
+| `syntax.annotation.slant` | `upright` | inferred |
+| `syntax.annotation.line` | `no-line` | inferred |
+| `syntax.hole.colour` | → `semantic.hole` | specified |
+| `syntax.hole.slant` | `upright` | specified |
+| `syntax.hole.line` | `wavy` | specified |
+| `syntax.error.colour` | → `semantic.error` | inferred |
+| `syntax.error.slant` | `upright` | inferred |
+| `syntax.error.line` | `wavy` | inferred |
+| `type.family.fraunces` | Fraunces, Georgia, serif | specified |
+| `type.family.figtree` | Figtree, system-ui, sans-serif | specified |
+| `type.family.jet-brains-mono` | JetBrains Mono, ui-monospace, monospace | specified |
+| `type.display.family` | → `type.family.fraunces` | specified |
+| `type.display.weight` | 600 | specified |
+| `type.display.size` | 56px | specified |
+| `type.display.leading` | 1.05 | specified |
+| `type.heading.family` | → `type.family.fraunces` | specified |
+| `type.heading.weight` | 600 | specified |
+| `type.heading.size` | 32px | specified |
+| `type.heading.leading` | 1.15 | specified |
+| `type.title.family` | → `type.family.figtree` | specified |
+| `type.title.weight` | 600 | specified |
+| `type.title.size` | 18px | specified |
+| `type.title.leading` | 1.30 | specified |
+| `type.body.family` | → `type.family.figtree` | specified |
+| `type.body.weight` | 400 | specified |
+| `type.body.size` | 14px | specified |
+| `type.body.leading` | 1.50 | specified |
+| `type.label.family` | → `type.family.figtree` | inferred |
+| `type.label.weight` | 500 | inferred |
+| `type.label.size` | 14px | inferred |
+| `type.label.leading` | 1.30 | inferred |
+| `type.caption.family` | → `type.family.figtree` | inferred |
+| `type.caption.weight` | 400 | inferred |
+| `type.caption.size` | 12px | inferred |
+| `type.caption.leading` | 1.50 | inferred |
+| `type.code.family` | → `type.family.jet-brains-mono` | specified |
+| `type.code.weight` | 400 | specified |
+| `type.code.size` | 13px | specified |
+| `type.code.leading` | 1.75 | specified |
+| `type.code.ligatures` | `on` | specified |
+| `space.1` | 4px | specified |
+| `space.2` | 8px | specified |
+| `space.3` | 12px | specified |
+| `space.4` | 16px | specified |
+| `space.5` | 20px | specified |
+| `space.6` | 24px | specified |
+| `space.8` | 32px | specified |
+| `space.10` | 40px | specified |
+| `space.12` | 48px | specified |
+| `space.16` | 64px | specified |
+| `radius.flush` | 0px | inferred |
+| `radius.small` | 4px | inferred |
+| `radius.control` | 6px | specified |
+| `radius.panel` | 12px | specified |
+| `radius.dialog` | 16px | specified |
+| `border.width` | 1px | specified |
+| `border.colour` | → `semantic.border` | specified |
+| `elevation.shadow` | `none` | specified |
+| `focus.ring-width` | 2px | inferred |
+| `focus.ring-offset` | → `space.1` | inferred |
+| `icon.size` | 24px | specified |
+| `icon.stroke` | 1.75 | specified |
+| `icon.linecap` | `round` | specified |
+| `icon.linejoin` | `round` | specified |
+| `motion.fast` | 100ms | inferred |
+| `motion.normal` | 160ms | inferred |
+| `motion.slow` | 240ms | inferred |
+| `motion.easing` | `ease-out` | inferred |
+| `balance.surfaces` | 60 | specified |
+| `balance.text` | 25 | specified |
+| `balance.violet` | 15 | specified |
+| `mark.min-width` | 20px | specified |
+| `mark.lockup-min-width` | 24px | specified |
+| `mark.clear-space` | 25 | specified |
+| `mark.wordmark-tracking` | `-0.02em` | inferred |
+| `mark.asset` | `assets/mark/rasika-mark.png` | specified |
+| `density.compact.pad-y` | 4px | inferred |
+| `density.compact.pad-x` | 8px | inferred |
+| `density.cozy.pad-y` | 8px | inferred |
+| `density.cozy.pad-x` | 12px | inferred |

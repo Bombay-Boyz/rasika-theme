@@ -1,0 +1,161 @@
+-- | CSS custom properties plus a generated component layer. Both are RENDERINGS of the canon:
+-- tokens come from 'canonical'; component rules come from 'visual'. Nothing here decides a colour.
+--
+-- Scoped tokens (colours AND the semantic aliases that point at them) are declared together in every theme
+-- scope. Declaring an alias once at ':root' would freeze its dark value into nested @data-theme@ subtrees.
+module Rasika.Adapter.Css (stylesheet, modeSheet) where
+
+import Data.List (intercalate)
+import Rasika.Core.Brand (Mode (..))
+import Rasika.Core.Canon (canonical)
+import Rasika.Core.Colour (hex)
+import Rasika.Core.Component
+import Rasika.Core.Diagnostic (Appearance (..), Severity, appearance)
+import Rasika.Core.Meaning (Ground (..))
+import Rasika.Core.Scale (Motion)
+import Rasika.Core.Style (Line (..), Slant (..), Style (..))
+import Rasika.Core.Syntax (Syntax, syntaxStyle)
+import Rasika.Core.Token
+import Rasika.Core.Typography (Role (..), Family, googleQuery)
+
+val :: Mode -> Val -> String
+val m v = case forMode m v of
+  VRgb c -> hex c
+  VRef n -> "var(" ++ cssVar n ++ ")"
+  VPx n -> show n ++ "px"
+  VMs n -> show n ++ "ms"
+  VHundredths n -> hundredths n
+  VInt n -> show n
+  VStack ss -> intercalate ", " (map quote ss)
+  VText t -> t
+  VByMode _ _ -> ""
+  where quote s = if ' ' `elem` s then "\"" ++ s ++ "\"" else s
+
+-- | Colours and anything aliasing colours or semantics: these must follow the theme scope.
+scoped :: Entry -> Bool
+scoped e = case entryVal e of VByMode _ _ -> True; VRef n -> domain n `elem` ["color", "semantic"]; _ -> domain (entryName e) == "semantic"
+
+emitted :: Entry -> Bool
+emitted e = domain (entryName e) `notElem` ["syntax"] && entryName e /= name ["mark", "asset"]
+
+vars :: Mode -> [Entry] -> [String]
+vars m es = ["  " ++ cssVar (entryName e) ++ ": " ++ val m (entryVal e) ++ ";" | e <- es]
+
+block :: String -> [String] -> String
+block sel ds = sel ++ " {\n" ++ unlines ds ++ "}\n"
+
+scheme :: Mode -> String
+scheme m = "  color-scheme: " ++ (if m == Dark then "dark" else "light") ++ ";"
+
+-- | @dark.css@ / @light.css@: one fixed theme, for consumers that do not want the switch.
+modeSheet :: Mode -> String
+modeSheet m = banner ++ block ":root" (scheme m : vars m (filter (\e -> emitted e && scoped e) canonical))
+
+banner :: String
+banner = "/* Generated from the Rasika canon (Rasika.Core.Canon). Do not edit. */\n"
+
+stylesheet :: String
+stylesheet = concat
+  [ banner, fonts, "\n", block ":root" (vars Dark (filter (\e -> emitted e && not (scoped e)) canonical) ++ densityDefault), "\n"
+  , block ":root, [data-theme=\"dark\"]" themeDark, "\n"
+  , "@media (prefers-color-scheme: light) {\n" ++ block "  :root:not([data-theme])" themeLight ++ "}\n\n"
+  , block "[data-theme=\"light\"]" themeLight, "\n"
+  , block "[data-density=\"compact\"]" compact, "\n", reducedMotion, "\n", baseRules, "\n"
+  , unlines (concatMap typeClass everything), unlines (concatMap componentRules everything)
+  , unlines (map syntaxRule everything), unlines (map diagnosticRule everything) ]
+  where
+    themeOf m = scheme m : vars m (filter (\e -> emitted e && scoped e) canonical)
+    themeDark = themeOf Dark
+    themeLight = themeOf Light
+    densityDefault = ["  --rasika-pad-y: var(--rasika-density-cozy-pad-y);", "  --rasika-pad-x: var(--rasika-density-cozy-pad-x);"]
+    compact = ["  --rasika-pad-y: var(--rasika-density-compact-pad-y);", "  --rasika-pad-x: var(--rasika-density-compact-pad-x);"]
+
+fonts :: String
+fonts = "@import url(\"https://fonts.googleapis.com/css2?" ++ intercalate "&" (map googleQuery (everything :: [Family])) ++ "&display=swap\");\n"
+
+reducedMotion :: String
+reducedMotion = "@media (prefers-reduced-motion: reduce) {\n  :root {\n" ++ unlines ["    --rasika-motion-" ++ slug x ++ ": 0ms;" | x <- (everything :: [Motion])] ++ "  }\n}\n"
+
+sem :: String -> String
+sem s = "var(--rasika-semantic-" ++ s ++ ")"
+
+groundVar :: Ground -> String
+groundVar = sem . \case Floor -> "canvas"; Plane -> "surface"; Lift -> "raised"
+
+typeDecls :: Role -> [String]
+typeDecls r = ["font-" ++ k ++ ": var(--rasika-type-" ++ slug r ++ "-" ++ v ++ ");" | (k, v) <- [("family", "family"), ("size", "size"), ("weight", "weight")]]
+  ++ ["line-height: var(--rasika-type-" ++ slug r ++ "-leading);"]
+
+typeClass :: Role -> [String]
+typeClass r = [".rk-type-" ++ slug r ++ " {"] ++ map ("  " ++) (typeDecls r ++ [lig | r == Code]) ++ ["}"]
+  where lig = "font-variant-ligatures: contextual common-ligatures;"
+
+baseRules :: String
+baseRules = unlines
+  [ "html { background: " ++ groundVar Floor ++ "; color: " ++ sem "foreground" ++ "; " ++ unwords (typeDecls Body) ++ " }"
+  , "a { color: " ++ sem "link" ++ "; }"
+  , ":focus-visible { outline: var(--rasika-focus-ring-width) solid " ++ sem "focus" ++ "; outline-offset: var(--rasika-focus-ring-offset); }"
+  , "::selection { background: " ++ groundVar Lift ++ "; }"
+  , "input, textarea, .rk-code-editor, .rk-terminal { caret-color: " ++ sem "current" ++ "; }"
+  , "code, pre, kbd { " ++ unwords (typeDecls Code) ++ " font-variant-ligatures: contextual common-ligatures; }" ]
+
+decls :: Visual -> [String]
+decls v = ["background: " ++ groundVar (fill v) ++ ";", "color: " ++ sem (slug (content v)) ++ ";", "border-color: " ++ sem (slug (edge v)) ++ ";"]
+
+padding :: Kind -> String
+padding = \case
+  Control -> "var(--rasika-pad-y) var(--rasika-pad-x)"
+  Indicator -> "var(--rasika-space-1) var(--rasika-space-2)"
+  _ -> "var(--rasika-space-4)"
+
+fontRole :: Kind -> Role
+fontRole = \case Control -> Label; Indicator -> Caption; Editor -> Code; _ -> Body
+
+-- | CSS hooks per state: the pseudo-class or ARIA state a consumer's markup already has, plus @data-state@
+-- for markup that cannot (and for galleries that must show a state at rest).
+hooks :: State -> [String]
+hooks s = pseudo ++ ["[data-state=\"" ++ slug s ++ "\"]"]
+  where
+    pseudo = case s of
+      Normal -> []
+      Hover -> [":hover:not(:disabled):not([aria-disabled=\"true\"])"]
+      Focus -> [":focus-visible"]
+      Active -> [":active", "[aria-pressed=\"true\"]"]
+      Selected -> ["[aria-selected=\"true\"]"]
+      Current -> ["[aria-current=\"true\"]", "[aria-current=\"page\"]"]
+      Modified -> []
+      Error -> ["[aria-invalid=\"true\"]"]
+      Warning -> []
+      Success -> []
+      Info -> []
+      Disabled -> [":disabled", "[aria-disabled=\"true\"]"]
+
+componentRules :: Component -> [String]
+componentRules c = block' sel (own ++ decls b) : [block' (intercalate ",\n" [sel ++ h | h <- hooks s]) d | s <- everything, s /= Normal, let d = diff s, not (null d)]
+  where
+    sel = ".rk-" ++ slug c
+    k = kind c
+    b = visual c Normal
+    own = [ "box-sizing: border-box;", "border-style: solid;", "border-width: var(--rasika-border-width);"
+          , "border-radius: var(--rasika-radius-" ++ kebab (drop 1 (show (radius c))) ++ ");", "padding: " ++ padding k ++ ";" ]
+          ++ typeDecls (fontRole k)
+          ++ ["transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);"]
+    diff s = let v = visual c s in [x | (x, y) <- zip (decls v) (decls b), x /= y]
+    block' sl ds = sl ++ " {\n" ++ unlines (map ("  " ++) ds) ++ "}"
+
+styleDecls :: Style -> [String]
+styleDecls st = ["color: " ++ sem (slug (tone st)) ++ ";"] ++ ["font-style: italic;" | slant st == Italic] ++ under
+  where
+    under = case line st of
+      NoLine -> []
+      Underline -> ["text-decoration: underline;"]
+      Wavy -> ["text-decoration: underline wavy " ++ sem (slug (tone st)) ++ ";", "text-underline-offset: var(--rasika-space-1);"]
+
+rule :: String -> Style -> String
+rule sel st = sel ++ " { " ++ unwords (styleDecls st) ++ " }"
+
+syntaxRule :: Syntax -> String
+syntaxRule s = rule (".hs-" ++ kebab (drop 2 (show s))) (syntaxStyle s)
+
+diagnosticRule :: Severity -> String
+diagnosticRule s = let a = appearance s in rule (".diag-" ++ slug s) (Style (aTone a) Upright (aLine a))
