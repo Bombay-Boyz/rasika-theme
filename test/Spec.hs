@@ -3,7 +3,7 @@ module Main (main) where
 import Control.Monad (forM)
 import GHC.IO.Encoding (setLocaleEncoding, utf8)
 import Data.Char (isHexDigit)
-import Data.List (foldl', isInfixOf, isPrefixOf, isSuffixOf, nub, sort, tails)
+import Data.List (isInfixOf, isPrefixOf, isSuffixOf, nub, sort, tails)
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S
 import System.Directory (doesDirectoryExist, listDirectory)
@@ -231,8 +231,8 @@ suite = do
     it "every render resets" $ render (Term Xterm256 False) light (syntaxStyle HsKeyword) "x" `shouldSatisfy` isSuffixOf reset
     it "nearestXterm is exact on cube corners" $ (nearestXterm (Rgb 0 0 0), nearestXterm (Rgb 255 255 255)) `shouldBe` (16, 231)
     it "nearestXterm never selects a redefinable system colour (property)" $ forAll genRgb $ \c -> nearestXterm c >= 16
-    it "scales to a large input (stack-safe, 10^5 colours)" $
-      foldl' (\a n -> a + fromIntegral (nearestXterm (Rgb (fromIntegral n) 7 9)) :: Int) 0 [1 .. 100000 :: Int] `shouldSatisfy` (> 0)
+    it "scales to a large input (strict sum over 10^5 colours; sum is a strict fold in base >= 4.16)" $
+      sum [fromIntegral (nearestXterm (Rgb (fromIntegral n) 7 9)) | n <- [1 .. 100000 :: Int]] `shouldSatisfy` (> (0 :: Int))
 
   describe "terminal palette (OSC 4)" $ do
     it "has sixteen distinct slots per mode" $

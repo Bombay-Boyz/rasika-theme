@@ -4,8 +4,9 @@
 module Rasika.Core.Colour (Rgb (..), hex, luminance, contrast, mix, nearestXterm) where
 
 import Data.Char (toUpper)
-import Data.List (foldl')
+import Data.Foldable (minimumBy)
 import Data.List.NonEmpty (NonEmpty (..))
+import Data.Ord (comparing)
 import Data.Word (Word8)
 import Numeric (showHex)
 
@@ -36,13 +37,13 @@ mix p (Rgb r g b) (Rgb r' g' b') = Rgb (ch r r') (ch g g') (ch b b')
     ch x y = fromIntegral ((q * fromIntegral x + (100 - q) * fromIntegral y + 50) `div` 100 :: Int)
 
 -- | Nearest entry of the xterm-256 colour cube and grey ramp (indices 16–255), by squared sRGB distance.
--- One strict left fold over the candidates (4.1, 4.10). The 16 system colours are excluded: terminals let
--- users redefine them.
+-- 'minimumBy' over a 'NonEmpty' is total, a single strict pass (4.1, 4.10), and keeps the first of equals.
+-- (Deliberately not @foldl'@: it moved into the Prelude in GHC 9.10, which would make an explicit import a
+-- -Wunused-imports error on newer compilers and a missing name on older ones.) The 16 system colours are
+-- excluded: terminals let users redefine them.
 nearestXterm :: Rgb -> Word8
-nearestXterm (Rgb cr cg cb) = fst (foldl' closer first rest)
+nearestXterm (Rgb cr cg cb) = fst (minimumBy (comparing dist) xterm)
   where
-    first :| rest = xterm
-    closer best cand = if dist cand < dist best then cand else best
     dist (_, Rgb r g b) = sq r cr + sq g cg + sq b cb
     sq x y = (fromIntegral x - fromIntegral y :: Int) ^ (2 :: Int)
 
