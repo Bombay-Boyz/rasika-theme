@@ -49,8 +49,8 @@ Everything below is OUR decision, not the PDF's.
 | `syntax.error.line` | `wavy` | inferred — adjustable |  |
 | `editor.selection` | dark `#2B213C` / light `#EDE7F7` | inferred — adjustable |  |
 | `editor.active-line-number` | dark `#F4B03E` / light `#A85F00` | inferred — adjustable |  |
-| `editor.cursor` | dark `#F4B03E` / light `#A85F00` | inferred — adjustable |  |
-| `editor.active-tab-marker` | dark `#F4B03E` / light `#A85F00` | inferred — adjustable |  |
+| `editor.cursor` | dark `#F4B03E` / light `#F4B03E` | inferred — adjustable |  |
+| `editor.active-tab-marker` | dark `#F4B03E` / light `#F4B03E` | inferred — adjustable |  |
 | `editor.diff-added` | dark `#7CC49A` / light `#2A7D52` | inferred — adjustable |  |
 | `editor.diff-removed` | dark `#F0646E` / light `#C93A45` | inferred — adjustable |  |
 | `editor.diff-changed` | dark `#6FB1E8` / light `#2563B0` | inferred — adjustable |  |

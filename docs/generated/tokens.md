@@ -30,7 +30,7 @@
 | `semantic.border` | → `color.line` | specified |
 | `semantic.action` | → `color.violet` | specified |
 | `semantic.focus` | → `color.violet` | specified |
-| `semantic.current` | → `color.saffron-ink` | specified |
+| `semantic.current` | → `color.saffron` | specified |
 | `semantic.success` | → `color.cardamom-ink` | specified |
 | `semantic.warning` | → `color.saffron-ink` | specified |
 | `semantic.error` | → `color.chili` | specified |
@@ -127,8 +127,8 @@
 | `editor.current-line` | dark `#2A2138` / light `#EFE9F7` | specified |
 | `editor.line-number` | dark `#7F7396` / light `#8A7FA0` | specified |
 | `editor.active-line-number` | dark `#F4B03E` / light `#A85F00` | inferred |
-| `editor.cursor` | dark `#F4B03E` / light `#A85F00` | inferred |
-| `editor.active-tab-marker` | dark `#F4B03E` / light `#A85F00` | inferred |
+| `editor.cursor` | dark `#F4B03E` / light `#F4B03E` | inferred |
+| `editor.active-tab-marker` | dark `#F4B03E` / light `#F4B03E` | inferred |
 | `editor.diff-added` | dark `#7CC49A` / light `#2A7D52` | inferred |
 | `editor.diff-removed` | dark `#F0646E` / light `#C93A45` | inferred |
 | `editor.diff-changed` | dark `#6FB1E8` / light `#2563B0` | inferred |

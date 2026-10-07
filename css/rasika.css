@@ -107,7 +107,7 @@
   --rasika-semantic-border: var(--rasika-color-line);
   --rasika-semantic-action: var(--rasika-color-violet);
   --rasika-semantic-focus: var(--rasika-color-violet);
-  --rasika-semantic-current: var(--rasika-color-saffron-ink);
+  --rasika-semantic-current: var(--rasika-color-saffron);
   --rasika-semantic-success: var(--rasika-color-cardamom-ink);
   --rasika-semantic-warning: var(--rasika-color-saffron-ink);
   --rasika-semantic-error: var(--rasika-color-chili);
@@ -194,7 +194,7 @@
   --rasika-semantic-border: var(--rasika-color-line);
   --rasika-semantic-action: var(--rasika-color-violet);
   --rasika-semantic-focus: var(--rasika-color-violet);
-  --rasika-semantic-current: var(--rasika-color-saffron-ink);
+  --rasika-semantic-current: var(--rasika-color-saffron);
   --rasika-semantic-success: var(--rasika-color-cardamom-ink);
   --rasika-semantic-warning: var(--rasika-color-saffron-ink);
   --rasika-semantic-error: var(--rasika-color-chili);
@@ -219,8 +219,8 @@
   --rasika-editor-current-line: #EFE9F7;
   --rasika-editor-line-number: #8A7FA0;
   --rasika-editor-active-line-number: #A85F00;
-  --rasika-editor-cursor: #A85F00;
-  --rasika-editor-active-tab-marker: #A85F00;
+  --rasika-editor-cursor: #F4B03E;
+  --rasika-editor-active-tab-marker: #F4B03E;
   --rasika-editor-diff-added: #2A7D52;
   --rasika-editor-diff-removed: #C93A45;
   --rasika-editor-diff-changed: #2563B0;
@@ -281,7 +281,7 @@
   --rasika-semantic-border: var(--rasika-color-line);
   --rasika-semantic-action: var(--rasika-color-violet);
   --rasika-semantic-focus: var(--rasika-color-violet);
-  --rasika-semantic-current: var(--rasika-color-saffron-ink);
+  --rasika-semantic-current: var(--rasika-color-saffron);
   --rasika-semantic-success: var(--rasika-color-cardamom-ink);
   --rasika-semantic-warning: var(--rasika-color-saffron-ink);
   --rasika-semantic-error: var(--rasika-color-chili);
@@ -306,8 +306,8 @@
   --rasika-editor-current-line: #EFE9F7;
   --rasika-editor-line-number: #8A7FA0;
   --rasika-editor-active-line-number: #A85F00;
-  --rasika-editor-cursor: #A85F00;
-  --rasika-editor-active-tab-marker: #A85F00;
+  --rasika-editor-cursor: #F4B03E;
+  --rasika-editor-active-tab-marker: #F4B03E;
   --rasika-editor-diff-added: #2A7D52;
   --rasika-editor-diff-removed: #C93A45;
   --rasika-editor-diff-changed: #2563B0;

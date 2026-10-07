@@ -18,6 +18,10 @@
 | Dark | `#9B7BE0` violet | lift | glyph-use | 4.59:1 | 3.0:1 | PASS | focus |
 | Dark | `#9B7BE0` violet | selection | text-use | 4.55:1 | 4.5:1 | PASS | action |
 | Dark | `#9B7BE0` violet | selection | glyph-use | 4.55:1 | 3.0:1 | PASS | focus |
+| Dark | `#F4B03E` saffron | floor | glyph-use | 9.79:1 | 3.0:1 | PASS | current |
+| Dark | `#F4B03E` saffron | plane | glyph-use | 9.11:1 | 3.0:1 | PASS | current |
+| Dark | `#F4B03E` saffron | lift | glyph-use | 8.1:1 | 3.0:1 | PASS | current |
+| Dark | `#F4B03E` saffron | selection | glyph-use | 8.03:1 | 3.0:1 | PASS | current |
 | Dark | `#F0646E` chili | floor | text-use | 5.94:1 | 4.5:1 | PASS | error hole |
 | Dark | `#F0646E` chili | plane | text-use | 5.53:1 | 4.5:1 | PASS | error hole |
 | Dark | `#F0646E` chili | lift | text-use | 4.92:1 | 4.5:1 | PASS | error hole |
@@ -27,13 +31,9 @@
 | Dark | `#6FB1E8` indigo | lift | text-use | 6.65:1 | 4.5:1 | PASS | info link |
 | Dark | `#6FB1E8` indigo | selection | text-use | 6.59:1 | 4.5:1 | PASS | info link |
 | Dark | `#F4B03E` saffron-ink | floor | text-use | 9.79:1 | 4.5:1 | PASS | warning keyword |
-| Dark | `#F4B03E` saffron-ink | floor | glyph-use | 9.79:1 | 3.0:1 | PASS | current |
 | Dark | `#F4B03E` saffron-ink | plane | text-use | 9.11:1 | 4.5:1 | PASS | warning keyword |
-| Dark | `#F4B03E` saffron-ink | plane | glyph-use | 9.11:1 | 3.0:1 | PASS | current |
 | Dark | `#F4B03E` saffron-ink | lift | text-use | 8.1:1 | 4.5:1 | PASS | warning keyword |
-| Dark | `#F4B03E` saffron-ink | lift | glyph-use | 8.1:1 | 3.0:1 | PASS | current |
 | Dark | `#F4B03E` saffron-ink | selection | text-use | 8.03:1 | 4.5:1 | PASS | warning keyword |
-| Dark | `#F4B03E` saffron-ink | selection | glyph-use | 8.03:1 | 3.0:1 | PASS | current |
 | Dark | `#7CC49A` cardamom-ink | floor | text-use | 8.99:1 | 4.5:1 | PASS | success |
 | Dark | `#7CC49A` cardamom-ink | plane | text-use | 8.37:1 | 4.5:1 | PASS | success |
 | Dark | `#7CC49A` cardamom-ink | lift | text-use | 7.44:1 | 4.5:1 | PASS | success |
@@ -80,6 +80,10 @@
 | Light | `#6A44B8` violet | lift | glyph-use | 5.64:1 | 3.0:1 | PASS | focus |
 | Light | `#6A44B8` violet | selection | text-use | 5.55:1 | 4.5:1 | PASS | action |
 | Light | `#6A44B8` violet | selection | glyph-use | 5.55:1 | 3.0:1 | PASS | focus |
+| Light | `#F4B03E` saffron | floor | glyph-use | 1.75:1 | 3.0:1 | FAIL (waived) | current |
+| Light | `#F4B03E` saffron | plane | glyph-use | 1.89:1 | 3.0:1 | FAIL (waived) | current |
+| Light | `#F4B03E` saffron | lift | glyph-use | 1.59:1 | 3.0:1 | FAIL (waived) | current |
+| Light | `#F4B03E` saffron | selection | glyph-use | 1.56:1 | 3.0:1 | FAIL (waived) | current |
 | Light | `#C93A45` chili | floor | text-use | 4.66:1 | 4.5:1 | PASS | error hole |
 | Light | `#C93A45` chili | plane | text-use | 5.03:1 | 4.5:1 | PASS | error hole |
 | Light | `#C93A45` chili | lift | text-use | 4.23:1 | 4.5:1 | FAIL (waived) | error hole |
@@ -89,13 +93,9 @@
 | Light | `#2563B0` indigo | lift | text-use | 5.06:1 | 4.5:1 | PASS | info link |
 | Light | `#2563B0` indigo | selection | text-use | 4.98:1 | 4.5:1 | PASS | info link |
 | Light | `#A85F00` saffron-ink | floor | text-use | 4.52:1 | 4.5:1 | PASS | warning keyword |
-| Light | `#A85F00` saffron-ink | floor | glyph-use | 4.52:1 | 3.0:1 | PASS | current |
 | Light | `#A85F00` saffron-ink | plane | text-use | 4.88:1 | 4.5:1 | PASS | warning keyword |
-| Light | `#A85F00` saffron-ink | plane | glyph-use | 4.88:1 | 3.0:1 | PASS | current |
 | Light | `#A85F00` saffron-ink | lift | text-use | 4.11:1 | 4.5:1 | FAIL (waived) | warning keyword |
-| Light | `#A85F00` saffron-ink | lift | glyph-use | 4.11:1 | 3.0:1 | PASS | current |
 | Light | `#A85F00` saffron-ink | selection | text-use | 4.04:1 | 4.5:1 | FAIL (waived) | warning keyword |
-| Light | `#A85F00` saffron-ink | selection | glyph-use | 4.04:1 | 3.0:1 | PASS | current |
 | Light | `#2A7D52` cardamom-ink | floor | text-use | 4.68:1 | 4.5:1 | PASS | success |
 | Light | `#2A7D52` cardamom-ink | plane | text-use | 5.06:1 | 4.5:1 | PASS | success |
 | Light | `#2A7D52` cardamom-ink | lift | text-use | 4.25:1 | 4.5:1 | FAIL (waived) | success |

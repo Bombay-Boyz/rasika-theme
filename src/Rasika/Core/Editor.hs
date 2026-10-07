@@ -22,7 +22,8 @@ data UiScope
 selectionPercent :: Mode -> Int
 selectionPercent = \case Dark -> 15; Light -> 8
 
--- | Saffron marks "you are here" (cursor, active line, active tab, REPL prompt) in its text-safe tier;
+-- | Saffron marks "you are here": the cursor and active-tab marker in the guide's raw saffron, the active line
+-- number and REPL prompt (text) in its text-safe tier;
 -- chili marks only what must be fixed; cardamom what passed. Line numbers are the guide's comment colour.
 uiPaint :: Mode -> UiScope -> Paint
 uiPaint m = \case
@@ -30,8 +31,8 @@ uiPaint m = \case
   CurrentLine -> Pure Raised
   LineNumber -> Pure SynComment
   ActiveLineNumber -> Pure SaffronInk
-  Cursor -> Pure SaffronInk
-  ActiveTabMarker -> Pure SaffronInk
+  Cursor -> Pure Saffron          -- HTML guide .caret: raw saffron, both themes
+  ActiveTabMarker -> Pure Saffron -- HTML guide .tab.on / .rail .b.on: raw saffron, both themes
   DiffAdded -> Pure CardamomInk
   DiffRemoved -> Pure Chili
   DiffChanged -> Pure Indigo

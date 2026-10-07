@@ -10,7 +10,7 @@
     "active-tab-marker": {
       "$value": {
         "dark": "#F4B03E",
-        "light": "#A85F00"
+        "light": "#F4B03E"
       },
       "$provenance": "inferred"
     },
@@ -24,7 +24,7 @@
     "cursor": {
       "$value": {
         "dark": "#F4B03E",
-        "light": "#A85F00"
+        "light": "#F4B03E"
       },
       "$provenance": "inferred"
     },

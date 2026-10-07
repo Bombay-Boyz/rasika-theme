@@ -36,8 +36,8 @@ Adopted: scopes-not-colours, one hex module, total schemes, contrast validated i
 audited against text, hand-defined ANSI-16, default Dark. Differences: this package is the shared canon for the
 terminal editor *and* the website (the GTK emitters `GtkCss` / `GtkSourceScheme` are not built; they are one pure
 function each over `tokens/*.json` or `canonical`), `Role` is `Meaning` from day one, and the light-theme
-accent darkenings proposed in §7 are **not** applied: the guide's own values are used and the eight resulting
-sub-4.5 pairs are pinned as waivers (see `docs/generated/accessibility.md`).
+accent darkenings proposed in §7 are **not** applied: the guide's own values are used and the resulting
+sub-threshold pairs are pinned as waivers (see `docs/generated/accessibility.md`).
 
 ## Architecture
 
@@ -103,4 +103,4 @@ Add `Rasika.Adapter.X :: [Entry] -> [(FilePath,String)]` and one line in `Rasika
 | 2.15 dedicated error module | partial | the only failures are I/O in `app/Generate.hs` (`GenerateError`, closed, path-bearing); the core is total |
 | 5.7 prior-art bug log | not done | no third-party parser/renderer is implemented |
 | 2.12 freeze file | not done | add `cabal.project.freeze` on the first online build |
-| Contrast (AA everywhere) | 8 waivers + comments quiet | the guide's own light values (keyword, string, red) are 4.04–4.25:1 on Raised/selection; its comment colour is 3.1–4.2:1 by design. Pinned by tests; resolving needs a brand decision (candidates in the architecture doc §7). |
+| Contrast (AA everywhere) | 12 pinned waivers + comments quiet | brand decision: the guide wins. Its light keyword/string/red are 4.04–4.25:1 on Raised/selection (8 pairs); its raw-saffron caret and markers are 1.5–1.9:1 on light (4 pairs); comments are 3.1–4.2:1 by design. All pinned by tests; alternatives in `docs/decisions.md`. |

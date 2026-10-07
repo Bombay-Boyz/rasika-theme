@@ -108,8 +108,9 @@ suite = do
       map meaning [Mn.Focus, Mn.Action] `shouldBe` replicate 2 Violet
       map meaning [Mn.Type, Mn.Constructor] `shouldBe` replicate 2 SynType
       swatch Light SynType `shouldBe` swatch Light Violet
-    it "saffron means 'you are here': current and keywords only (plus warning)" $
-      [m | m <- everything, meaning m == SaffronInk] `shouldBe` [Mn.Current, Mn.Warning, Mn.Keyword]
+    it "saffron means 'you are here': current is raw saffron; warning and keyword are its text tier" $ do
+      [m | m <- everything, meaning m == Saffron] `shouldBe` [Mn.Current]
+      [m | m <- everything, meaning m == SaffronInk] `shouldBe` [Mn.Warning, Mn.Keyword]
     it "chili is reserved for problems" $ [m | m <- everything, meaning m == Chili] `shouldBe` [Mn.Error, Mn.Hole]
     it "every semantic token and ground resolves to an existing colour token" $ do
       let env = M.fromList [(entryName e, e) | e <- canonical]
@@ -206,9 +207,12 @@ suite = do
     it "dark theme has zero failures" $ [f | f@(m, _, _) <- failures, m == Dark] `shouldBe` []
     it "no brand colour was altered to pass: every waived pair is genuinely below 4.5" $
       and [contrast (swatch m fg) (backdropRgb m bg) < 4.5 | (m, fg, bg) <- waivers] `shouldBe` True
-    it "waivers are light-only and never fall below 4:1" $ do
+    it "waivers are light-only; text waivers never fall below 4:1" $ do
       [m | (m, _, _) <- waivers, m /= Light] `shouldBe` []
-      minimum [contrast (swatch m fg) (backdropRgb m bg) | (m, fg, bg) <- waivers] `shouldSatisfy` (>= 4.0)
+      minimum [contrast (swatch m fg) (backdropRgb m bg) | (m, fg, bg) <- waivers, fg /= Saffron] `shouldSatisfy` (>= 4.0)
+    it "waived marks are glyph uses of raw saffron; every other waiver is text; marks never fall below 1.5:1" $ do
+      [(rFg r, rUse r) | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers, (rFg r == Saffron) /= (rUse r == GlyphUse)] `shouldBe` []
+      minimum [contrast (swatch m Saffron) (backdropRgb m bg) | (m, Saffron, bg) <- waivers] `shouldSatisfy` (>= 1.5)
     it "the guide's comment colour is quiet, not AA: it keeps a 3:1 floor on every backdrop in both modes" $
       [(rMode r, rBg r, rRatio r) | r <- audit, rUse r == QuietUse, rRatio r < 3] `shouldBe` []
     it "on-violet text meets AA on a violet fill, on-saffron on a saffron fill" $
@@ -251,10 +255,14 @@ suite = do
     it "every scope resolves to a colour distinct from the editor floor, in both modes" $
       [(m, u) | m <- everything, u <- everything :: [Ed.UiScope], Ed.paintRgb m (Ed.uiPaint m u) == swatch m Ink] `shouldBe` []
     it "signals meant to be seen as glyphs keep 3:1 on floor and plane" $
-      [(m, u, g) | m <- everything, u <- [Ed.Cursor, Ed.ActiveTabMarker, Ed.DiffAdded, Ed.DiffRemoved, Ed.DiffChanged, Ed.StatusPassed, Ed.StatusBuilding, Ed.StatusHole, Ed.StatusFailed, Ed.GhciPrompt, Ed.GhciError]
+      [(m, u, g) | m <- everything, u <- [Ed.DiffAdded, Ed.DiffRemoved, Ed.DiffChanged, Ed.StatusPassed, Ed.StatusBuilding, Ed.StatusHole, Ed.StatusFailed, Ed.GhciPrompt, Ed.GhciError]
               , g <- [Floor, Plane], contrast (Ed.paintRgb m (Ed.uiPaint m u)) (swatch m (groundSwatch g)) < 3] `shouldBe` []
-    it "saffron marks position: cursor, active line and tab, REPL prompt" $
-      [u | u <- everything, Ed.uiPaint Dark u == Ed.Pure SaffronInk] `shouldBe` [Ed.ActiveLineNumber, Ed.Cursor, Ed.ActiveTabMarker, Ed.GhciPrompt]
+    it "saffron marks position: the caret and active-tab marker are the guide's raw saffron in BOTH modes" $
+      [(m, u) | m <- everything, u <- everything, Ed.uiPaint m u == Ed.Pure Saffron] `shouldBe` [(m, u) | m <- everything, u <- [Ed.Cursor, Ed.ActiveTabMarker]]
+    it "position text (active line number, REPL prompt) uses the text-safe tier" $
+      [u | u <- everything, Ed.uiPaint Dark u == Ed.Pure SaffronInk] `shouldBe` [Ed.ActiveLineNumber, Ed.GhciPrompt]
+    it "in dark the saffron marks keep 3:1 on every plane" $
+      [u | u <- [Ed.Cursor, Ed.ActiveTabMarker], g <- everything, contrast (Ed.paintRgb Dark (Ed.uiPaint Dark u)) (swatch Dark (groundSwatch g)) < 3] `shouldBe` []
     it "the selection wash is distinguishable from the current line in both modes" $
       [m | m <- everything, Ed.selectionRgb m == swatch m Raised] `shouldBe` []
     it "the current line is the brand's Raised plane" $ Ed.uiPaint Light Ed.CurrentLine `shouldBe` Ed.Pure Raised

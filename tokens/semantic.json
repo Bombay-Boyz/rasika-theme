@@ -26,7 +26,7 @@
       "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "current": {
-      "$value": "{color.saffron-ink}",
+      "$value": "{color.saffron}",
       "$provenance": "specified",
       "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },

@@ -50,11 +50,20 @@ audit = [Row m fg bg u ms (contrast (swatch m fg) (backdropRgb m bg)) | ((m, fg,
 failures :: [(Mode, Swatch, Backdrop)]
 failures = [(rMode r, rFg r, rBg r) | r <- audit, not (passes r)]
 
--- | The known gaps, all in 'Light' and all caused by the guide's OWN values, stated rather than papered over.
--- The guide's keyword colour (#A85F00, its saffron-text), string colour (#2A7D52) and red (#C93A45) are
--- 4.11–4.68:1 on the light 'Raised' plane and on the selection wash, a hair under AA. Every one is also
--- encoded redundantly (underline, glyph, label, position). Resolving them needs a brand decision: the
--- architecture doc proposes #915E08 / #29774E / #C33640.
+-- | The known gaps, all in 'Light' and all caused by the guide's OWN values, which this system follows exactly
+-- (brand decision, docs/decisions.md: the guide wins over WCAG tuning). Two families:
+--
+-- * Text, 4.04–4.25:1 on Raised and the selection wash, a hair under AA: the guide's keyword colour
+--   (#A85F00, its saffron-text), string colour (#2A7D52) and red (#C93A45). Each is also encoded redundantly
+--   (underline, glyph, label, position).
+-- * Marks, 1.5–1.9:1: the raw saffron the guide paints the caret, active-tab and rail markers with in both
+--   themes. They are non-text indicators below WCAG 1.4.11's 3:1; position is also carried by the current-line
+--   plane, the tab's raised surface and its text weight.
+--
+-- Darker alternatives (architecture doc §7: #915E08 / #29774E / #C33640; #B7770A for marks) are recorded in
+-- docs/decisions.md and are a one-line change each if the brand ever chooses to adopt them.
 waivers :: [(Mode, Swatch, Backdrop)]
-waivers =
-  [ (Light, fg, bg) | (fg, bgs) <- [(SaffronInk, [OnGround Lift, OnSelection]), (CardamomInk, [OnGround Lift, OnSelection]), (SynString, [OnGround Lift, OnSelection]), (Chili, [OnGround Lift, OnSelection])], bg <- bgs ]
+waivers = [(Light, fg, bg) | (fg, bgs) <- [(SaffronInk, tinted), (CardamomInk, tinted), (SynString, tinted), (Chili, tinted), (Saffron, everywhere)], bg <- bgs]
+  where
+    tinted = [OnGround Lift, OnSelection]
+    everywhere = OnSelection : map OnGround everything

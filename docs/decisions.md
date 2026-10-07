@@ -30,11 +30,17 @@ the HTML tier directly; dark syntax colours therefore changed, and `Sampled` pro
 | Icon glyph geometry | authored | the guide shows icons as pictures; 16 paths drawn to its contract |
 | Mark colour | asset, `#FE8B01`-ish | the supplied artwork is orange, not `#F4B03E`; used untouched |
 
-## Open brand decisions
+## Brand decisions (resolved: the guide wins)
 
-1. **Light-theme accents on Raised and the selection wash.** Keyword/warning `#A85F00` (4.11), string/success
-   `#2A7D52` (4.25) and red `#C93A45` (4.23) miss AA by ≤0.4. Options: darken (architecture doc §7:
-   `#915E08`, `#29774E`, `#C33640`) or accept and keep redundant cues. Changing one line in `Brand.hs` and
-   deleting the matching `waivers` entry is the whole migration; the tests tell you if you missed one.
-2. **Comments are below AA by design** (3.1–4.2:1). The audit holds them to a 3:1 "quiet" floor.
-3. **Light cursor.** `#A85F00` is legible but brown; the doc suggests `#B7770A` (3.12:1) for 3:1-only glyphs.
+1. **Light-theme accents follow the guide exactly.** Keyword/warning `#A85F00` (4.11:1 on Raised), string/success
+   `#2A7D52` (4.25) and red `#C93A45` (4.23) stay as the guide specifies; the 8 resulting text pairs on the light
+   Raised plane and selection wash are pinned as waivers (`Rasika.Core.Contrast.waivers`). Alternatives considered
+   and *not* adopted: `#915E08`, `#29774E`, `#C33640` (architecture doc §7). Adopting any is a one-line change in
+   `Brand.hs` plus deleting its waiver entry; the tests say if you miss one.
+2. **"You are here" marks are raw saffron in both themes**, as the guide paints its caret (`.caret`), active-tab
+   marker (`.tab.on`) and rail marker (`.rail .b.on`). `semantic.current`, `editor.cursor` and
+   `editor.active-tab-marker` therefore resolve to `#F4B03E` in light too. That is 1.5–1.9:1 against light
+   surfaces, below WCAG 1.4.11's 3:1 for non-text marks; four more pinned waivers. Position is also carried by the
+   current-line plane, the tab's raised surface and its text colour. Alternative not adopted: `#B7770A` (3.12:1).
+   Saffron TEXT (keywords, warnings, REPL prompt, active line number) keeps the guide's `--saffron-text`.
+3. **Comments are below AA by design** (3.1–4.2:1) and held to a 3:1 "quiet" floor.

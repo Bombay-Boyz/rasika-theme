@@ -3,6 +3,13 @@
 This project follows the PVP. The public surface is `Rasika`, the generated `--rasika-*` CSS variables and
 `tokens/*.json`; everything under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release.
 
+## 0.2.1.0
+
+- **Brand decisions, guide wins:** light-theme keyword/string/red keep the guide's values (8 text pairs waived).
+  `semantic.current`, `editor.cursor` and `editor.active-tab-marker` are the guide's raw saffron `#F4B03E` in
+  BOTH themes (previously the darker text tier in light) — a visible change in the light theme.
+- Contrast waivers grow from 8 to 12 pairs: the four light-theme saffron marks (1.5–1.9:1, non-text).
+
 ## 0.2.0.1
 
 - Dark is now the default regardless of OS setting; `data-theme="auto"` opts in to following the OS.

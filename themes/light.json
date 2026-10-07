@@ -163,7 +163,7 @@
     },
     "active-tab-marker": {
       "dark": "#F4B03E",
-      "light": "#A85F00"
+      "light": "#F4B03E"
     },
     "current-line": {
       "dark": "#2A2138",
@@ -171,7 +171,7 @@
     },
     "cursor": {
       "dark": "#F4B03E",
-      "light": "#A85F00"
+      "light": "#F4B03E"
     },
     "diff-added": {
       "dark": "#7CC49A",
@@ -228,7 +228,7 @@
     "canvas": "#F8F5FC",
     "comment": "#8A7FA0",
     "constructor": "#6A44B8",
-    "current": "#A85F00",
+    "current": "#F4B03E",
     "error": "#C93A45",
     "focus": "#6A44B8",
     "foreground": "#231A33",
