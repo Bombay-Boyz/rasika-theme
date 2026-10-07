@@ -298,6 +298,10 @@ suite = do
       let ps = map fst (artifacts "") in length ps `shouldBe` S.size (S.fromList ps)
     it "the stylesheet defines every semantic variable the CSS API promises" $
       mapM_ (\m -> stylesheet `shouldContain` ("--rasika-semantic-" ++ slug m ++ ":")) (everything :: [Meaning])
+    it "dark is the default and the OS is followed only on opt-in (data-theme=auto)" $ do
+      stylesheet `shouldContain` ":root, [data-theme=\"dark\"] {"
+      stylesheet `shouldContain` ":root[data-theme=\"auto\"] {"
+      stylesheet `shouldSatisfy` (not . isInfixOf ":root:not([data-theme])")
     it "light scope redefines semantics (no frozen dark alias)" $
       stylesheet `shouldContain` "[data-theme=\"light\"] {\n  color-scheme: light;"
 

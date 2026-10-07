@@ -1,6 +1,8 @@
 -- | CSS custom properties plus a generated component layer. Both are RENDERINGS of the canon:
 -- tokens come from 'canonical'; component rules come from 'visual'. Nothing here decides a colour.
 --
+-- Dark is the default (architecture doc, decision 4). An OS-following page is opt-in: @data-theme="auto"@.
+--
 -- Scoped tokens (colours AND the semantic aliases that point at them) are declared together in every theme
 -- scope. Declaring an alias once at ':root' would freeze its dark value into nested @data-theme@ subtrees.
 module Rasika.Adapter.Css (stylesheet, modeSheet) where
@@ -58,7 +60,7 @@ stylesheet :: String
 stylesheet = concat
   [ banner, fonts, "\n", block ":root" (vars Dark (filter (\e -> emitted e && not (scoped e)) canonical) ++ densityDefault), "\n"
   , block ":root, [data-theme=\"dark\"]" themeDark, "\n"
-  , "@media (prefers-color-scheme: light) {\n" ++ block "  :root:not([data-theme])" themeLight ++ "}\n\n"
+  , "@media (prefers-color-scheme: light) {\n" ++ block "  :root[data-theme=\"auto\"]" themeLight ++ "}\n\n"
   , block "[data-theme=\"light\"]" themeLight, "\n"
   , block "[data-density=\"compact\"]" compact, "\n", reducedMotion, "\n", baseRules, "\n"
   , unlines (concatMap typeClass everything), unlines (concatMap componentRules everything)

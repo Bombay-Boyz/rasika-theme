@@ -65,7 +65,7 @@ Dependency direction is acyclic and points at the core; adapters import the core
 Editor (Haskell): `import qualified Rasika as R` → `R.colour R.dark R.Error`, `R.uiColour R.dark R.Cursor`,
 `R.syntaxStyle R.HsHole`, `Rasika.Adapter.Ansi.setPalette` (OSC 4),
 `Rasika.Adapter.Ansi.render term theme style text`. See `examples/editor/Main.hs` (no RGB literals).
-Website: `<link rel="stylesheet" href="css/rasika.css">`, set `data-theme="dark|light"` (default: OS preference) and
+Website: `<link rel="stylesheet" href="css/rasika.css">`, set `data-theme="dark|light"` (default: dark; `auto` follows the OS) and
 `data-density="compact"`. Use `var(--rasika-semantic-*)`; use generated classes `.rk-button`, `.hs-keyword`, …
 Component states bind to `:hover`, `:focus-visible`, `[aria-selected]`, `[aria-current]`, `[aria-invalid]`,
 `:disabled`, or `data-state="…"`.

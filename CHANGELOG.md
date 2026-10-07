@@ -3,6 +3,11 @@
 This project follows the PVP. The public surface is `Rasika`, the generated `--rasika-*` CSS variables and
 `tokens/*.json`; everything under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release.
 
+## 0.2.0.1
+
+- Dark is now the default regardless of OS setting; `data-theme="auto"` opts in to following the OS.
+- Portable across GHC 9.4–9.14 (no `foldl'`).
+
 ## 0.2.0.0
 
 ### Fidelity (brand guide HTML edition)

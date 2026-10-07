@@ -1,6 +1,6 @@
 cabal-version:      3.0
 name:               rasika-theme
-version:            0.2.0.0
+version:            0.2.0.1
 synopsis:           Rasika design system: a typed canon with ANSI, CSS and JSON adapters
 description:
   The visual identity of the Rasika Haskell editor and website as a typed, total, platform-independent

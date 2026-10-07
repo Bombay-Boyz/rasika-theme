@@ -164,7 +164,7 @@
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
+  :root[data-theme="auto"] {
   color-scheme: light;
   --rasika-color-ink: #F8F5FC;
   --rasika-color-surface: #FFFFFF;
