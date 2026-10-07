@@ -10,6 +10,8 @@ import Rasika.Core.Colour (hex)
 import Rasika.Core.Component (Component, State)
 import Rasika.Core.Contrast
 import Rasika.Core.Diagnostic
+import Rasika.Core.Editor (UiScope)
+import Rasika.Core.Terminal (Slot (..))
 import Rasika.Core.Icon (catalogueHue)
 import Rasika.Core.Meaning (Meaning, meaning)
 import Rasika.Core.Token
@@ -54,10 +56,20 @@ diagnostics = concat [el "p" [("class", "rk-diagnostic"), ("data-state", st s)] 
 
 contrastHtml :: String
 contrastHtml = table ["Mode", "Foreground", "Background", "Use", "Ratio", "Required", "Result"]
-  [ [show (rMode r), slug (rFg r), slug (rBg r), slug (rUse r), show (fromIntegral (round (rRatio r * 100) :: Int) / 100 :: Double), show (required (rUse r)), if passes r then "PASS" else "FAIL (waived)"] | r <- audit ]
+  [ [show (rMode r), slug (rFg r), backdrop (rBg r), slug (rUse r), show (fromIntegral (round (rRatio r * 100) :: Int) / 100 :: Double), show (required (rUse r)), if passes r then "PASS" else "FAIL (waived)"] | r <- audit ]
+
+backdrop :: Backdrop -> String
+backdrop = \case OnGround g -> slug g; OnSelection -> "selection"; OnFill sw -> "fill:" ++ slug sw
 
 typeSpecimens :: String
 typeSpecimens = concat [el "p" [("class", "rk-type-" ++ slug r)] (slug r) | r <- everything :: [Role]]
+
+editorTable :: String
+editorTable = table ["Scope", "Colour"] [[el "code" [] ("editor." ++ kebab (show u)), chipVar ("editor-" ++ kebab (show u))] | u <- everything :: [UiScope]]
+  ++ el "div" [("class", "row")] (concat [chipVar ("ansi-" ++ p ++ kebab (show sl)) | p <- ["", "bright-"], sl <- everything :: [Slot]])
+
+chipVar :: String -> String
+chipVar v = el "span" [("class", "chip"), ("title", v), ("style", "background: var(--rasika-" ++ v ++ ")")] ""
 
 -- | Marker name → fragment. The template places each with a line holding @<!--@name-->@.
 fragments :: String -> String
@@ -65,4 +77,4 @@ fragments = unlines . concatMap expand . lines
   where
     expand l = maybe [l] (: []) (lookup (dropWhile isSpace l) table')
     table' = [ ("<!--@colours-->", colourTable), ("<!--@semantics-->", semanticTable), ("<!--@icons-->", iconGrid), ("<!--@components-->", componentMatrix)
-             , ("<!--@syntax-->", syntaxBlock), ("<!--@diagnostics-->", diagnostics), ("<!--@contrast-->", contrastHtml), ("<!--@types-->", typeSpecimens), ("<!--@sprite-->", sprite) ]
+             , ("<!--@syntax-->", syntaxBlock), ("<!--@diagnostics-->", diagnostics), ("<!--@editor-->", editorTable), ("<!--@contrast-->", contrastHtml), ("<!--@types-->", typeSpecimens), ("<!--@sprite-->", sprite) ]

@@ -3,6 +3,10 @@
 -- Violet means /do this/, saffron /you are here/, chili /fix this/, cardamom /this succeeded/, indigo
 -- /information, reference/. 'meaning' is mode-independent: dark and light share ONE grammar, and the editor
 -- and the website resolve the same 'Action', 'Focus', 'Type' — never "editor violet" vs "website violet".
+--
+-- 'Type'…'Comment' resolve to the guide's tuned syntax tier ('SynType' …): the same hue family as their
+-- namesake (types are violet, functions indigo, strings cardamom, numbers lotus) at the lightness the guide
+-- chose for code on Ink. 'OnAction' and 'OnCurrent' are the text colours that sit ON a violet or saffron fill.
 module Rasika.Core.Meaning (Meaning (..), Ground (..), meaning, groundSwatch) where
 
 import Rasika.Core.Brand (Swatch (..))
@@ -10,18 +14,22 @@ import Rasika.Core.Brand (Swatch (..))
 data Meaning
   = Foreground | Subtle | Border
   | Action | Focus | Current | Success | Warning | Error | Info | Link | Hole
-  | Type | Constructor | Function | Keyword | Literal | Number | Pragma | Comment
+  | OnAction | OnCurrent
+  | Type | Constructor | Function | Keyword | Literal | Number | Pragma | Operator | Comment
   deriving (Eq, Ord, Show, Enum, Bounded)
 
 meaning :: Meaning -> Swatch
 meaning = \case
   Foreground -> Text;  Subtle -> Muted;  Border -> Line
-  Action -> Violet;    Focus -> Violet;   Type -> Violet;  Constructor -> Violet
+  Action -> Violet;    Focus -> Violet
+  OnAction -> OnViolet; OnCurrent -> OnSaffron
   Current -> SaffronInk; Warning -> SaffronInk; Keyword -> SaffronInk
-  Success -> CardamomInk; Literal -> CardamomInk
+  Success -> CardamomInk
   Error -> Chili;      Hole -> Chili
-  Info -> Indigo;      Link -> Indigo;    Function -> Indigo
-  Number -> Lotus;     Pragma -> Lotus;   Comment -> Muted
+  Info -> Indigo;      Link -> Indigo
+  Type -> SynType;     Constructor -> SynType;  Function -> SynFunction
+  Literal -> SynString; Number -> SynNumber;    Pragma -> SynNumber
+  Operator -> SynOperator; Comment -> SynComment
 
 -- | Depth without shadows (PDF p.9): there are exactly three planes, and no constructor for a shadow.
 data Ground = Floor | Plane | Lift deriving (Eq, Ord, Show, Enum, Bounded)

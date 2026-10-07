@@ -2,11 +2,12 @@
 -- The type is abstract: there is no way to build a theme with a different saffron, a shadow, or a gradient,
 -- because no such field exists. The correct path is the only path (override policy, §36).
 module Rasika.Core.Theme
-  ( Theme, dark, light, withDensity, themeMode, themeDensity, colour, raw, groundRgb, syntaxRgb
+  ( Theme, dark, light, withDensity, themeMode, themeDensity, colour, raw, groundRgb, syntaxRgb, uiColour
   ) where
 
 import Rasika.Core.Brand (Mode (..), Swatch, swatch)
 import Rasika.Core.Colour (Rgb)
+import Rasika.Core.Editor (UiScope, paintRgb, uiPaint)
 import Rasika.Core.Meaning (Ground, Meaning, groundSwatch, meaning)
 import Rasika.Core.Scale (Density (..))
 import Rasika.Core.Style (Style (..))
@@ -34,3 +35,7 @@ groundRgb t = raw t . groundSwatch
 
 syntaxRgb :: Theme -> Syntax -> Rgb
 syntaxRgb t = colour t . tone . syntaxStyle
+
+-- | Colour of an editor surface (selection, cursor, line numbers, diff, status, REPL): see 'UiScope'.
+uiColour :: Theme -> UiScope -> Rgb
+uiColour t u = paintRgb (themeMode t) (uiPaint (themeMode t) u)

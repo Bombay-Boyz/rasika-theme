@@ -1,14 +1,16 @@
 -- | Terminal rendering of a 'Style'. Three depths, ONE hierarchy: the 16-colour fallback maps by MEANING
 -- (swatch → a distinct ANSI hue), not by nearest RGB, so "types, functions, keywords, strings, numbers" stay
 -- pairwise distinguishable on the poorest terminal (tested as injectivity on the text hues).
-module Rasika.Adapter.Ansi (Depth (..), Term (..), fromEnv, render, background, reset, fg16) where
+module Rasika.Adapter.Ansi (Depth (..), Term (..), fromEnv, render, background, reset, fg16, setPalette) where
 
 import Data.List (intercalate, isInfixOf)
 import Rasika.Core.Brand (Swatch (..))
 import Rasika.Core.Colour (Rgb (..), nearestXterm)
 import Rasika.Core.Meaning (Ground, groundSwatch, meaning)
 import Rasika.Core.Style (Line (..), Slant (..), Style (..))
-import Rasika.Core.Theme (Theme, raw)
+import Rasika.Core.Terminal (ansi16)
+import Rasika.Core.Theme (Theme, raw, themeMode)
+import Numeric (showHex)
 
 data Depth = TrueColour | Xterm256 | Ansi16 deriving (Eq, Ord, Show, Enum, Bounded)
 
@@ -36,6 +38,8 @@ fg16 = \case
   Text -> 39; Muted -> 90; Violet -> 35; Lotus -> 95; Indigo -> 34; Chili -> 31
   Saffron -> 33; SaffronInk -> 33; Cardamom -> 32; CardamomInk -> 32
   Ink -> 39; Surface -> 39; Raised -> 39; Line -> 90
+  SynType -> 35; SynFunction -> 34; SynString -> 32; SynNumber -> 95; SynOperator -> 37; SynComment -> 90
+  OnViolet -> 97; OnSaffron -> 30
 
 colour :: Term -> Theme -> Layer -> Swatch -> String
 colour t th l s = case depth t of
@@ -62,3 +66,11 @@ render t th st s = esc (intercalate ";" (colour t th Fg sw : ["3" | slant st == 
       NoLine -> []
       Underline -> ["4"]
       Wavy -> if curly t then "4:3" : underlineColour t th sw else ["4"]
+
+-- | OSC 4 sequences that load the sixteen brand ANSI slots into a terminal that supports it (xterm, kitty,
+-- WezTerm, iTerm2, …), so even programs that only know \"red\" and \"green\" print in brand colours.
+setPalette :: Theme -> String
+setPalette th = concat [osc i c | (i, (_, c)) <- zip [0 :: Int ..] (ansi16 (themeMode th))]
+  where
+    osc i (Rgb r g b) = "\ESC]4;" ++ show i ++ ";rgb:" ++ two r ++ "/" ++ two g ++ "/" ++ two b ++ "\ESC\\"
+    two w = let h = showHex w "" in replicate (2 - length h) '0' ++ h

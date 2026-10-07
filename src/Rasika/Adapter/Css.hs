@@ -33,10 +33,10 @@ val m v = case forMode m v of
 
 -- | Colours and anything aliasing colours or semantics: these must follow the theme scope.
 scoped :: Entry -> Bool
-scoped e = case entryVal e of VByMode _ _ -> True; VRef n -> domain n `elem` ["color", "semantic"]; _ -> domain (entryName e) == "semantic"
+scoped e = case entryVal e of VByMode _ _ -> True; VRef n -> domain n `elem` ["color", "semantic"]; _ -> False
 
 emitted :: Entry -> Bool
-emitted e = domain (entryName e) `notElem` ["syntax"] && entryName e /= name ["mark", "asset"]
+emitted e = domain (entryName e) /= "syntax" && entryName e /= name ["mark", "asset"]
 
 vars :: Mode -> [Entry] -> [String]
 vars m es = ["  " ++ cssVar (entryName e) ++ ": " ++ val m (entryVal e) ++ ";" | e <- es]
@@ -82,6 +82,9 @@ sem s = "var(--rasika-semantic-" ++ s ++ ")"
 groundVar :: Ground -> String
 groundVar = sem . \case Floor -> "canvas"; Plane -> "surface"; Lift -> "raised"
 
+fillVar :: Fill -> String
+fillVar = \case Flat g -> groundVar g; Solid m -> sem (slug m)
+
 typeDecls :: Role -> [String]
 typeDecls r = ["font-" ++ k ++ ": var(--rasika-type-" ++ slug r ++ "-" ++ v ++ ");" | (k, v) <- [("family", "family"), ("size", "size"), ("weight", "weight")]]
   ++ ["line-height: var(--rasika-type-" ++ slug r ++ "-leading);"]
@@ -95,12 +98,12 @@ baseRules = unlines
   [ "html { background: " ++ groundVar Floor ++ "; color: " ++ sem "foreground" ++ "; " ++ unwords (typeDecls Body) ++ " }"
   , "a { color: " ++ sem "link" ++ "; }"
   , ":focus-visible { outline: var(--rasika-focus-ring-width) solid " ++ sem "focus" ++ "; outline-offset: var(--rasika-focus-ring-offset); }"
-  , "::selection { background: " ++ groundVar Lift ++ "; }"
+  , "::selection { background: var(--rasika-editor-selection); }"
   , "input, textarea, .rk-code-editor, .rk-terminal { caret-color: " ++ sem "current" ++ "; }"
   , "code, pre, kbd { " ++ unwords (typeDecls Code) ++ " font-variant-ligatures: contextual common-ligatures; }" ]
 
 decls :: Visual -> [String]
-decls v = ["background: " ++ groundVar (fill v) ++ ";", "color: " ++ sem (slug (content v)) ++ ";", "border-color: " ++ sem (slug (edge v)) ++ ";"]
+decls v = ["background: " ++ fillVar (fill v) ++ ";", "color: " ++ sem (slug (content v)) ++ ";", "border-color: " ++ sem (slug (edge v)) ++ ";"]
 
 padding :: Kind -> String
 padding = \case

@@ -10,12 +10,20 @@
 | `color.muted` | dark `#9C90B3` / light `#6B5F82` | specified |
 | `color.violet` | dark `#9B7BE0` / light `#6A44B8` | specified |
 | `color.saffron` | dark `#F4B03E` / light `#F4B03E` | specified |
-| `color.saffron-ink` | dark `#F4B03E` / light `#A85F00` | sampled |
 | `color.cardamom` | dark `#7CC49A` / light `#2F8A5B` | specified |
-| `color.cardamom-ink` | dark `#7CC49A` / light `#2A7D52` | sampled |
 | `color.chili` | dark `#F0646E` / light `#C93A45` | specified |
 | `color.indigo` | dark `#6FB1E8` / light `#2563B0` | specified |
 | `color.lotus` | dark `#EE8FB5` / light `#B93D74` | specified |
+| `color.saffron-ink` | dark `#F4B03E` / light `#A85F00` | specified |
+| `color.cardamom-ink` | dark `#7CC49A` / light `#2A7D52` | specified |
+| `color.on-violet` | dark `#17111F` / light `#FFFFFF` | specified |
+| `color.on-saffron` | dark `#2A1B00` / light `#2A1B00` | specified |
+| `color.syn-type` | dark `#B39BEF` / light `#6A44B8` | specified |
+| `color.syn-function` | dark `#7DB7EE` / light `#1F5FAE` | specified |
+| `color.syn-string` | dark `#86CBA2` / light `#2A7D52` | specified |
+| `color.syn-number` | dark `#EE8FB5` / light `#B3306B` | specified |
+| `color.syn-operator` | dark `#BDB1D6` / light `#5A4C73` | specified |
+| `color.syn-comment` | dark `#7F7396` / light `#8A7FA0` | specified |
 | `color.bg` | → `color.ink` | inferred |
 | `semantic.foreground` | → `color.text` | specified |
 | `semantic.subtle` | → `color.muted` | specified |
@@ -24,19 +32,22 @@
 | `semantic.focus` | → `color.violet` | specified |
 | `semantic.current` | → `color.saffron-ink` | specified |
 | `semantic.success` | → `color.cardamom-ink` | specified |
-| `semantic.warning` | → `color.saffron-ink` | inferred |
+| `semantic.warning` | → `color.saffron-ink` | specified |
 | `semantic.error` | → `color.chili` | specified |
 | `semantic.info` | → `color.indigo` | specified |
 | `semantic.link` | → `color.indigo` | specified |
 | `semantic.hole` | → `color.chili` | specified |
-| `semantic.type` | → `color.violet` | specified |
-| `semantic.constructor` | → `color.violet` | specified |
-| `semantic.function` | → `color.indigo` | specified |
+| `semantic.on-action` | → `color.on-violet` | specified |
+| `semantic.on-current` | → `color.on-saffron` | specified |
+| `semantic.type` | → `color.syn-type` | specified |
+| `semantic.constructor` | → `color.syn-type` | specified |
+| `semantic.function` | → `color.syn-function` | specified |
 | `semantic.keyword` | → `color.saffron-ink` | specified |
-| `semantic.literal` | → `color.cardamom-ink` | specified |
-| `semantic.number` | → `color.lotus` | specified |
-| `semantic.pragma` | → `color.lotus` | specified |
-| `semantic.comment` | → `color.muted` | specified |
+| `semantic.literal` | → `color.syn-string` | specified |
+| `semantic.number` | → `color.syn-number` | specified |
+| `semantic.pragma` | → `color.syn-number` | specified |
+| `semantic.operator` | → `color.syn-operator` | specified |
+| `semantic.comment` | → `color.syn-comment` | specified |
 | `semantic.canvas` | → `color.ink` | specified |
 | `semantic.surface` | → `color.surface` | specified |
 | `semantic.raised` | → `color.raised` | specified |
@@ -46,6 +57,9 @@
 | `syntax.type.colour` | → `semantic.type` | specified |
 | `syntax.type.slant` | `upright` | specified |
 | `syntax.type.line` | `no-line` | specified |
+| `syntax.type-variable.colour` | → `semantic.type` | inferred |
+| `syntax.type-variable.slant` | `italic` | inferred |
+| `syntax.type-variable.line` | `no-line` | inferred |
 | `syntax.constructor.colour` | → `semantic.constructor` | specified |
 | `syntax.constructor.slant` | `upright` | specified |
 | `syntax.constructor.line` | `no-line` | specified |
@@ -61,12 +75,15 @@
 | `syntax.pattern.colour` | → `semantic.foreground` | inferred |
 | `syntax.pattern.slant` | `upright` | inferred |
 | `syntax.pattern.line` | `no-line` | inferred |
-| `syntax.operator.colour` | → `semantic.foreground` | specified |
+| `syntax.operator.colour` | → `semantic.operator` | specified |
 | `syntax.operator.slant` | `upright` | specified |
 | `syntax.operator.line` | `no-line` | specified |
-| `syntax.type-operator.colour` | → `semantic.foreground` | inferred |
+| `syntax.type-operator.colour` | → `semantic.operator` | inferred |
 | `syntax.type-operator.slant` | `upright` | inferred |
 | `syntax.type-operator.line` | `no-line` | inferred |
+| `syntax.punctuation.colour` | → `semantic.subtle` | inferred |
+| `syntax.punctuation.slant` | `upright` | inferred |
+| `syntax.punctuation.line` | `no-line` | inferred |
 | `syntax.string.colour` | → `semantic.literal` | specified |
 | `syntax.string.slant` | `upright` | specified |
 | `syntax.string.line` | `no-line` | specified |
@@ -85,6 +102,9 @@
 | `syntax.pragma.colour` | → `semantic.pragma` | specified |
 | `syntax.pragma.slant` | `upright` | specified |
 | `syntax.pragma.line` | `no-line` | specified |
+| `syntax.pragma-delimiter.colour` | → `semantic.subtle` | inferred |
+| `syntax.pragma-delimiter.slant` | `upright` | inferred |
+| `syntax.pragma-delimiter.line` | `no-line` | inferred |
 | `syntax.module.colour` | → `semantic.constructor` | inferred |
 | `syntax.module.slant` | `upright` | inferred |
 | `syntax.module.line` | `no-line` | inferred |
@@ -103,6 +123,38 @@
 | `syntax.error.colour` | → `semantic.error` | inferred |
 | `syntax.error.slant` | `upright` | inferred |
 | `syntax.error.line` | `wavy` | inferred |
+| `editor.selection` | dark `#2B213C` / light `#EDE7F7` | inferred |
+| `editor.current-line` | dark `#2A2138` / light `#EFE9F7` | specified |
+| `editor.line-number` | dark `#7F7396` / light `#8A7FA0` | specified |
+| `editor.active-line-number` | dark `#F4B03E` / light `#A85F00` | inferred |
+| `editor.cursor` | dark `#F4B03E` / light `#A85F00` | inferred |
+| `editor.active-tab-marker` | dark `#F4B03E` / light `#A85F00` | inferred |
+| `editor.diff-added` | dark `#7CC49A` / light `#2A7D52` | inferred |
+| `editor.diff-removed` | dark `#F0646E` / light `#C93A45` | inferred |
+| `editor.diff-changed` | dark `#6FB1E8` / light `#2563B0` | inferred |
+| `editor.status-passed` | dark `#7CC49A` / light `#2A7D52` | inferred |
+| `editor.status-building` | dark `#6FB1E8` / light `#2563B0` | inferred |
+| `editor.status-hole` | dark `#F0646E` / light `#C93A45` | inferred |
+| `editor.status-failed` | dark `#F0646E` / light `#C93A45` | inferred |
+| `editor.ghci-prompt` | dark `#F4B03E` / light `#A85F00` | specified |
+| `editor.ghci-output` | dark `#9C90B3` / light `#6B5F82` | inferred |
+| `editor.ghci-error` | dark `#F0646E` / light `#C93A45` | inferred |
+| `ansi.black` | dark `#2A2138` / light `#EFE9F7` | inferred |
+| `ansi.red` | dark `#F0646E` / light `#C93A45` | inferred |
+| `ansi.green` | dark `#7CC49A` / light `#2A7D52` | inferred |
+| `ansi.yellow` | dark `#F4B03E` / light `#A85F00` | inferred |
+| `ansi.blue` | dark `#6FB1E8` / light `#2563B0` | inferred |
+| `ansi.magenta` | dark `#9B7BE0` / light `#6A44B8` | inferred |
+| `ansi.cyan` | dark `#76BBC1` / light `#287081` | inferred |
+| `ansi.white` | dark `#9C90B3` / light `#6B5F82` | inferred |
+| `ansi.bright-black` | dark `#7F7396` / light `#8A7FA0` | inferred |
+| `ansi.bright-red` | dark `#EF8590` / light `#A03241` | inferred |
+| `ansi.bright-green` | dark `#98CDB1` / light `#28644A` | inferred |
+| `ansi.bright-yellow` | dark `#F2BE6C` / light `#874E0D` | inferred |
+| `ansi.bright-blue` | dark `#8FBFEB` / light `#255191` | inferred |
+| `ansi.bright-magenta` | dark `#B096E5` / light `#583A97` | inferred |
+| `ansi.bright-cyan` | dark `#94C6CE` / light `#275B6E` | inferred |
+| `ansi.bright-white` | dark `#EDE7F5` / light `#231A33` | inferred |
 | `type.family.fraunces` | Fraunces, Georgia, serif | specified |
 | `type.family.figtree` | Figtree, system-ui, sans-serif | specified |
 | `type.family.jet-brains-mono` | JetBrains Mono, ui-monospace, monospace | specified |
@@ -150,6 +202,7 @@
 | `radius.control` | 6px | specified |
 | `radius.panel` | 12px | specified |
 | `radius.dialog` | 16px | specified |
+| `radius.pill` | 999px | specified |
 | `border.width` | 1px | specified |
 | `border.colour` | → `semantic.border` | specified |
 | `elevation.shadow` | `none` | specified |

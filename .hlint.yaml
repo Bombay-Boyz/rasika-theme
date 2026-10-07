@@ -1,0 +1,14 @@
+# Part 5.2 of the Engineering Standard: partial functions and escape hatches are errors, not suggestions.
+- ignore: {name: "Use camelCase"}
+- error: {name: "No partial functions", within: []}
+- functions:
+  - {name: head, within: []}
+  - {name: tail, within: []}
+  - {name: init, within: []}
+  - {name: last, within: []}
+  - {name: fromJust, within: []}
+  - {name: "!!", within: []}
+  - {name: error, within: []}
+  - {name: undefined, within: []}
+  - {name: unsafePerformIO, within: []}
+  - {name: Debug.Trace.trace, within: []}

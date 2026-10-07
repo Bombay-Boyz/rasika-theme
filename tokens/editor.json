@@ -1,0 +1,116 @@
+{
+  "editor": {
+    "active-line-number": {
+      "$value": {
+        "dark": "#F4B03E",
+        "light": "#A85F00"
+      },
+      "$provenance": "inferred"
+    },
+    "active-tab-marker": {
+      "$value": {
+        "dark": "#F4B03E",
+        "light": "#A85F00"
+      },
+      "$provenance": "inferred"
+    },
+    "current-line": {
+      "$value": {
+        "dark": "#2A2138",
+        "light": "#EFE9F7"
+      },
+      "$provenance": "specified"
+    },
+    "cursor": {
+      "$value": {
+        "dark": "#F4B03E",
+        "light": "#A85F00"
+      },
+      "$provenance": "inferred"
+    },
+    "diff-added": {
+      "$value": {
+        "dark": "#7CC49A",
+        "light": "#2A7D52"
+      },
+      "$provenance": "inferred"
+    },
+    "diff-changed": {
+      "$value": {
+        "dark": "#6FB1E8",
+        "light": "#2563B0"
+      },
+      "$provenance": "inferred"
+    },
+    "diff-removed": {
+      "$value": {
+        "dark": "#F0646E",
+        "light": "#C93A45"
+      },
+      "$provenance": "inferred"
+    },
+    "ghci-error": {
+      "$value": {
+        "dark": "#F0646E",
+        "light": "#C93A45"
+      },
+      "$provenance": "inferred"
+    },
+    "ghci-output": {
+      "$value": {
+        "dark": "#9C90B3",
+        "light": "#6B5F82"
+      },
+      "$provenance": "inferred"
+    },
+    "ghci-prompt": {
+      "$value": {
+        "dark": "#F4B03E",
+        "light": "#A85F00"
+      },
+      "$provenance": "specified"
+    },
+    "line-number": {
+      "$value": {
+        "dark": "#7F7396",
+        "light": "#8A7FA0"
+      },
+      "$provenance": "specified"
+    },
+    "selection": {
+      "$value": {
+        "dark": "#2B213C",
+        "light": "#EDE7F7"
+      },
+      "$provenance": "inferred"
+    },
+    "status-building": {
+      "$value": {
+        "dark": "#6FB1E8",
+        "light": "#2563B0"
+      },
+      "$provenance": "inferred"
+    },
+    "status-failed": {
+      "$value": {
+        "dark": "#F0646E",
+        "light": "#C93A45"
+      },
+      "$provenance": "inferred"
+    },
+    "status-hole": {
+      "$value": {
+        "dark": "#F0646E",
+        "light": "#C93A45"
+      },
+      "$provenance": "inferred"
+    },
+    "status-passed": {
+      "$value": {
+        "dark": "#7CC49A",
+        "light": "#2A7D52"
+      },
+      "$provenance": "inferred"
+    }
+  }
+}

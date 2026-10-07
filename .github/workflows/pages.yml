@@ -1,0 +1,23 @@
+name: gallery
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site (keeps the gallery's relative paths intact)
+        run: |
+          mkdir -p _site/examples
+          cp -r css assets _site/
+          cp -r examples/website _site/examples/
+          printf '<meta http-equiv="refresh" content="0; url=examples/website/index.html">\n' > _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -170,7 +170,7 @@
     },
     "operator": {
       "colour": {
-        "$value": "{semantic.foreground}",
+        "$value": "{semantic.operator}",
         "$provenance": "specified"
       },
       "line": {
@@ -224,6 +224,34 @@
         "$provenance": "specified"
       }
     },
+    "pragma-delimiter": {
+      "colour": {
+        "$value": "{semantic.subtle}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "punctuation": {
+      "colour": {
+        "$value": "{semantic.subtle}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
     "qualified": {
       "colour": {
         "$value": "{semantic.keyword}",
@@ -268,7 +296,7 @@
     },
     "type-operator": {
       "colour": {
-        "$value": "{semantic.foreground}",
+        "$value": "{semantic.operator}",
         "$provenance": "inferred"
       },
       "line": {
@@ -277,6 +305,20 @@
       },
       "slant": {
         "$value": "upright",
+        "$provenance": "inferred"
+      }
+    },
+    "type-variable": {
+      "colour": {
+        "$value": "{semantic.type}",
+        "$provenance": "inferred"
+      },
+      "line": {
+        "$value": "no-line",
+        "$provenance": "inferred"
+      },
+      "slant": {
+        "$value": "italic",
         "$provenance": "inferred"
       }
     },

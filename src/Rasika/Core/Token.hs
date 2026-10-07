@@ -40,8 +40,8 @@ everything = [minBound .. maxBound]
 hundredths :: Int -> String
 hundredths n = show q ++ "." ++ (if r < 10 then "0" else "") ++ show r where (q, r) = n `divMod` 100
 
--- | Specified: stated by the PDF. Sampled: measured from the PDF's rendering. Inferred: our decision, adjustable.
-data Provenance = Specified | Sampled | Inferred deriving (Eq, Ord, Show)
+-- | Specified: stated by the brand guide (PDF or its HTML edition). Inferred: our decision, adjustable.
+data Provenance = Specified | Inferred deriving (Eq, Ord, Show)
 
 data Val
   = VByMode Rgb Rgb       -- ^ (dark, light)

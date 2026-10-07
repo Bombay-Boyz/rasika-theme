@@ -50,7 +50,7 @@ fileOf :: String -> FilePath
 fileOf d = fromMaybe "brand" (lookup d table) ++ ".json"
   where
     table = [("color", "color"), ("semantic", "semantic"), ("syntax", "syntax"), ("type", "typography"), ("space", "spacing")
-            , ("radius", "shape"), ("border", "shape"), ("elevation", "shape"), ("focus", "shape"), ("icon", "icon"), ("motion", "motion")]
+            , ("radius", "shape"), ("border", "shape"), ("elevation", "shape"), ("focus", "shape"), ("icon", "icon"), ("motion", "motion"), ("editor", "editor"), ("ansi", "terminal")]
 
 -- | @tokens/*.json@: one file per domain, each entry carrying its provenance.
 domainFiles :: [Entry] -> [(FilePath, String)]
@@ -59,7 +59,7 @@ domainFiles es = [("tokens/" ++ f, render 0 (nest [(segments (entryName e), leaf
 
 -- | @themes/<mode>.json@: colour, semantic and syntax with every alias resolved to a literal for the mode.
 themeFile :: Mode -> [Entry] -> String
-themeFile m es = render 0 (nest [(segments (entryName e), lit (entryVal e)) | e <- es, domain (entryName e) `elem` ["color", "semantic", "syntax"]]) ++ "\n"
+themeFile m es = render 0 (nest [(segments (entryName e), lit (entryVal e)) | e <- es, domain (entryName e) `elem` ["color", "semantic", "syntax", "editor", "ansi"]]) ++ "\n"
   where
     env = M.fromList [(entryName e, forMode m (entryVal e)) | e <- es]
     lit = \case VRef n -> maybe (JStr "") lit (M.lookup n env); VRgb c -> JStr (hex c); VText t -> JStr t; v -> val v

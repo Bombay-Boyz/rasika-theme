@@ -3,12 +3,12 @@
     "action": {
       "$value": "{color.violet}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "border": {
       "$value": "{color.line}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "canvas": {
       "$value": "{color.ink}",
@@ -16,74 +16,89 @@
       "$description": "PDF p.3: Ink, Surface, Raised."
     },
     "comment": {
-      "$value": "{color.muted}",
+      "$value": "{color.syn-comment}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "constructor": {
-      "$value": "{color.violet}",
+      "$value": "{color.syn-type}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "current": {
       "$value": "{color.saffron-ink}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "error": {
       "$value": "{color.chili}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "focus": {
       "$value": "{color.violet}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "foreground": {
       "$value": "{color.text}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "function": {
-      "$value": "{color.indigo}",
+      "$value": "{color.syn-function}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "hole": {
       "$value": "{color.chili}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "info": {
       "$value": "{color.indigo}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "keyword": {
       "$value": "{color.saffron-ink}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "link": {
       "$value": "{color.indigo}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "literal": {
-      "$value": "{color.cardamom-ink}",
+      "$value": "{color.syn-string}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "number": {
-      "$value": "{color.lotus}",
+      "$value": "{color.syn-number}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
+    },
+    "on-action": {
+      "$value": "{color.on-violet}",
+      "$provenance": "specified",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
+    },
+    "on-current": {
+      "$value": "{color.on-saffron}",
+      "$provenance": "specified",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
+    },
+    "operator": {
+      "$value": "{color.syn-operator}",
+      "$provenance": "specified",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "pragma": {
-      "$value": "{color.lotus}",
+      "$value": "{color.syn-number}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "raised": {
       "$value": "{color.raised}",
@@ -93,12 +108,12 @@
     "subtle": {
       "$value": "{color.muted}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "success": {
       "$value": "{color.cardamom-ink}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "surface": {
       "$value": "{color.surface}",
@@ -106,14 +121,14 @@
       "$description": "PDF p.3: Ink, Surface, Raised."
     },
     "type": {
-      "$value": "{color.violet}",
+      "$value": "{color.syn-type}",
       "$provenance": "specified",
-      "$description": "PDF p.3-5 semantics."
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
     "warning": {
       "$value": "{color.saffron-ink}",
-      "$provenance": "inferred",
-      "$description": "Saffron for warnings comes from the task's state map; the PDF is silent."
+      "$provenance": "specified",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     }
   }
 }

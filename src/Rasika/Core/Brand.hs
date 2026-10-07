@@ -3,6 +3,12 @@
 -- 'swatch' is a total function @Mode × Swatch → Rgb@; exhaustive matching makes "dark and light define
 -- exactly the same roles" a compile-time theorem rather than a test.
 --
+-- Provenance. The twelve table swatches are PDF pp.3–4. The remaining swatches are the tuned tier of the
+-- brand guide's HTML edition (its @--saffron-text@, @--on-violet@, @--on-saffron@ and @--s-*@ variables):
+-- the guide tunes syntax and text-on-fill colours per theme rather than reusing the table colours, because
+-- e.g. the table's saffron is 1.75:1 as light-theme text. 'SaffronInk' IS @--saffron-text@; 'CardamomInk' is
+-- the guide's light string colour (and equals 'Cardamom' in 'Dark').
+--
 -- Extension discipline (0.2): closed sum. Adding a swatch is a compile error at every site that must learn it.
 module Rasika.Core.Brand (Mode (..), Swatch (..), swatch) where
 
@@ -10,16 +16,13 @@ import Rasika.Core.Colour (Rgb (..))
 
 data Mode = Dark | Light deriving (Eq, Ord, Show, Enum, Bounded)
 
--- | Palette names, after a thali (PDF p.3). The two @…Ink@ swatches are legibility tiers, see 'swatch'.
 data Swatch
   = Ink | Surface | Raised | Line | Text | Muted
-  | Violet | Saffron | SaffronInk | Cardamom | CardamomInk | Chili | Indigo | Lotus
+  | Violet | Saffron | Cardamom | Chili | Indigo | Lotus
+  | SaffronInk | CardamomInk | OnViolet | OnSaffron
+  | SynType | SynFunction | SynString | SynNumber | SynOperator | SynComment
   deriving (Eq, Ord, Show, Enum, Bounded)
 
--- | PDF pp.3–4 colour table, exact. 'SaffronInk' and 'CardamomInk' are the single departure: in 'Light' the
--- table's saffron (1.75:1) and cardamom (3.97:1) cannot be read as text, so the darker shades that the PDF's
--- own light syntax sample uses (sampled from its p.5 render) serve every foreground role. In 'Dark' they ARE
--- 'Saffron' and 'Cardamom'. The exact table colours remain available, unmodified, for fills and brand surfaces.
 swatch :: Mode -> Swatch -> Rgb
 swatch Dark = \case
   Ink -> Rgb 0x17 0x11 0x1F; Surface -> Rgb 0x1F 0x18 0x29; Raised -> Rgb 0x2A 0x21 0x38
@@ -27,9 +30,15 @@ swatch Dark = \case
   Violet -> Rgb 0x9B 0x7B 0xE0; Saffron -> Rgb 0xF4 0xB0 0x3E; Cardamom -> Rgb 0x7C 0xC4 0x9A
   Chili -> Rgb 0xF0 0x64 0x6E; Indigo -> Rgb 0x6F 0xB1 0xE8; Lotus -> Rgb 0xEE 0x8F 0xB5
   SaffronInk -> swatch Dark Saffron; CardamomInk -> swatch Dark Cardamom
+  OnViolet -> swatch Dark Ink; OnSaffron -> Rgb 0x2A 0x1B 0x00
+  SynType -> Rgb 0xB3 0x9B 0xEF; SynFunction -> Rgb 0x7D 0xB7 0xEE; SynString -> Rgb 0x86 0xCB 0xA2
+  SynNumber -> Rgb 0xEE 0x8F 0xB5; SynOperator -> Rgb 0xBD 0xB1 0xD6; SynComment -> Rgb 0x7F 0x73 0x96
 swatch Light = \case
   Ink -> Rgb 0xF8 0xF5 0xFC; Surface -> Rgb 0xFF 0xFF 0xFF; Raised -> Rgb 0xEF 0xE9 0xF7
   Line -> Rgb 0xDD 0xD3 0xEC; Text -> Rgb 0x23 0x1A 0x33; Muted -> Rgb 0x6B 0x5F 0x82
   Violet -> Rgb 0x6A 0x44 0xB8; Saffron -> Rgb 0xF4 0xB0 0x3E; Cardamom -> Rgb 0x2F 0x8A 0x5B
   Chili -> Rgb 0xC9 0x3A 0x45; Indigo -> Rgb 0x25 0x63 0xB0; Lotus -> Rgb 0xB9 0x3D 0x74
   SaffronInk -> Rgb 0xA8 0x5F 0x00; CardamomInk -> Rgb 0x2A 0x7D 0x52
+  OnViolet -> Rgb 0xFF 0xFF 0xFF; OnSaffron -> Rgb 0x2A 0x1B 0x00
+  SynType -> Rgb 0x6A 0x44 0xB8; SynFunction -> Rgb 0x1F 0x5F 0xAE; SynString -> Rgb 0x2A 0x7D 0x52
+  SynNumber -> Rgb 0xB3 0x30 0x6B; SynOperator -> Rgb 0x5A 0x4C 0x73; SynComment -> Rgb 0x8A 0x7F 0xA0

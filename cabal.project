@@ -1,1 +1,6 @@
 packages: .
+
+-- Engineering Standard 5.1: warnings are errors here and in CI. The flag is off by default so that a future
+-- GHC's new warnings cannot break consumers of the published package (ADR in README).
+package rasika-theme
+  flags: +werror

@@ -18,8 +18,8 @@
         "dark": "#7CC49A",
         "light": "#2A7D52"
       },
-      "$provenance": "sampled",
-      "$description": "Legibility tier: light = #2A7D52, sampled from the PDF p.5 syntax render, because cardamom is too light to read as text on light surfaces. Dark = cardamom."
+      "$provenance": "specified",
+      "$description": "Brand guide HTML light string colour. Table cardamom is 3.97:1 as light-theme text; dark = cardamom."
     },
     "chili": {
       "$value": {
@@ -69,6 +69,22 @@
       "$provenance": "specified",
       "$description": "PDF pp.3-4 colour table."
     },
+    "on-saffron": {
+      "$value": {
+        "dark": "#2A1B00",
+        "light": "#2A1B00"
+      },
+      "$provenance": "specified",
+      "$description": "Brand guide HTML --on-saffron: text on a saffron fill."
+    },
+    "on-violet": {
+      "$value": {
+        "dark": "#17111F",
+        "light": "#FFFFFF"
+      },
+      "$provenance": "specified",
+      "$description": "Brand guide HTML --on-violet: text on a violet fill."
+    },
     "raised": {
       "$value": {
         "dark": "#2A2138",
@@ -90,8 +106,8 @@
         "dark": "#F4B03E",
         "light": "#A85F00"
       },
-      "$provenance": "sampled",
-      "$description": "Legibility tier: light = #A85F00, sampled from the PDF p.5 syntax render, because saffron is too light to read as text on light surfaces. Dark = saffron."
+      "$provenance": "specified",
+      "$description": "Brand guide HTML --saffron-text. Table saffron is 1.75:1 as light-theme text; dark = saffron."
     },
     "surface": {
       "$value": {
@@ -100,6 +116,54 @@
       },
       "$provenance": "specified",
       "$description": "PDF pp.3-4 colour table."
+    },
+    "syn-comment": {
+      "$value": {
+        "dark": "#7F7396",
+        "light": "#8A7FA0"
+      },
+      "$provenance": "specified",
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier."
+    },
+    "syn-function": {
+      "$value": {
+        "dark": "#7DB7EE",
+        "light": "#1F5FAE"
+      },
+      "$provenance": "specified",
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier."
+    },
+    "syn-number": {
+      "$value": {
+        "dark": "#EE8FB5",
+        "light": "#B3306B"
+      },
+      "$provenance": "specified",
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier."
+    },
+    "syn-operator": {
+      "$value": {
+        "dark": "#BDB1D6",
+        "light": "#5A4C73"
+      },
+      "$provenance": "specified",
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier."
+    },
+    "syn-string": {
+      "$value": {
+        "dark": "#86CBA2",
+        "light": "#2A7D52"
+      },
+      "$provenance": "specified",
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier."
+    },
+    "syn-type": {
+      "$value": {
+        "dark": "#B39BEF",
+        "light": "#6A44B8"
+      },
+      "$provenance": "specified",
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier."
     },
     "text": {
       "$value": {

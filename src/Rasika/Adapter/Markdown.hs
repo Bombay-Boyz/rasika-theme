@@ -39,12 +39,13 @@ semanticTable = table ["Semantic token", "Resolves to", "Dark", "Light"]
 decisionsTable :: [Entry] -> String
 decisionsTable es = table ["Decision", "Value", "Status", "Reason"]
   [ ["`" ++ dotted (entryName e) ++ "`", valText (entryVal e), status (entryProv e), entryNote e] | e <- es ]
-  where status p = if p == Sampled then "sampled — normative pending brand confirmation" else "inferred — adjustable"
+  where status p = if p == Specified then "specified" else "inferred — adjustable"
 
 contrastTable :: String
 contrastTable = table ["Mode", "Foreground", "Background", "Use", "Ratio", "Required", "Result", "Meanings"]
-  [ [show (rMode r), "`" ++ hex (swatch (rMode r) (rFg r)) ++ "` " ++ slug (rFg r), slug (rBg r), slug (rUse r), ratio (rRatio r), ratio (required (rUse r)), result r, unwords (map slug (rMeanings r))]
+  [ [show (rMode r), "`" ++ hex (swatch (rMode r) (rFg r)) ++ "` " ++ slug (rFg r), backdrop (rBg r), slug (rUse r), ratio (rRatio r), ratio (required (rUse r)), result r, unwords (map slug (rMeanings r))]
   | r <- audit ]
   where
+    backdrop = \case OnGround g -> slug g; OnSelection -> "selection"; OnFill sw -> "fill:" ++ slug sw
     ratio x = show (fromIntegral (round (x * 100) :: Int) / 100 :: Double) ++ ":1"
     result r | passes r = "PASS" | (rMode r, rFg r, rBg r) `elem` waivers = "FAIL (waived)" | otherwise = "FAIL"

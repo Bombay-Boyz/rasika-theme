@@ -2,7 +2,8 @@
 -- literals in application code. The theme answers "how should this look?"; the application answers "what
 -- does this do?".
 module Rasika
-  ( Theme, dark, light, withDensity, Density (..), colour, raw, groundRgb, syntaxRgb
+  ( Theme, dark, light, withDensity, Density (..), colour, raw, groundRgb, syntaxRgb, uiColour
+  , UiScope (..)
   , Meaning (..), Ground (..), Swatch (..), Syntax (..), syntaxStyle, Style (..), Slant (..), Line (..)
   , Severity (..), Appearance (..), appearance, Rgb (..), hex
   ) where
@@ -10,6 +11,7 @@ module Rasika
 import Rasika.Core.Brand (Swatch (..))
 import Rasika.Core.Colour (Rgb (..), hex)
 import Rasika.Core.Diagnostic (Appearance (..), Severity (..), appearance)
+import Rasika.Core.Editor (UiScope (..))
 import Rasika.Core.Meaning (Ground (..), Meaning (..))
 import Rasika.Core.Scale (Density (..))
 import Rasika.Core.Style (Line (..), Slant (..), Style (..))

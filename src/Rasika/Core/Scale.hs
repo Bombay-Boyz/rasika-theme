@@ -15,11 +15,12 @@ units = \case S1 -> 1; S2 -> 2; S3 -> 3; S4 -> 4; S5 -> 5; S6 -> 6; S8 -> 8; S10
 px :: Step -> Int
 px = (4 *) . units
 
--- | Controls 6, panels 12, dialogs 16 are PDF p.9; 'RSmall' and 'RFlush' are inferred and adjustable.
-data Radius = RFlush | RSmall | RControl | RPanel | RDialog deriving (Eq, Ord, Show, Enum, Bounded)
+-- | Controls 6, panels 12, dialogs 16 are PDF p.9; 'RPill' (status chips, toggles) is the HTML guide's 999.
+-- 'RSmall' and 'RFlush' are inferred and adjustable.
+data Radius = RFlush | RSmall | RControl | RPanel | RDialog | RPill deriving (Eq, Ord, Show, Enum, Bounded)
 
 radiusPx :: Radius -> Int
-radiusPx = \case RFlush -> 0; RSmall -> 4; RControl -> 6; RPanel -> 12; RDialog -> 16
+radiusPx = \case RFlush -> 0; RSmall -> 4; RControl -> 6; RPanel -> 12; RDialog -> 16; RPill -> 999
 
 -- | Borders are 1px 'Line' (PDF p.9). There is deliberately no shadow type: depth is 'Ground', not blur.
 borderPx :: Int

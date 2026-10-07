@@ -4,18 +4,19 @@
 module Rasika.Core.Canon (canonical, decisions) where
 
 import Rasika.Core.Brand (Mode (..), Swatch (..), swatch)
-import Rasika.Core.Colour (hex)
+import Rasika.Core.Editor (UiScope (..), paintRgb, uiPaint)
 import Rasika.Core.Icon (gridPx, strokeHundredths)
 import Rasika.Core.Mark (asset, clearSpacePercent, minWidthPx, Lockup (..), wordmarkTracking)
-import Rasika.Core.Meaning (Ground (..), Meaning (..), groundSwatch, meaning)
+import Rasika.Core.Meaning (Ground (..), groundSwatch, meaning)
 import Rasika.Core.Scale
 import Rasika.Core.Style (Style (..))
+import Rasika.Core.Terminal (ansi16)
 import Rasika.Core.Syntax (Syntax (..), syntaxStyle)
 import Rasika.Core.Token
 import Rasika.Core.Typography
 
 canonical :: [Entry]
-canonical = concat [colours, semantics, syntaxes, typography, spacing, shapes, borders, icons, motion, balance, marks, densities]
+canonical = concat [colours, semantics, syntaxes, editor, terminal, typography, spacing, shapes, borders, icons, motion, balance, marks, densities]
 
 -- | Everything that is not verbatim from the PDF: the complete list of our own decisions.
 decisions :: [Entry]
@@ -31,19 +32,19 @@ inferred n v = Entry (name n) v Inferred
 colours :: [Entry]
 colours = map one everything ++ [inferred ["color", "bg"] (ref ["color", "ink"]) "Alias of ink: the task's CSS API names the editor background 'bg'."]
   where
-    one s = Entry (name ["color", slug s]) (VByMode (swatch Dark s) (swatch Light s)) (prov s) (note s)
-    prov = \case SaffronInk -> Sampled; CardamomInk -> Sampled; _ -> Specified
+    one s = Entry (name ["color", slug s]) (VByMode (swatch Dark s) (swatch Light s)) Specified (note s)
     note = \case
-      SaffronInk -> tier SaffronInk Saffron
-      CardamomInk -> tier CardamomInk Cardamom
+      SaffronInk -> "Brand guide HTML --saffron-text. Table saffron is 1.75:1 as light-theme text; dark = saffron."
+      CardamomInk -> "Brand guide HTML light string colour. Table cardamom is 3.97:1 as light-theme text; dark = cardamom."
+      OnViolet -> "Brand guide HTML --on-violet: text on a violet fill."
+      OnSaffron -> "Brand guide HTML --on-saffron: text on a saffron fill."
+      s | s >= SynType -> "Brand guide HTML --s-*: the tuned syntax tier."
       _ -> "PDF pp.3-4 colour table."
-    tier s base = "Legibility tier: light = " ++ hex (swatch Light s) ++ ", sampled from the PDF p.5 syntax render, because " ++ slug base ++ " is too light to read as text on light surfaces. Dark = " ++ slug base ++ "."
 
 semantics :: [Entry]
 semantics = map one everything ++ map plane everything
   where
-    one m = Entry (name ["semantic", slug m]) (swatchRef (meaning m)) (if m == Warning then Inferred else Specified)
-      (if m == Warning then "Saffron for warnings comes from the task's state map; the PDF is silent." else "PDF p.3-5 semantics.")
+    one m = Entry (name ["semantic", slug m]) (swatchRef (meaning m)) Specified "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     plane g = specified ["semantic", groundName g] (swatchRef (groundSwatch g)) "PDF p.3: Ink, Surface, Raised."
     swatchRef s = ref ["color", slug s]
 
@@ -59,6 +60,15 @@ syntaxes = concatMap one everything
                , Entry (name (n ++ ["line"])) (VText (slug (line st))) p "" ]
     fromPdf = [HsKeyword, HsType, HsConstructor, HsFunction, HsString, HsNumber, HsPragma, HsComment, HsHole, HsOperator]
 
+-- | Editor-surface paints. Only the current line (PDF p.3) and the guide's line-number and REPL-prompt colours are
+-- the brand's; the rest follow the architecture doc §5.4 and are ours to adjust.
+editor :: [Entry]
+editor = [Entry (name ["editor", kebab (show u)]) (VByMode (paintRgb Dark (uiPaint Dark u)) (paintRgb Light (uiPaint Light u))) (if u `elem` [CurrentLine, LineNumber, GhciPrompt] then Specified else Inferred) "" | u <- everything]
+
+-- | The sixteen ANSI slots (see Rasika.Core.Terminal); a palette for terminals that accept one.
+terminal :: [Entry]
+terminal = [inferred ["ansi", n] (VByMode d l) "Semantic ANSI slot; see Rasika.Core.Terminal." | ((n, d), (_, l)) <- zip (ansi16 Dark) (ansi16 Light)]
+
 typography :: [Entry]
 typography = [specified ["type", "family", slug f] (VStack (stack f)) "PDF p.6." | f <- everything]
   ++ concatMap role everything ++ [specified ["type", "code", "ligatures"] (VText "on") "PDF p.6: ligatures on."]
@@ -72,8 +82,8 @@ spacing :: [Entry]
 spacing = [specified ["space", show (units s)] (VPx (px s)) "PDF p.9: steps of 4px." | s <- everything]
 
 shapes :: [Entry]
-shapes = [Entry (name ["radius", kebab (drop 1 (show r))]) (VPx (radiusPx r)) (p r) "PDF p.9 shows 6 / 12 / 16; others inferred." | r <- everything]
-  where p r = if r `elem` [RControl, RPanel, RDialog] then Specified else Inferred
+shapes = [Entry (name ["radius", kebab (drop 1 (show r))]) (VPx (radiusPx r)) (p r) "PDF p.9: 6 / 12 / 16; HTML guide: pill 999; others inferred." | r <- everything]
+  where p r = if r `elem` [RControl, RPanel, RDialog, RPill] then Specified else Inferred
 
 borders :: [Entry]
 borders =

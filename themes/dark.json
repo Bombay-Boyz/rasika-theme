@@ -1,4 +1,70 @@
 {
+  "ansi": {
+    "black": {
+      "dark": "#2A2138",
+      "light": "#EFE9F7"
+    },
+    "blue": {
+      "dark": "#6FB1E8",
+      "light": "#2563B0"
+    },
+    "bright-black": {
+      "dark": "#7F7396",
+      "light": "#8A7FA0"
+    },
+    "bright-blue": {
+      "dark": "#8FBFEB",
+      "light": "#255191"
+    },
+    "bright-cyan": {
+      "dark": "#94C6CE",
+      "light": "#275B6E"
+    },
+    "bright-green": {
+      "dark": "#98CDB1",
+      "light": "#28644A"
+    },
+    "bright-magenta": {
+      "dark": "#B096E5",
+      "light": "#583A97"
+    },
+    "bright-red": {
+      "dark": "#EF8590",
+      "light": "#A03241"
+    },
+    "bright-white": {
+      "dark": "#EDE7F5",
+      "light": "#231A33"
+    },
+    "bright-yellow": {
+      "dark": "#F2BE6C",
+      "light": "#874E0D"
+    },
+    "cyan": {
+      "dark": "#76BBC1",
+      "light": "#287081"
+    },
+    "green": {
+      "dark": "#7CC49A",
+      "light": "#2A7D52"
+    },
+    "magenta": {
+      "dark": "#9B7BE0",
+      "light": "#6A44B8"
+    },
+    "red": {
+      "dark": "#F0646E",
+      "light": "#C93A45"
+    },
+    "white": {
+      "dark": "#9C90B3",
+      "light": "#6B5F82"
+    },
+    "yellow": {
+      "dark": "#F4B03E",
+      "light": "#A85F00"
+    }
+  },
   "color": {
     "bg": "#17111F",
     "cardamom": {
@@ -33,6 +99,14 @@
       "dark": "#9C90B3",
       "light": "#6B5F82"
     },
+    "on-saffron": {
+      "dark": "#2A1B00",
+      "light": "#2A1B00"
+    },
+    "on-violet": {
+      "dark": "#17111F",
+      "light": "#FFFFFF"
+    },
     "raised": {
       "dark": "#2A2138",
       "light": "#EFE9F7"
@@ -49,6 +123,30 @@
       "dark": "#1F1829",
       "light": "#FFFFFF"
     },
+    "syn-comment": {
+      "dark": "#7F7396",
+      "light": "#8A7FA0"
+    },
+    "syn-function": {
+      "dark": "#7DB7EE",
+      "light": "#1F5FAE"
+    },
+    "syn-number": {
+      "dark": "#EE8FB5",
+      "light": "#B3306B"
+    },
+    "syn-operator": {
+      "dark": "#BDB1D6",
+      "light": "#5A4C73"
+    },
+    "syn-string": {
+      "dark": "#86CBA2",
+      "light": "#2A7D52"
+    },
+    "syn-type": {
+      "dark": "#B39BEF",
+      "light": "#6A44B8"
+    },
     "text": {
       "dark": "#EDE7F5",
       "light": "#231A33"
@@ -58,29 +156,98 @@
       "light": "#6A44B8"
     }
   },
+  "editor": {
+    "active-line-number": {
+      "dark": "#F4B03E",
+      "light": "#A85F00"
+    },
+    "active-tab-marker": {
+      "dark": "#F4B03E",
+      "light": "#A85F00"
+    },
+    "current-line": {
+      "dark": "#2A2138",
+      "light": "#EFE9F7"
+    },
+    "cursor": {
+      "dark": "#F4B03E",
+      "light": "#A85F00"
+    },
+    "diff-added": {
+      "dark": "#7CC49A",
+      "light": "#2A7D52"
+    },
+    "diff-changed": {
+      "dark": "#6FB1E8",
+      "light": "#2563B0"
+    },
+    "diff-removed": {
+      "dark": "#F0646E",
+      "light": "#C93A45"
+    },
+    "ghci-error": {
+      "dark": "#F0646E",
+      "light": "#C93A45"
+    },
+    "ghci-output": {
+      "dark": "#9C90B3",
+      "light": "#6B5F82"
+    },
+    "ghci-prompt": {
+      "dark": "#F4B03E",
+      "light": "#A85F00"
+    },
+    "line-number": {
+      "dark": "#7F7396",
+      "light": "#8A7FA0"
+    },
+    "selection": {
+      "dark": "#2B213C",
+      "light": "#EDE7F7"
+    },
+    "status-building": {
+      "dark": "#6FB1E8",
+      "light": "#2563B0"
+    },
+    "status-failed": {
+      "dark": "#F0646E",
+      "light": "#C93A45"
+    },
+    "status-hole": {
+      "dark": "#F0646E",
+      "light": "#C93A45"
+    },
+    "status-passed": {
+      "dark": "#7CC49A",
+      "light": "#2A7D52"
+    }
+  },
   "semantic": {
     "action": "#9B7BE0",
     "border": "#3A2F4D",
     "canvas": "#17111F",
-    "comment": "#9C90B3",
-    "constructor": "#9B7BE0",
+    "comment": "#7F7396",
+    "constructor": "#B39BEF",
     "current": "#F4B03E",
     "error": "#F0646E",
     "focus": "#9B7BE0",
     "foreground": "#EDE7F5",
-    "function": "#6FB1E8",
+    "function": "#7DB7EE",
     "hole": "#F0646E",
     "info": "#6FB1E8",
     "keyword": "#F4B03E",
     "link": "#6FB1E8",
-    "literal": "#7CC49A",
+    "literal": "#86CBA2",
     "number": "#EE8FB5",
+    "on-action": "#17111F",
+    "on-current": "#2A1B00",
+    "operator": "#BDB1D6",
     "pragma": "#EE8FB5",
     "raised": "#2A2138",
     "subtle": "#9C90B3",
     "success": "#7CC49A",
     "surface": "#1F1829",
-    "type": "#9B7BE0",
+    "type": "#B39BEF",
     "warning": "#F4B03E"
   },
   "syntax": {
@@ -90,22 +257,22 @@
       "slant": "upright"
     },
     "boolean": {
-      "colour": "#9B7BE0",
+      "colour": "#B39BEF",
       "line": "no-line",
       "slant": "upright"
     },
     "char": {
-      "colour": "#7CC49A",
+      "colour": "#86CBA2",
       "line": "no-line",
       "slant": "upright"
     },
     "comment": {
-      "colour": "#9C90B3",
+      "colour": "#7F7396",
       "line": "no-line",
       "slant": "italic"
     },
     "constructor": {
-      "colour": "#9B7BE0",
+      "colour": "#B39BEF",
       "line": "no-line",
       "slant": "upright"
     },
@@ -115,7 +282,7 @@
       "slant": "upright"
     },
     "function": {
-      "colour": "#6FB1E8",
+      "colour": "#7DB7EE",
       "line": "no-line",
       "slant": "upright"
     },
@@ -135,7 +302,7 @@
       "slant": "upright"
     },
     "module": {
-      "colour": "#9B7BE0",
+      "colour": "#B39BEF",
       "line": "no-line",
       "slant": "upright"
     },
@@ -145,7 +312,7 @@
       "slant": "upright"
     },
     "operator": {
-      "colour": "#EDE7F5",
+      "colour": "#BDB1D6",
       "line": "no-line",
       "slant": "upright"
     },
@@ -164,25 +331,40 @@
       "line": "no-line",
       "slant": "upright"
     },
+    "pragma-delimiter": {
+      "colour": "#9C90B3",
+      "line": "no-line",
+      "slant": "upright"
+    },
+    "punctuation": {
+      "colour": "#9C90B3",
+      "line": "no-line",
+      "slant": "upright"
+    },
     "qualified": {
       "colour": "#F4B03E",
       "line": "no-line",
       "slant": "upright"
     },
     "string": {
-      "colour": "#7CC49A",
+      "colour": "#86CBA2",
       "line": "no-line",
       "slant": "upright"
     },
     "type": {
-      "colour": "#9B7BE0",
+      "colour": "#B39BEF",
       "line": "no-line",
       "slant": "upright"
     },
     "type-operator": {
-      "colour": "#EDE7F5",
+      "colour": "#BDB1D6",
       "line": "no-line",
       "slant": "upright"
+    },
+    "type-variable": {
+      "colour": "#B39BEF",
+      "line": "no-line",
+      "slant": "italic"
     },
     "variable": {
       "colour": "#EDE7F5",

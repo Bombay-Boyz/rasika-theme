@@ -1,4 +1,4 @@
-# rasika-theme 0.1.0 — Phase 1
+# rasika-theme 0.2.0 — Phase 1
 
 *Haskell, savoured.* A design **language**, not a UI kit: one typed canon, thin adapters. Phase 1 consumers: the
 Rasika Haskell editor (Haskell API + ANSI) and the Rasika Haskell website (CSS).
@@ -8,19 +8,44 @@ Rasika Haskell editor (Haskell API + ANSI) and the Rasika Haskell website (CSS).
 ## Quick start
 
 ```sh
-unzip rasika-theme.zip && cd rasika-theme
+git clone https://github.com/Bombay-Boyz/rasika-theme && cd rasika-theme
 ./run-terminal.sh          # or ./run-terminal.sh light   (needs GHC >= 9.4, cabal)
 ./run-website.sh           # then open http://localhost:8000/examples/website/index.html
 cabal test                 # needs hspec + QuickCheck (cabal fetches them)
 ```
 
+The gallery is also published by CI to GitHub Pages (Settings → Pages → Source: GitHub Actions).
+
+## Where the colours come from
+
+Three tiers, all in `Rasika.Core.Brand` (the only module allowed colour literals; a test enforces it):
+
+1. **Table swatches** — PDF pp.3–4, exact: ink, surface, raised, line, text, muted, violet, saffron, cardamom,
+   chili, indigo, lotus.
+2. **Tuned tier** — the brand guide's *HTML edition* defines `--saffron-text`, `--on-violet`, `--on-saffron` and
+   `--s-kw/type/fn/str/num/op/com`, chosen per theme for legibility (e.g. the table's saffron is 1.75:1 as
+   light-theme text). These drive syntax, warnings and text on fills. `brand/` holds both editions.
+3. **Meanings** (`Rasika.Core.Meaning`) — the grammar every consumer uses: `Action`, `Focus`, `Current`, `Error`, …
+
+Brand sources: `brand/`. Design notes: `docs/architecture.md` (your v1 editor design) and `docs/decisions.md`.
+
+## Relationship to `docs/architecture.md`
+
+Adopted: scopes-not-colours, one hex module, total schemes, contrast validated in tests, no shadow type, pragma
+= lotus with muted delimiters, italic violet type variables, muted punctuation, flat `mix` tints, selection wash
+audited against text, hand-defined ANSI-16, default Dark. Differences: this package is the shared canon for the
+terminal editor *and* the website (the GTK emitters `GtkCss` / `GtkSourceScheme` are not built; they are one pure
+function each over `tokens/*.json` or `canonical`), `Role` is `Meaning` from day one, and the light-theme
+accent darkenings proposed in §7 are **not** applied: the guide's own values are used and the eight resulting
+sub-4.5 pairs are pinned as waivers (see `docs/generated/accessibility.md`).
+
 ## Architecture
 
 ```
-Brand (12+2 swatches × 2 modes)        Rasika.Core.Brand      only file with colour literals
+Brand (12 table + 16 tuned swatches)   Rasika.Core.Brand      only file with colour literals
    │  meaning :: Meaning -> Swatch     Rasika.Core.Meaning    the semantic grammar (mode-independent)
    ▼
-Domain canon: Scale · Typography · Syntax · Icon · Mark · Diagnostic · Component (derived visual contracts)
+Domain canon: Scale · Typography · Syntax · Editor · Terminal · Icon · Mark · Diagnostic · Component
    │
    ▼  flatten                          Rasika.Core.Canon      ONE manifest of Entry{name,value,provenance}
 Adapters (pure, total)                 Json · Css · Ansi · Svg · Markdown · Html
@@ -37,7 +62,8 @@ Dependency direction is acyclic and points at the core; adapters import the core
 
 ## Use it
 
-Editor (Haskell): `import qualified Rasika as R` → `R.colour R.dark R.Error`, `R.syntaxStyle R.HsHole`,
+Editor (Haskell): `import qualified Rasika as R` → `R.colour R.dark R.Error`, `R.uiColour R.dark R.Cursor`,
+`R.syntaxStyle R.HsHole`, `Rasika.Adapter.Ansi.setPalette` (OSC 4),
 `Rasika.Adapter.Ansi.render term theme style text`. See `examples/editor/Main.hs` (no RGB literals).
 Website: `<link rel="stylesheet" href="css/rasika.css">`, set `data-theme="dark|light"` (default: OS preference) and
 `data-density="compact"`. Use `var(--rasika-semantic-*)`; use generated classes `.rk-button`, `.hs-keyword`, …
@@ -71,8 +97,10 @@ Add `Rasika.Adapter.X :: [Entry] -> [(FilePath,String)]` and one line in `Rasika
 
 | Rule | Status | Why |
 |---|---|---|
+| 5.1 `-Werror` | behind flag `werror` | `cabal check` rejects `-Werror` as a default: a future GHC's new warnings would break consumers. `cabal.project` and CI turn it on, so development is unchanged. |
+| 5.1/5.3 ormolu, weeder | not in CI yet | hlint runs in CI with the 5.2 ban list and is clean. Run `ormolu --mode inplace $(git ls-files '*.hs')` once, then add the job. |
 | 5.6 criterion benchmarks | not done | generators are one-shot build steps, not per-request paths; revisit if used at runtime |
-| 5.1/5.3 hlint, weeder, ormolu in CI | not run here | tools unavailable offline; `-Wall -Werror` + unused-* flags are enforced by the compiler |
-| 2.15 dedicated error module | partial | the only failures are I/O in `app/Generate.hs` (`GenerateError`, closed, path-bearing); the core has no failure paths — it is total |
-| 5.7 prior-art bug log | not done | no third-party parser/renderer is implemented; the nearest class (hand-built JSON escaping) is covered by `esc` and generated-file equality tests |
-| 2.12 freeze file | not done | only GHC boot packages + hspec/QuickCheck; add `cabal.project.freeze` on first online build |
+| 2.15 dedicated error module | partial | the only failures are I/O in `app/Generate.hs` (`GenerateError`, closed, path-bearing); the core is total |
+| 5.7 prior-art bug log | not done | no third-party parser/renderer is implemented |
+| 2.12 freeze file | not done | add `cabal.project.freeze` on the first online build |
+| Contrast (AA everywhere) | 8 waivers + comments quiet | the guide's own light values (keyword, string, red) are 4.04–4.25:1 on Raised/selection; its comment colour is 3.1–4.2:1 by design. Pinned by tests; resolving needs a brand decision (candidates in the architecture doc §7). |

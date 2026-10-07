@@ -1,12 +1,11 @@
 -- | Colour arithmetic. Pure; knows no brand.
 --
 -- Invariant (1.2): 'Rgb' is three bytes, so every inhabitant is a valid sRGB colour.
-module Rasika.Core.Colour (Rgb (..), hex, luminance, contrast, nearestXterm) where
+module Rasika.Core.Colour (Rgb (..), hex, luminance, contrast, mix, nearestXterm) where
 
 import Data.Char (toUpper)
+import Data.List (foldl')
 import Data.List.NonEmpty (NonEmpty (..))
-import qualified Data.List.NonEmpty as NE
-import Data.Ord (comparing)
 import Data.Word (Word8)
 import Numeric (showHex)
 
@@ -27,12 +26,24 @@ luminance (Rgb r g b) = 0.2126 * lin r + 0.7152 * lin g + 0.0722 * lin b
 contrast :: Rgb -> Rgb -> Double
 contrast a b = (max la lb + 0.05) / (min la lb + 0.05) where (la, lb) = (luminance a, luminance b)
 
--- | Nearest entry of the xterm-256 colour cube and grey ramp (indices 16–255), by squared sRGB distance.
--- The 16 system colours are excluded: terminals let users redefine them.
-nearestXterm :: Rgb -> Word8
-nearestXterm (Rgb cr cg cb) = fst (NE.head (NE.sortBy (comparing (dist . snd)) xterm))
+-- | @mix p fg bg@: @p@ percent of @fg@ over @bg@, as a FLAT colour (never alpha), so a terminal with no alpha
+-- channel receives exactly what a browser does. @p@ is clamped to [0,100]; channels round half-up, hence
+-- @mix 0 = bg@, @mix 100 = fg@, and every channel lies between its two inputs.
+mix :: Int -> Rgb -> Rgb -> Rgb
+mix p (Rgb r g b) (Rgb r' g' b') = Rgb (ch r r') (ch g g') (ch b b')
   where
-    dist (Rgb r g b) = sq r cr + sq g cg + sq b cb
+    q = max 0 (min 100 p)
+    ch x y = fromIntegral ((q * fromIntegral x + (100 - q) * fromIntegral y + 50) `div` 100 :: Int)
+
+-- | Nearest entry of the xterm-256 colour cube and grey ramp (indices 16–255), by squared sRGB distance.
+-- One strict left fold over the candidates (4.1, 4.10). The 16 system colours are excluded: terminals let
+-- users redefine them.
+nearestXterm :: Rgb -> Word8
+nearestXterm (Rgb cr cg cb) = fst (foldl' closer first rest)
+  where
+    first :| rest = xterm
+    closer best cand = if dist cand < dist best then cand else best
+    dist (_, Rgb r g b) = sq r cr + sq g cg + sq b cb
     sq x y = (fromIntegral x - fromIntegral y :: Int) ^ (2 :: Int)
 
 -- | Candidates: the 6×6×6 cube (levels 0,95,135,…,255) followed by 24 greys (8,18,…,238).

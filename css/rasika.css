@@ -49,6 +49,7 @@
   --rasika-radius-control: 6px;
   --rasika-radius-panel: 12px;
   --rasika-radius-dialog: 16px;
+  --rasika-radius-pill: 999px;
   --rasika-border-width: 1px;
   --rasika-elevation-shadow: none;
   --rasika-focus-ring-width: 2px;
@@ -86,12 +87,20 @@
   --rasika-color-muted: #9C90B3;
   --rasika-color-violet: #9B7BE0;
   --rasika-color-saffron: #F4B03E;
-  --rasika-color-saffron-ink: #F4B03E;
   --rasika-color-cardamom: #7CC49A;
-  --rasika-color-cardamom-ink: #7CC49A;
   --rasika-color-chili: #F0646E;
   --rasika-color-indigo: #6FB1E8;
   --rasika-color-lotus: #EE8FB5;
+  --rasika-color-saffron-ink: #F4B03E;
+  --rasika-color-cardamom-ink: #7CC49A;
+  --rasika-color-on-violet: #17111F;
+  --rasika-color-on-saffron: #2A1B00;
+  --rasika-color-syn-type: #B39BEF;
+  --rasika-color-syn-function: #7DB7EE;
+  --rasika-color-syn-string: #86CBA2;
+  --rasika-color-syn-number: #EE8FB5;
+  --rasika-color-syn-operator: #BDB1D6;
+  --rasika-color-syn-comment: #7F7396;
   --rasika-color-bg: var(--rasika-color-ink);
   --rasika-semantic-foreground: var(--rasika-color-text);
   --rasika-semantic-subtle: var(--rasika-color-muted);
@@ -105,17 +114,52 @@
   --rasika-semantic-info: var(--rasika-color-indigo);
   --rasika-semantic-link: var(--rasika-color-indigo);
   --rasika-semantic-hole: var(--rasika-color-chili);
-  --rasika-semantic-type: var(--rasika-color-violet);
-  --rasika-semantic-constructor: var(--rasika-color-violet);
-  --rasika-semantic-function: var(--rasika-color-indigo);
+  --rasika-semantic-on-action: var(--rasika-color-on-violet);
+  --rasika-semantic-on-current: var(--rasika-color-on-saffron);
+  --rasika-semantic-type: var(--rasika-color-syn-type);
+  --rasika-semantic-constructor: var(--rasika-color-syn-type);
+  --rasika-semantic-function: var(--rasika-color-syn-function);
   --rasika-semantic-keyword: var(--rasika-color-saffron-ink);
-  --rasika-semantic-literal: var(--rasika-color-cardamom-ink);
-  --rasika-semantic-number: var(--rasika-color-lotus);
-  --rasika-semantic-pragma: var(--rasika-color-lotus);
-  --rasika-semantic-comment: var(--rasika-color-muted);
+  --rasika-semantic-literal: var(--rasika-color-syn-string);
+  --rasika-semantic-number: var(--rasika-color-syn-number);
+  --rasika-semantic-pragma: var(--rasika-color-syn-number);
+  --rasika-semantic-operator: var(--rasika-color-syn-operator);
+  --rasika-semantic-comment: var(--rasika-color-syn-comment);
   --rasika-semantic-canvas: var(--rasika-color-ink);
   --rasika-semantic-surface: var(--rasika-color-surface);
   --rasika-semantic-raised: var(--rasika-color-raised);
+  --rasika-editor-selection: #2B213C;
+  --rasika-editor-current-line: #2A2138;
+  --rasika-editor-line-number: #7F7396;
+  --rasika-editor-active-line-number: #F4B03E;
+  --rasika-editor-cursor: #F4B03E;
+  --rasika-editor-active-tab-marker: #F4B03E;
+  --rasika-editor-diff-added: #7CC49A;
+  --rasika-editor-diff-removed: #F0646E;
+  --rasika-editor-diff-changed: #6FB1E8;
+  --rasika-editor-status-passed: #7CC49A;
+  --rasika-editor-status-building: #6FB1E8;
+  --rasika-editor-status-hole: #F0646E;
+  --rasika-editor-status-failed: #F0646E;
+  --rasika-editor-ghci-prompt: #F4B03E;
+  --rasika-editor-ghci-output: #9C90B3;
+  --rasika-editor-ghci-error: #F0646E;
+  --rasika-ansi-black: #2A2138;
+  --rasika-ansi-red: #F0646E;
+  --rasika-ansi-green: #7CC49A;
+  --rasika-ansi-yellow: #F4B03E;
+  --rasika-ansi-blue: #6FB1E8;
+  --rasika-ansi-magenta: #9B7BE0;
+  --rasika-ansi-cyan: #76BBC1;
+  --rasika-ansi-white: #9C90B3;
+  --rasika-ansi-bright-black: #7F7396;
+  --rasika-ansi-bright-red: #EF8590;
+  --rasika-ansi-bright-green: #98CDB1;
+  --rasika-ansi-bright-yellow: #F2BE6C;
+  --rasika-ansi-bright-blue: #8FBFEB;
+  --rasika-ansi-bright-magenta: #B096E5;
+  --rasika-ansi-bright-cyan: #94C6CE;
+  --rasika-ansi-bright-white: #EDE7F5;
   --rasika-border-colour: var(--rasika-semantic-border);
 }
 
@@ -130,12 +174,20 @@
   --rasika-color-muted: #6B5F82;
   --rasika-color-violet: #6A44B8;
   --rasika-color-saffron: #F4B03E;
-  --rasika-color-saffron-ink: #A85F00;
   --rasika-color-cardamom: #2F8A5B;
-  --rasika-color-cardamom-ink: #2A7D52;
   --rasika-color-chili: #C93A45;
   --rasika-color-indigo: #2563B0;
   --rasika-color-lotus: #B93D74;
+  --rasika-color-saffron-ink: #A85F00;
+  --rasika-color-cardamom-ink: #2A7D52;
+  --rasika-color-on-violet: #FFFFFF;
+  --rasika-color-on-saffron: #2A1B00;
+  --rasika-color-syn-type: #6A44B8;
+  --rasika-color-syn-function: #1F5FAE;
+  --rasika-color-syn-string: #2A7D52;
+  --rasika-color-syn-number: #B3306B;
+  --rasika-color-syn-operator: #5A4C73;
+  --rasika-color-syn-comment: #8A7FA0;
   --rasika-color-bg: var(--rasika-color-ink);
   --rasika-semantic-foreground: var(--rasika-color-text);
   --rasika-semantic-subtle: var(--rasika-color-muted);
@@ -149,17 +201,52 @@
   --rasika-semantic-info: var(--rasika-color-indigo);
   --rasika-semantic-link: var(--rasika-color-indigo);
   --rasika-semantic-hole: var(--rasika-color-chili);
-  --rasika-semantic-type: var(--rasika-color-violet);
-  --rasika-semantic-constructor: var(--rasika-color-violet);
-  --rasika-semantic-function: var(--rasika-color-indigo);
+  --rasika-semantic-on-action: var(--rasika-color-on-violet);
+  --rasika-semantic-on-current: var(--rasika-color-on-saffron);
+  --rasika-semantic-type: var(--rasika-color-syn-type);
+  --rasika-semantic-constructor: var(--rasika-color-syn-type);
+  --rasika-semantic-function: var(--rasika-color-syn-function);
   --rasika-semantic-keyword: var(--rasika-color-saffron-ink);
-  --rasika-semantic-literal: var(--rasika-color-cardamom-ink);
-  --rasika-semantic-number: var(--rasika-color-lotus);
-  --rasika-semantic-pragma: var(--rasika-color-lotus);
-  --rasika-semantic-comment: var(--rasika-color-muted);
+  --rasika-semantic-literal: var(--rasika-color-syn-string);
+  --rasika-semantic-number: var(--rasika-color-syn-number);
+  --rasika-semantic-pragma: var(--rasika-color-syn-number);
+  --rasika-semantic-operator: var(--rasika-color-syn-operator);
+  --rasika-semantic-comment: var(--rasika-color-syn-comment);
   --rasika-semantic-canvas: var(--rasika-color-ink);
   --rasika-semantic-surface: var(--rasika-color-surface);
   --rasika-semantic-raised: var(--rasika-color-raised);
+  --rasika-editor-selection: #EDE7F7;
+  --rasika-editor-current-line: #EFE9F7;
+  --rasika-editor-line-number: #8A7FA0;
+  --rasika-editor-active-line-number: #A85F00;
+  --rasika-editor-cursor: #A85F00;
+  --rasika-editor-active-tab-marker: #A85F00;
+  --rasika-editor-diff-added: #2A7D52;
+  --rasika-editor-diff-removed: #C93A45;
+  --rasika-editor-diff-changed: #2563B0;
+  --rasika-editor-status-passed: #2A7D52;
+  --rasika-editor-status-building: #2563B0;
+  --rasika-editor-status-hole: #C93A45;
+  --rasika-editor-status-failed: #C93A45;
+  --rasika-editor-ghci-prompt: #A85F00;
+  --rasika-editor-ghci-output: #6B5F82;
+  --rasika-editor-ghci-error: #C93A45;
+  --rasika-ansi-black: #EFE9F7;
+  --rasika-ansi-red: #C93A45;
+  --rasika-ansi-green: #2A7D52;
+  --rasika-ansi-yellow: #A85F00;
+  --rasika-ansi-blue: #2563B0;
+  --rasika-ansi-magenta: #6A44B8;
+  --rasika-ansi-cyan: #287081;
+  --rasika-ansi-white: #6B5F82;
+  --rasika-ansi-bright-black: #8A7FA0;
+  --rasika-ansi-bright-red: #A03241;
+  --rasika-ansi-bright-green: #28644A;
+  --rasika-ansi-bright-yellow: #874E0D;
+  --rasika-ansi-bright-blue: #255191;
+  --rasika-ansi-bright-magenta: #583A97;
+  --rasika-ansi-bright-cyan: #275B6E;
+  --rasika-ansi-bright-white: #231A33;
   --rasika-border-colour: var(--rasika-semantic-border);
 }
 }
@@ -174,12 +261,20 @@
   --rasika-color-muted: #6B5F82;
   --rasika-color-violet: #6A44B8;
   --rasika-color-saffron: #F4B03E;
-  --rasika-color-saffron-ink: #A85F00;
   --rasika-color-cardamom: #2F8A5B;
-  --rasika-color-cardamom-ink: #2A7D52;
   --rasika-color-chili: #C93A45;
   --rasika-color-indigo: #2563B0;
   --rasika-color-lotus: #B93D74;
+  --rasika-color-saffron-ink: #A85F00;
+  --rasika-color-cardamom-ink: #2A7D52;
+  --rasika-color-on-violet: #FFFFFF;
+  --rasika-color-on-saffron: #2A1B00;
+  --rasika-color-syn-type: #6A44B8;
+  --rasika-color-syn-function: #1F5FAE;
+  --rasika-color-syn-string: #2A7D52;
+  --rasika-color-syn-number: #B3306B;
+  --rasika-color-syn-operator: #5A4C73;
+  --rasika-color-syn-comment: #8A7FA0;
   --rasika-color-bg: var(--rasika-color-ink);
   --rasika-semantic-foreground: var(--rasika-color-text);
   --rasika-semantic-subtle: var(--rasika-color-muted);
@@ -193,17 +288,52 @@
   --rasika-semantic-info: var(--rasika-color-indigo);
   --rasika-semantic-link: var(--rasika-color-indigo);
   --rasika-semantic-hole: var(--rasika-color-chili);
-  --rasika-semantic-type: var(--rasika-color-violet);
-  --rasika-semantic-constructor: var(--rasika-color-violet);
-  --rasika-semantic-function: var(--rasika-color-indigo);
+  --rasika-semantic-on-action: var(--rasika-color-on-violet);
+  --rasika-semantic-on-current: var(--rasika-color-on-saffron);
+  --rasika-semantic-type: var(--rasika-color-syn-type);
+  --rasika-semantic-constructor: var(--rasika-color-syn-type);
+  --rasika-semantic-function: var(--rasika-color-syn-function);
   --rasika-semantic-keyword: var(--rasika-color-saffron-ink);
-  --rasika-semantic-literal: var(--rasika-color-cardamom-ink);
-  --rasika-semantic-number: var(--rasika-color-lotus);
-  --rasika-semantic-pragma: var(--rasika-color-lotus);
-  --rasika-semantic-comment: var(--rasika-color-muted);
+  --rasika-semantic-literal: var(--rasika-color-syn-string);
+  --rasika-semantic-number: var(--rasika-color-syn-number);
+  --rasika-semantic-pragma: var(--rasika-color-syn-number);
+  --rasika-semantic-operator: var(--rasika-color-syn-operator);
+  --rasika-semantic-comment: var(--rasika-color-syn-comment);
   --rasika-semantic-canvas: var(--rasika-color-ink);
   --rasika-semantic-surface: var(--rasika-color-surface);
   --rasika-semantic-raised: var(--rasika-color-raised);
+  --rasika-editor-selection: #EDE7F7;
+  --rasika-editor-current-line: #EFE9F7;
+  --rasika-editor-line-number: #8A7FA0;
+  --rasika-editor-active-line-number: #A85F00;
+  --rasika-editor-cursor: #A85F00;
+  --rasika-editor-active-tab-marker: #A85F00;
+  --rasika-editor-diff-added: #2A7D52;
+  --rasika-editor-diff-removed: #C93A45;
+  --rasika-editor-diff-changed: #2563B0;
+  --rasika-editor-status-passed: #2A7D52;
+  --rasika-editor-status-building: #2563B0;
+  --rasika-editor-status-hole: #C93A45;
+  --rasika-editor-status-failed: #C93A45;
+  --rasika-editor-ghci-prompt: #A85F00;
+  --rasika-editor-ghci-output: #6B5F82;
+  --rasika-editor-ghci-error: #C93A45;
+  --rasika-ansi-black: #EFE9F7;
+  --rasika-ansi-red: #C93A45;
+  --rasika-ansi-green: #2A7D52;
+  --rasika-ansi-yellow: #A85F00;
+  --rasika-ansi-blue: #2563B0;
+  --rasika-ansi-magenta: #6A44B8;
+  --rasika-ansi-cyan: #287081;
+  --rasika-ansi-white: #6B5F82;
+  --rasika-ansi-bright-black: #8A7FA0;
+  --rasika-ansi-bright-red: #A03241;
+  --rasika-ansi-bright-green: #28644A;
+  --rasika-ansi-bright-yellow: #874E0D;
+  --rasika-ansi-bright-blue: #255191;
+  --rasika-ansi-bright-magenta: #583A97;
+  --rasika-ansi-bright-cyan: #275B6E;
+  --rasika-ansi-bright-white: #231A33;
   --rasika-border-colour: var(--rasika-semantic-border);
 }
 
@@ -223,7 +353,7 @@
 html { background: var(--rasika-semantic-canvas); color: var(--rasika-semantic-foreground); font-family: var(--rasika-type-body-family); font-size: var(--rasika-type-body-size); font-weight: var(--rasika-type-body-weight); line-height: var(--rasika-type-body-leading); }
 a { color: var(--rasika-semantic-link); }
 :focus-visible { outline: var(--rasika-focus-ring-width) solid var(--rasika-semantic-focus); outline-offset: var(--rasika-focus-ring-offset); }
-::selection { background: var(--rasika-semantic-raised); }
+::selection { background: var(--rasika-editor-selection); }
 input, textarea, .rk-code-editor, .rk-terminal { caret-color: var(--rasika-semantic-current); }
 code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--rasika-type-code-size); font-weight: var(--rasika-type-code-weight); line-height: var(--rasika-type-code-leading); font-variant-ligatures: contextual common-ligatures; }
 
@@ -296,7 +426,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-button:active,
 .rk-button[aria-pressed="true"],
 .rk-button[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-button[aria-selected="true"],
@@ -330,6 +461,53 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-button[data-state="disabled"] {
   color: var(--rasika-semantic-subtle);
 }
+.rk-primary-button {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--rasika-border-width);
+  border-radius: var(--rasika-radius-control);
+  padding: var(--rasika-pad-y) var(--rasika-pad-x);
+  font-family: var(--rasika-type-label-family);
+  font-size: var(--rasika-type-label-size);
+  font-weight: var(--rasika-type-label-weight);
+  line-height: var(--rasika-type-label-leading);
+  transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
+  border-color: var(--rasika-semantic-action);
+}
+.rk-primary-button:focus-visible,
+.rk-primary-button[data-state="focus"] {
+  border-color: var(--rasika-semantic-focus);
+}
+.rk-primary-button[aria-current="true"],
+.rk-primary-button[aria-current="page"],
+.rk-primary-button[data-state="current"] {
+  border-color: var(--rasika-semantic-current);
+}
+.rk-primary-button[data-state="modified"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-primary-button[aria-invalid="true"],
+.rk-primary-button[data-state="error"] {
+  border-color: var(--rasika-semantic-error);
+}
+.rk-primary-button[data-state="warning"] {
+  border-color: var(--rasika-semantic-warning);
+}
+.rk-primary-button[data-state="success"] {
+  border-color: var(--rasika-semantic-success);
+}
+.rk-primary-button[data-state="info"] {
+  border-color: var(--rasika-semantic-info);
+}
+.rk-primary-button:disabled,
+.rk-primary-button[aria-disabled="true"],
+.rk-primary-button[data-state="disabled"] {
+  background: var(--rasika-semantic-surface);
+  color: var(--rasika-semantic-subtle);
+  border-color: var(--rasika-semantic-border);
+}
 .rk-icon-button {
   box-sizing: border-box;
   border-style: solid;
@@ -356,7 +534,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-icon-button:active,
 .rk-icon-button[aria-pressed="true"],
 .rk-icon-button[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-icon-button[aria-selected="true"],
@@ -416,7 +595,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-input:active,
 .rk-input[aria-pressed="true"],
 .rk-input[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-input[aria-selected="true"],
@@ -476,7 +656,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-select:active,
 .rk-select[aria-pressed="true"],
 .rk-select[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-select[aria-selected="true"],
@@ -536,7 +717,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-checkbox:active,
 .rk-checkbox[aria-pressed="true"],
 .rk-checkbox[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-checkbox[aria-selected="true"],
@@ -596,7 +778,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-radio:active,
 .rk-radio[aria-pressed="true"],
 .rk-radio[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-radio[aria-selected="true"],
@@ -656,7 +839,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-tabs:active,
 .rk-tabs[aria-pressed="true"],
 .rk-tabs[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-tabs[aria-selected="true"],
@@ -716,7 +900,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-tab:active,
 .rk-tab[aria-pressed="true"],
 .rk-tab[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-tab[aria-selected="true"],
@@ -776,7 +961,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-panel:active,
 .rk-panel[aria-pressed="true"],
 .rk-panel[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-panel[aria-selected="true"],
@@ -836,7 +1022,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-card:active,
 .rk-card[aria-pressed="true"],
 .rk-card[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-card[aria-selected="true"],
@@ -892,7 +1079,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-dialog:active,
 .rk-dialog[aria-pressed="true"],
 .rk-dialog[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-dialog[aria-selected="true"],
@@ -951,7 +1139,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-tooltip:active,
 .rk-tooltip[aria-pressed="true"],
 .rk-tooltip[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-tooltip[aria-selected="true"],
@@ -1007,7 +1196,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-menu:active,
 .rk-menu[aria-pressed="true"],
 .rk-menu[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-menu[aria-selected="true"],
@@ -1062,7 +1252,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-context-menu:active,
 .rk-context-menu[aria-pressed="true"],
 .rk-context-menu[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-context-menu[aria-selected="true"],
@@ -1106,28 +1297,13 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   font-weight: var(--rasika-type-body-weight);
   line-height: var(--rasika-type-body-leading);
   transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
-  background: var(--rasika-semantic-surface);
-  color: var(--rasika-semantic-foreground);
-  border-color: var(--rasika-semantic-border);
-}
-.rk-status-bar:hover:not(:disabled):not([aria-disabled="true"]),
-.rk-status-bar[data-state="hover"] {
-  background: var(--rasika-semantic-raised);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
+  border-color: var(--rasika-semantic-action);
 }
 .rk-status-bar:focus-visible,
 .rk-status-bar[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
-}
-.rk-status-bar:active,
-.rk-status-bar[aria-pressed="true"],
-.rk-status-bar[data-state="active"] {
-  color: var(--rasika-semantic-action);
-  border-color: var(--rasika-semantic-action);
-}
-.rk-status-bar[aria-selected="true"],
-.rk-status-bar[data-state="selected"] {
-  background: var(--rasika-semantic-raised);
-  border-color: var(--rasika-semantic-action);
 }
 .rk-status-bar[aria-current="true"],
 .rk-status-bar[aria-current="page"],
@@ -1153,13 +1329,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-status-bar:disabled,
 .rk-status-bar[aria-disabled="true"],
 .rk-status-bar[data-state="disabled"] {
+  background: var(--rasika-semantic-surface);
   color: var(--rasika-semantic-subtle);
+  border-color: var(--rasika-semantic-border);
 }
 .rk-status-chip {
   box-sizing: border-box;
   border-style: solid;
   border-width: var(--rasika-border-width);
-  border-radius: var(--rasika-radius-small);
+  border-radius: var(--rasika-radius-pill);
   padding: var(--rasika-space-1) var(--rasika-space-2);
   font-family: var(--rasika-type-caption-family);
   font-size: var(--rasika-type-caption-size);
@@ -1181,7 +1359,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-status-chip:active,
 .rk-status-chip[aria-pressed="true"],
 .rk-status-chip[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-status-chip[aria-selected="true"],
@@ -1246,7 +1425,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-badge:active,
 .rk-badge[aria-pressed="true"],
 .rk-badge[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-badge[aria-selected="true"],
@@ -1311,7 +1491,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-toast:active,
 .rk-toast[aria-pressed="true"],
 .rk-toast[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-toast[aria-selected="true"],
@@ -1371,7 +1552,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-notification:active,
 .rk-notification[aria-pressed="true"],
 .rk-notification[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-notification[aria-selected="true"],
@@ -1431,7 +1613,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-sidebar:active,
 .rk-sidebar[aria-pressed="true"],
 .rk-sidebar[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-sidebar[aria-selected="true"],
@@ -1491,7 +1674,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-toolbar:active,
 .rk-toolbar[aria-pressed="true"],
 .rk-toolbar[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-toolbar[aria-selected="true"],
@@ -1547,7 +1731,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-command-palette:active,
 .rk-command-palette[aria-pressed="true"],
 .rk-command-palette[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-command-palette[aria-selected="true"],
@@ -1606,7 +1791,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-tree:active,
 .rk-tree[aria-pressed="true"],
 .rk-tree[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-tree[aria-selected="true"],
@@ -1666,7 +1852,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-list:active,
 .rk-list[aria-pressed="true"],
 .rk-list[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-list[aria-selected="true"],
@@ -1726,7 +1913,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-table:active,
 .rk-table[aria-pressed="true"],
 .rk-table[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-table[aria-selected="true"],
@@ -1786,7 +1974,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-code-block:active,
 .rk-code-block[aria-pressed="true"],
 .rk-code-block[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-code-block[aria-selected="true"],
@@ -1846,7 +2035,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-code-editor:active,
 .rk-code-editor[aria-pressed="true"],
 .rk-code-editor[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-code-editor[aria-selected="true"],
@@ -1906,7 +2096,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-terminal:active,
 .rk-terminal[aria-pressed="true"],
 .rk-terminal[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-terminal[aria-selected="true"],
@@ -1966,7 +2157,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-diff:active,
 .rk-diff[aria-pressed="true"],
 .rk-diff[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-diff[aria-selected="true"],
@@ -2026,7 +2218,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-diagnostic:active,
 .rk-diagnostic[aria-pressed="true"],
 .rk-diagnostic[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-diagnostic[aria-selected="true"],
@@ -2086,7 +2279,8 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-type-tooltip:active,
 .rk-type-tooltip[aria-pressed="true"],
 .rk-type-tooltip[data-state="active"] {
-  color: var(--rasika-semantic-action);
+  background: var(--rasika-semantic-action);
+  color: var(--rasika-semantic-on-action);
   border-color: var(--rasika-semantic-action);
 }
 .rk-type-tooltip[aria-selected="true"],
@@ -2122,19 +2316,22 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 }
 .hs-keyword { color: var(--rasika-semantic-keyword); }
 .hs-type { color: var(--rasika-semantic-type); }
+.hs-type-variable { color: var(--rasika-semantic-type); font-style: italic; }
 .hs-constructor { color: var(--rasika-semantic-constructor); }
 .hs-function { color: var(--rasika-semantic-function); }
 .hs-variable { color: var(--rasika-semantic-foreground); }
 .hs-parameter { color: var(--rasika-semantic-foreground); }
 .hs-pattern { color: var(--rasika-semantic-foreground); }
-.hs-operator { color: var(--rasika-semantic-foreground); }
-.hs-type-operator { color: var(--rasika-semantic-foreground); }
+.hs-operator { color: var(--rasika-semantic-operator); }
+.hs-type-operator { color: var(--rasika-semantic-operator); }
+.hs-punctuation { color: var(--rasika-semantic-subtle); }
 .hs-string { color: var(--rasika-semantic-literal); }
 .hs-char { color: var(--rasika-semantic-literal); }
 .hs-number { color: var(--rasika-semantic-number); }
 .hs-boolean { color: var(--rasika-semantic-constructor); }
 .hs-comment { color: var(--rasika-semantic-comment); font-style: italic; }
 .hs-pragma { color: var(--rasika-semantic-pragma); }
+.hs-pragma-delimiter { color: var(--rasika-semantic-subtle); }
 .hs-module { color: var(--rasika-semantic-constructor); }
 .hs-import { color: var(--rasika-semantic-keyword); }
 .hs-qualified { color: var(--rasika-semantic-keyword); }
