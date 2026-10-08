@@ -42,6 +42,12 @@ pure function you can test. An adapter for a TUI library is `Attr -> TheirAttr`,
 constructor; nothing else in the theme changes. Sanitise buffer text (control characters, ESC) in the editor:
 the theme only styles.
 
+**vision-driven additions.** `Rasika.Terminal.Scheme` picks light or dark automatically (pure parsers for the
+terminal's OSC 11 reply and `COLORFGBG`; the editor does the IO). `look r component state` gives the body
+attributes and border colour of any of the 31 component contracts. `rasika-theme-vty/` is an opt-in vty adapter
+(`cabal build --project-file=cabal.project.vty all`); see `docs/vision-gaps.md` for what vty can and cannot draw
+and for every vision requirement that the theme does not yet cover.
+
 ## Where the colours come from
 
 Three tiers, all in `Rasika.Core.Brand` (the only module allowed colour literals; a test enforces it):

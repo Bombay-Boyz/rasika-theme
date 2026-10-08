@@ -2,7 +2,7 @@
 -- The type is abstract: there is no way to build a theme with a different saffron, a shadow, or a gradient,
 -- because no such field exists. The correct path is the only path (override policy, §36).
 module Rasika.Core.Theme
-  ( Theme, dark, light, withDensity, themeMode, themeDensity, colour, raw, groundRgb, syntaxRgb, uiColour
+  ( Theme, dark, light, themeOf, withDensity, themeMode, themeDensity, colour, raw, groundRgb, syntaxRgb, uiColour
   ) where
 
 import Rasika.Core.Brand (Mode (..), Swatch, swatch)
@@ -18,6 +18,10 @@ data Theme = Theme { themeMode :: Mode, themeDensity :: Density } deriving (Eq, 
 dark, light :: Theme
 dark = Theme Dark Cozy
 light = Theme Light Cozy
+
+-- | The theme for a mode, e.g. the result of 'Rasika.Terminal.Scheme.chooseMode'.
+themeOf :: Mode -> Theme
+themeOf = \case Dark -> dark; Light -> light
 
 -- | The one sanctioned override. Colour, type and shape are not parameters.
 withDensity :: Density -> Theme -> Theme

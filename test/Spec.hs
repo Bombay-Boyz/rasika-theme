@@ -12,6 +12,8 @@ import Test.Hspec
 import Test.QuickCheck
 
 import Rasika.Terminal
+import Rasika.Terminal.Scheme
+import Numeric (showHex)
 import Rasika.Adapter.Css (stylesheet)
 import Rasika.Adapter.Svg (iconSvg)
 import Rasika.Build (artifacts)
@@ -308,6 +310,24 @@ suite = do
       length [() | s <- everything :: [Severity], bg (severityAttr r s) == bg (baseAttr r)] `shouldBe` length (everything :: [Severity])
       length (nub [fg (meaningAttr r m) | m <- everything :: [Meaning]]) `shouldSatisfy` (> 5)
 
+  describe "component looks (visual contracts, concrete for a terminal)" $ do
+    let r d = resolve (Caps d True True) dark
+        lookAt d = look (r d)
+    it "the primary button and status bar are solid violet with on-violet text, and keep it even at 16 colours" $ do
+      [body (lookAt TrueColour c Normal) | c <- [PrimaryButton, StatusBar]] `shouldBe` replicate 2 (Attr (Direct (swatch Dark OnViolet)) (Direct (swatch Dark Violet)) False NoUnder)
+      [bg (body (lookAt Ansi16 c Normal)) | c <- [PrimaryButton, StatusBar]] `shouldBe` [Ansi 5, Ansi 5]
+    it "ordinary containers rest on a plane where planes exist, and on the terminal's own background where not" $ do
+      bg (body (lookAt TrueColour Panel Normal)) `shouldBe` Direct (swatch Dark Surface)
+      [bg (body (lookAt d Panel Normal)) | d <- [Ansi16, NoColour]] `shouldBe` [Default, Default]
+    it "hover lifts a flat plane to Raised; a disabled primary button loses its shout" $ do
+      bg (body (lookAt TrueColour Button Hover)) `shouldBe` Direct (swatch Dark Raised)
+      bg (body (lookAt TrueColour PrimaryButton Disabled)) `shouldBe` Direct (swatch Dark Surface)
+    it "focus is a violet edge, current a saffron edge, error a chili edge" $
+      [border (lookAt TrueColour Input st) | st <- [Focus, Current, Error]] `shouldBe` map (Direct . swatch Dark) [Violet, Saffron, Chili]
+    it "every component in every state resolves at every depth (totality of the tabulation)" $
+      length [() | d <- everything, c <- everything :: [Component], st <- everything :: [State], body (lookAt d c st) == body (lookAt d c st)]
+        `shouldBe` length (everything :: [Depth]) * length (everything :: [Component]) * length (everything :: [State])
+
   describe "terminal session (OSC 10/11/12/4 in, 104/110/111/112 out)" $ do
     it "emits nothing when colour is off" $ (enter (Caps NoColour True True) dark, leave (Caps NoColour True True)) `shouldBe` ("", "")
     it "sets the brand background and 16 palette slots, and restores all on leave" $ do
@@ -318,6 +338,31 @@ suite = do
       length (filter (== '\ESC') out) `shouldBe` 38
       leave c `shouldBe` "\ESC]104\ESC\\\ESC]110\ESC\\\ESC]111\ESC\\\ESC]112\ESC\\"
     it "the first palette slot is the raised plane (black)" $ enter (Caps Ansi16 False True) dark `shouldContain` "\ESC]4;0;rgb:2a/21/38"
+
+  describe "automatic light/dark (vision §8.10), pure over the reply and the environment" $ do
+    let hexN n v = let h = showHex (v :: Int) "" in replicate (n - length h) '0' ++ h
+        reply n (Rgb r g b) = "\ESC]11;rgb:" ++ hexN n (fromIntegral r * (if n == 4 then 257 else 1)) ++ "/" ++ hexN n (fromIntegral g * (if n == 4 then 257 else 1)) ++ "/" ++ hexN n (fromIntegral b * (if n == 4 then 257 else 1)) ++ "\ESC\\"
+    it "the query is OSC 11 with a question mark" $ backgroundQuery `shouldBe` "\ESC]11;?\ESC\\"
+    it "parses 1-, 2- and 4-digit components with BEL or ST terminators" $ do
+      parseBackgroundReply "\ESC]11;rgb:17/11/1f\ESC\\" `shouldBe` Just (Rgb 23 17 31)
+      parseBackgroundReply "\ESC]11;rgb:1717/1111/1f1f\a" `shouldBe` Just (Rgb 23 17 31)
+      parseBackgroundReply "\ESC]11;rgb:f/0/8\a" `shouldBe` Just (Rgb 255 0 136)
+    it "rejects anything else, totally" $
+      map parseBackgroundReply ["", "hello", "rgb:zz/00/00", "rgb:11/22", "rgb:12345/0/0", "rgb:/1/2", "\ESC]11;rgba:1/2/3/4\a"]
+        `shouldBe` [Nothing, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing]
+    it "round-trips every colour through the 2-digit and the 4-digit form (property)" $ do
+      forAll genRgb $ \c -> parseBackgroundReply (reply 2 c) == Just c && parseBackgroundReply (reply 4 c) == Just c
+    it "classifies the brand's own floors correctly, and the extremes" $ do
+      [modeOfBackground (swatch m Ink) | m <- everything] `shouldBe` [Dark, Light]
+      (modeOfBackground (Rgb 0 0 0), modeOfBackground (Rgb 255 255 255)) `shouldBe` (Dark, Light)
+    it "reads COLORFGBG: dark backgrounds 0-6 and 8, light 7 and 9-15" $
+      map fromColorFgBg ["15;0", "0;15", "15;default;0", "7;7", "0;8", "", "x"] `shouldBe` [Just Dark, Just Light, Just Dark, Just Light, Just Dark, Nothing, Nothing]
+    it "precedence: explicit override, then the terminal's reply, then COLORFGBG, then the brand default (dark)" $ do
+      chooseMode [("RASIKA_THEME", "light")] (Just (Rgb 0 0 0)) `shouldBe` Light
+      chooseMode [("COLORFGBG", "0;15")] (Just (Rgb 0 0 0)) `shouldBe` Dark
+      chooseMode [("COLORFGBG", "0;15")] Nothing `shouldBe` Light
+      chooseMode [] Nothing `shouldBe` Dark
+      chooseMode [("RASIKA_THEME", "nonsense")] Nothing `shouldBe` Dark
 
   describe "xterm-256 matching" $ do
     it "nearestXterm is exact on cube corners" $ (nearestXterm (Rgb 0 0 0), nearestXterm (Rgb 255 255 255)) `shouldBe` (16, 231)

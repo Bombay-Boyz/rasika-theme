@@ -1,8 +1,13 @@
 -- | DEMO CONTENT ONLY: the PDF's @Taste.hs@, pre-tokenised. A real consumer lexes its own buffer; the theme
 -- never lexes. Both showcases (website gallery, terminal demo) render this one sample.
-module Rasika.Showcase (Tok, sampleSource) where
+module Rasika.Showcase (Tok, sampleSource, width, frame) where
 
+import Rasika.Core.Component (Component (StatusBar), State (Normal))
+import Rasika.Core.Diagnostic (Severity (..))
+import Rasika.Core.Editor (UiScope (..))
+import Rasika.Core.Meaning (Ground (..))
 import Rasika.Core.Syntax (Syntax (..))
+import Rasika.Terminal
 
 type Tok = (Maybe Syntax, String)
 
@@ -41,3 +46,28 @@ sampleSource =
   , [t HsFunction "greet", sp, t HsOperator "=", sp, t HsFunction "putStrLn", sp, t HsString "\"Enjoy the meal\""]
   , [t HsFunction "initial", sp, t HsOperator "=", sp, t HsChar "'S'", sp, t HsOperator ":", sp, t HsPunctuation "[]", sp, t HsComment "-- True is a constructor", sp, t HsBoolean "True"]
   ]
+
+-- | Columns of the demo frame.
+width :: Int
+width = 68
+
+-- | The demo editor frame as rows of attributed spans, each padded to 'width' so planes reach the edge. Every
+-- row is meant to be drawn from 'plain' (the state after a reset). Both demos (raw escapes, vty) render this
+-- one value: the knowledge of what is "current", "selected" and "a hole" lives here once.
+frame :: Resolved -> [[(Attr, String)]]
+frame r = concat [row n ln : [diagnostic | any ((== Just HsHole) . fst) ln] | (n, ln) <- zip [1 :: Int ..] sampleSource] ++ [status]
+  where
+    padTo n x = x ++ replicate (n - length x) ' '
+    row n toks = (gutter, padTo 5 (' ' : show n)) : map token toks ++ [(rest, replicate (width - 5 - sum (map (length . snd) toks)) ' ')]
+      where
+        current = any ((== Just HsHole) . fst) toks
+        selected = any ((== Just HsKeyword) . fst) toks && any ((== "data") . snd) toks
+        plane | current = onBg (groundColour r Lift)
+              | selected = onBg (uiBg r Selection)
+              | otherwise = id
+        gutter = plane ((baseAttr r) {fg = uiFg r (if current then ActiveLineNumber else LineNumber)})
+        token (Nothing, x) = (plane (baseAttr r), x)
+        token (Just k, x) = (plane (syntaxAttr r k), x)
+        rest = plane (baseAttr r)
+    diagnostic = [(severityAttr r DHole, " Hole "), (baseAttr r, padTo (width - 6) "_ :: Flavour \8212 valid fit: f")]
+    status = [(body (look r StatusBar Normal), padTo width " Rasika   Taste.hs   1 hole   Haskell")]

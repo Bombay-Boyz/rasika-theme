@@ -1,0 +1,8 @@
+-- Opt-in: builds the vty adapter next to the core. The default cabal.project never touches vty.
+packages: ., rasika-theme-vty
+
+package rasika-theme
+  flags: +werror
+
+package rasika-theme-vty
+  flags: +werror

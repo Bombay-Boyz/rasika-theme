@@ -1,0 +1,52 @@
+cabal-version:      3.0
+name:               rasika-theme-vty
+version:            0.1.0.0
+synopsis:           vty adapter for rasika-theme: Attr -> vty Attr, images, pictures
+description:
+  Opt-in adapter. The core @rasika-theme@ package has no vty dependency; this package maps its terminal
+  attributes onto vty's. It is a pure function per constructor, so a vty upgrade touches one module.
+  Limitation of vty itself: no curly underline (a hole is a straight underline here), no OSC passthrough:
+  wrap 'mkVty' / 'shutdown' with @Rasika.Terminal.enter@ / @leave@.
+license:            MIT
+license-file:       LICENSE
+author:             Rasika contributors
+maintainer:         Bombay-Boyz <https://github.com/Bombay-Boyz>
+homepage:           https://github.com/Bombay-Boyz/rasika-theme
+category:           Text, Graphics
+build-type:         Simple
+tested-with:        GHC ==9.4.7
+extra-doc-files:    README.md
+
+flag werror
+  description: Treat warnings as errors (development and CI)
+  default:     False
+  manual:      True
+
+common warnings
+  default-language:   GHC2021
+  default-extensions: LambdaCase
+  ghc-options:
+    -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates
+    -Wmissing-export-lists -Wunused-imports -Wunused-top-binds -Wunused-local-binds
+    -Wunused-matches -Wredundant-constraints -Wpartial-fields -Widentities
+  if flag(werror)
+    ghc-options: -Werror
+
+library
+  import:           warnings
+  hs-source-dirs:   src
+  exposed-modules:  Rasika.Terminal.Vty
+  build-depends:    base >=4.17 && <5, rasika-theme >=0.3.1 && <0.4, vty >=5.38 && <6
+
+executable rasika-vty-demo
+  import:           warnings
+  hs-source-dirs:   examples
+  main-is:          Main.hs
+  build-depends:    base, rasika-theme, rasika-theme-vty, vty
+
+test-suite rasika-theme-vty-test
+  import:           warnings
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  build-depends:    base, rasika-theme, rasika-theme-vty, vty, hspec >=2.10 && <2.12

@@ -1,0 +1,19 @@
+# rasika-theme-vty
+
+Opt-in vty adapter for `rasika-theme`. Build it with the second project file so the core never needs vty:
+
+```sh
+cabal build --project-file=cabal.project.vty all
+cabal test  --project-file=cabal.project.vty rasika-theme-vty-test
+cabal run   --project-file=cabal.project.vty rasika-vty-demo     # needs a real terminal
+```
+
+```haskell
+vty <- mkVty defaultConfig
+let r = resolve (vtyCaps vty) dark              -- depth negotiated by vty itself
+update vty (picture r (frameImage rows))        -- rows :: [[(Attr, String)]]
+```
+
+vty cannot draw curly underlines and has no escape passthrough, so wrap `mkVty`/`shutdown` with
+`Rasika.Terminal.enter`/`leave` to set the terminal's background, cursor and palette.
+Verified against vty 5.38. vty 6 moves `mkVty` to `vty-crossplatform`; widen the bounds after testing.

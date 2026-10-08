@@ -24,3 +24,14 @@ jobs:
       - uses: haskell-actions/hlint-setup@v2
       - uses: haskell-actions/hlint-run@v2
         with: { path: '["src/", "app/", "test/", "examples/editor/"]', fail-on: suggestion }
+  vty:
+    # Opt-in adapter; non-blocking until it has run green on a runner.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libncurses-dev libtinfo-dev
+      - uses: haskell-actions/setup@v2
+        with: { ghc-version: '9.4.7', cabal-version: 'latest' }
+      - run: cabal build --project-file=cabal.project.vty all
+      - run: cabal test --project-file=cabal.project.vty rasika-theme-vty-test

@@ -3,6 +3,15 @@
 This project follows the PVP. The public surface is `Rasika`, the generated `--rasika-*` CSS variables and
 `tokens/*.json`; everything under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release.
 
+## 0.3.1.0
+
+- `Rasika.Terminal.Scheme`: automatic light/dark (OSC 11 reply parser, `COLORFGBG`, precedence, brand default).
+- `Rasika.Terminal.look`: component visual contracts as terminal attributes plus border colour.
+- `Rasika.themeOf :: Mode -> Theme`.
+- `Rasika.Showcase.frame`: one demo frame rendered by both demos.
+- New opt-in package `rasika-theme-vty` 0.1.0.0 (vty 5.38, verified against vty's own colour table).
+- `docs/vision.md` and `docs/vision-gaps.md`.
+
 ## 0.3.0.0
 
 ### Terminal integration (breaking: `Rasika.Adapter.Ansi` is replaced by `Rasika.Terminal`)
