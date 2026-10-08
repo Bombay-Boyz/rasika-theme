@@ -9,12 +9,38 @@ Rasika Haskell editor (Haskell API + ANSI) and the Rasika Haskell website (CSS).
 
 ```sh
 git clone https://github.com/Bombay-Boyz/rasika-theme && cd rasika-theme
-./run-terminal.sh          # or ./run-terminal.sh light   (needs GHC >= 9.4, cabal)
+./run-terminal.sh          # a mini editor frame; try: light, --depth=256|16|none, --curly=off, --osc
 ./run-website.sh           # then open http://localhost:8000/examples/website/index.html
 cabal test                 # needs hspec + QuickCheck (cabal fetches them)
 ```
 
 The gallery is also published by CI to GitHub Pages (Settings → Pages → Source: GitHub Actions).
+
+## Terminal integration (`Rasika.Terminal`)
+
+The primary consumer is a terminal editor, so the integration layer is part of the package and depends on no TUI
+library. Three small pieces, each with a stated law:
+
+```haskell
+import Rasika.Terminal
+import qualified Rasika as R
+
+caps <- detectEnv                          -- pure `detect` over $NO_COLOR $COLORTERM $TERM …; curly underline only where known
+let r = resolve caps R.dark                -- theme × capabilities, tabulated ONCE: one array read per lookup
+
+syntaxAttr r R.HsHole                      -- Attr {fg = Direct …, bg = floor, under = Curly}
+uiBg r R.Selection                         -- Colour; Default where the terminal cannot paint planes
+-- render loop: keep the terminal's current Attr `cur`; to paint a cell with `a`, emit  sgr (diff cur a)
+-- law: foldl (flip apply) a (diff a b) == b      and      diff a a == []
+spans cur [(attr, "text"), …]              -- (escape stream, new state) in one mapAccumL
+putStr (enter caps R.dark)  …  putStr (leave caps)   -- OSC 10/11/12/4 in, 104/110/111/112 out
+```
+
+Degradation keeps the grammar: 24-bit exact → nearest xterm-256 → one distinct ANSI slot per *meaning* (planes
+left to the terminal) → no colour (italic and underline still mark comments and holes). Every deviation is a
+pure function you can test. An adapter for a TUI library is `Attr -> TheirAttr`, one case per `Colour`
+constructor; nothing else in the theme changes. Sanitise buffer text (control characters, ESC) in the editor:
+the theme only styles.
 
 ## Where the colours come from
 
@@ -48,7 +74,7 @@ Brand (12 table + 16 tuned swatches)   Rasika.Core.Brand      only file with col
 Domain canon: Scale · Typography · Syntax · Editor · Terminal · Icon · Mark · Diagnostic · Component
    │
    ▼  flatten                          Rasika.Core.Canon      ONE manifest of Entry{name,value,provenance}
-Adapters (pure, total)                 Json · Css · Ansi · Svg · Markdown · Html
+Adapters (pure, total)                 Json · Css · Svg · Markdown · Html      Terminal (caps · Attr diff · session)
    │
    ▼  Rasika.Build.artifacts           pure path ↦ contents; app/Generate.hs only writes / --check
 tokens/*.json  themes/*.json  css/*.css  assets/icons/*.svg  docs/generated/*  examples/website/index.html
@@ -62,8 +88,8 @@ Dependency direction is acyclic and points at the core; adapters import the core
 
 ## Use it
 
-Editor (Haskell): `import qualified Rasika as R` → `R.colour R.dark R.Error`, `R.uiColour R.dark R.Cursor`,
-`R.syntaxStyle R.HsHole`, `Rasika.Adapter.Ansi.setPalette` (OSC 4),
+Editor (Haskell): see **Terminal integration** below. For semantic lookups: `import qualified Rasika as R` →
+`R.colour R.dark R.Error`, `R.uiColour R.dark R.Cursor`, `R.syntaxStyle R.HsHole`,
 `Rasika.Adapter.Ansi.render term theme style text`. See `examples/editor/Main.hs` (no RGB literals).
 Website: `<link rel="stylesheet" href="css/rasika.css">`, set `data-theme="dark|light"` (default: dark; `auto` follows the OS) and
 `data-density="compact"`. Use `var(--rasika-semantic-*)`; use generated classes `.rk-button`, `.hs-keyword`, …

@@ -4,7 +4,7 @@
 -- cyan, absent from the brand, is a flat 50/50 mix of blue and green. Black is the 'Raised' plane, white is
 -- 'Muted'; bright black is the guide's quiet comment colour (what tools use for dim text) and bright white is
 -- 'Text'. The other brights lean 25% towards 'Text'. All sixteen are distinct and readable in both modes.
-module Rasika.Core.Terminal (Slot (..), slotRgb, brightRgb, ansi16) where
+module Rasika.Core.Palette16 (Slot (..), slotRgb, brightRgb, ansi16) where
 
 import Rasika.Core.Brand (Mode, Swatch (..), swatch)
 import Rasika.Core.Colour (Rgb, mix)

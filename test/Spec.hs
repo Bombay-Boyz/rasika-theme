@@ -11,7 +11,7 @@ import System.FilePath ((</>))
 import Test.Hspec
 import Test.QuickCheck
 
-import Rasika.Adapter.Ansi
+import Rasika.Terminal
 import Rasika.Adapter.Css (stylesheet)
 import Rasika.Adapter.Svg (iconSvg)
 import Rasika.Build (artifacts)
@@ -23,7 +23,7 @@ import qualified Rasika.Core.Meaning as Mn
 import Rasika.Core.Contrast
 import Rasika.Core.Diagnostic
 import qualified Rasika.Core.Editor as Ed
-import Rasika.Core.Terminal (Slot (..), ansi16, slotRgb)
+import Rasika.Core.Palette16 (Slot (..), ansi16, slotRgb)
 import Rasika.Core.Icon
 import Rasika.Core.Mark
 import Rasika.Core.Meaning (Ground (..), Meaning, groundSwatch, meaning)
@@ -35,6 +35,19 @@ import Data.Maybe (mapMaybe)
 import Rasika.Core.Token
 import Rasika.Core.Typography (Family (..), Role (..), Spec (family, leading, sizePx, weight), allowed)
 import qualified Rasika.Core.Typography as Ty
+
+genColour :: Gen Colour
+genColour = oneof [pure Default, Ansi <$> choose (0, 15), Cube <$> choose (16, 255), Direct <$> genRgb]
+
+genAttr :: Gen Attr
+genAttr = Attr <$> genColour <*> genColour <*> arbitrary <*> elements everything
+
+-- | Remove CSI … m sequences, leaving the text a terminal would show.
+stripSgr :: String -> String
+stripSgr = \case
+  '\ESC' : '[' : r -> stripSgr (drop 1 (dropWhile (/= 'm') r))
+  c : r -> c : stripSgr r
+  [] -> []
 
 genRgb :: Gen Rgb
 genRgb = Rgb <$> arbitrary <*> arbitrary <*> arbitrary
@@ -220,19 +233,93 @@ suite = do
     it "text meets AA on the selection wash in dark" $
       [rFg r | r <- audit, rMode r == Dark, rBg r == OnSelection, rUse r == TextUse, not (passes r)] `shouldBe` []
 
-  describe "terminal" $ do
-    it "capability detection" $ do
-      fromEnv (Just "truecolor") Nothing `shouldBe` Term TrueColour True
-      fromEnv Nothing (Just "xterm-256color") `shouldBe` Term Xterm256 False
-      fromEnv Nothing (Just "linux") `shouldBe` Term Ansi16 False
-      fromEnv Nothing Nothing `shouldBe` Term Ansi16 False
-    it "16-colour hues keep the five syntax meanings pairwise distinct" $
+  describe "terminal capabilities (a pure function of the environment)" $ do
+    it "NO_COLOR (non-empty) and TERM=dumb mean no colour; an empty NO_COLOR does not" $ do
+      depth (detect [("NO_COLOR", "1"), ("COLORTERM", "truecolor")]) `shouldBe` NoColour
+      depth (detect [("TERM", "dumb")]) `shouldBe` NoColour
+      depth (detect [("NO_COLOR", ""), ("COLORTERM", "truecolor")]) `shouldBe` TrueColour
+    it "depth follows COLORTERM, known terminals, then TERM, then the sixteen slots" $
+      map (depth . detect)
+        [ [("COLORTERM", "truecolor")], [("COLORTERM", "24bit")], [("TERM", "xterm-kitty")], [("WT_SESSION", "x")]
+        , [("TERM", "xterm-256color")], [("TERM", "tmux-256color")], [("TERM", "linux")], [] ]
+        `shouldBe` [TrueColour, TrueColour, TrueColour, TrueColour, Xterm256, Xterm256, Ansi16, Ansi16]
+    it "the curly underline is claimed only for terminals known to draw it" $
+      map (curly . detect)
+        [ [("TERM", "xterm-kitty")], [("TERM_PROGRAM", "WezTerm")], [("VTE_VERSION", "5200")], [("VTE_VERSION", "5100")]
+        , [("COLORTERM", "truecolor")], [("TERM", "tmux-256color")], [] ]
+        `shouldBe` [True, True, True, False, False, False, False]
+    it "RASIKA_CURLY overrides detection both ways" $
+      (curly (detect [("RASIKA_CURLY", "1")]), curly (detect [("TERM", "xterm-kitty"), ("RASIKA_CURLY", "0")])) `shouldBe` (True, False)
+    it "italics are off only on the Linux console and dumb terminals" $
+      map (italics . detect) [[("TERM", "linux")], [("TERM", "dumb")], [("TERM", "xterm")], []] `shouldBe` [False, False, True, True]
+
+  describe "attribute algebra (the law: diff then apply reaches the target)" $ do
+    it "applying diff a b to a yields b (property)" $
+      forAll genAttr $ \a -> forAll genAttr $ \b -> foldl (flip apply) a (diff a b) == b
+    it "diff a a is empty: equal neighbours cost zero bytes (property)" $ forAll genAttr $ \a -> null (diff a a)
+    it "diff is minimal: one edit per differing field (property)" $
+      forAll genAttr $ \a -> forAll genAttr $ \b ->
+        length (diff a b) == length (filter id [fg a /= fg b, bg a /= bg b, italic a /= italic b, under a /= under b])
+    it "sgr: exact bytes for every colour form and underline" $ do
+      sgr [] `shouldBe` ""
+      sgr [SetFg (Direct (Rgb 1 2 3)), SetBg (Cube 200)] `shouldBe` "\ESC[38;2;1;2;3;48;5;200m"
+      sgr [SetFg (Ansi 5), SetFg (Ansi 13), SetBg (Ansi 9), SetBg Default, SetFg Default] `shouldBe` "\ESC[35;95;101;49;39m"
+      sgr [SetItalic True, SetItalic False, SetUnder Curly, SetUnder Straight, SetUnder NoUnder] `shouldBe` "\ESC[3;23;4:3;4;24m"
+    it "spans: text survives, equal attributes share one sequence, empty spans vanish" $ do
+      let a = plain {fg = Ansi 1}; b = plain {fg = Ansi 2}
+          (out, end) = spans plain [(a, "x"), (a, "y"), (b, ""), (b, "z")]
+      (stripSgr out, end) `shouldBe` ("xyz", b)
+      length (filter (== '\ESC') out) `shouldBe` 2
+    it "spans stripped equals the concatenated text (property)" $
+      forAll (listOf ((,) <$> genAttr <*> listOf (elements "abc xyz[;m0"))) $ \xs -> stripSgr (fst (spans plain xs)) == concatMap snd xs
+
+  describe "resolved theme (one lookup per cell, graceful at every depth)" $ do
+    let at d cv = resolve (Caps d cv True) dark
+        everyDepth = everything :: [Depth]
+    it "TrueColour is exact: keyword and base are the brand's own colours" $ do
+      fg (syntaxAttr (at TrueColour True) HsKeyword) `shouldBe` Direct (swatch Dark SaffronInk)
+      (fg (baseAttr (at TrueColour True)), bg (baseAttr (at TrueColour True))) `shouldBe` (Direct (swatch Dark Text), Direct (swatch Dark Ink))
+    it "Xterm256 uses only the cube and grey ramp, never the redefinable sixteen" $
+      [s | s <- everything :: [Syntax], Cube n <- [fg (syntaxAttr (at Xterm256 False) s)], n < 16] `shouldBe` []
+    it "Ansi16 paints no planes and keeps the key meanings pairwise distinct" $ do
+      let r = at Ansi16 False
+      [u | u <- everything :: [Ed.UiScope], uiBg r u /= Default] `shouldBe` []
+      [g | g <- everything :: [Ground], groundColour r g /= Default] `shouldBe` []
       let picks = [Mn.Type, Mn.Function, Mn.Keyword, Mn.Literal, Mn.Number, Mn.Error]
-      in length (nub [fg16 (meaning m) | m <- picks]) `shouldBe` length picks
-    it "a hole renders curly with colour on a capable terminal and straight on a poor one" $ do
-      render (Term TrueColour True) dark (syntaxStyle HsHole) "_" `shouldContain` "4:3"
-      render (Term Ansi16 False) dark (syntaxStyle HsHole) "_" `shouldContain` ";4m"
-    it "every render resets" $ render (Term Xterm256 False) light (syntaxStyle HsKeyword) "x" `shouldSatisfy` isSuffixOf reset
+      length (nub [fg (meaningAttr r m) | m <- picks]) `shouldBe` length picks
+    it "NoColour has no colour anywhere, yet comments stay italic and holes underlined" $ do
+      let r = at NoColour True
+      [s | s <- everything :: [Syntax], fg (syntaxAttr r s) /= Default || bg (syntaxAttr r s) /= Default] `shouldBe` []
+      (italic (syntaxAttr r HsComment), under (syntaxAttr r HsHole)) `shouldBe` (True, Curly)
+    it "the grammar survives every depth: types and constructors agree, functions differ from types" $
+      [d | d <- everyDepth, d /= NoColour
+         , let r = at d False, fg (syntaxAttr r HsType) /= fg (syntaxAttr r HsConstructor) || fg (syntaxAttr r HsType) == fg (syntaxAttr r HsFunction)] `shouldBe` []
+    it "a hole is curly only where the terminal draws it, and always underlined (second cue beyond colour)" $ do
+      map (under . (`syntaxAttr` HsHole) . at TrueColour) [True, False] `shouldBe` [Curly, Straight]
+    it "italics are dropped where the terminal has none" $
+      italic (syntaxAttr (resolve (Caps Ansi16 False False) dark) HsComment) `shouldBe` False
+    it "light and dark differ in the resolved base" $
+      fg (baseAttr (resolve (Caps TrueColour True True) light)) `shouldNotBe` fg (baseAttr (at TrueColour True))
+    it "the selection wash is a flat colour on a plane-capable terminal" $
+      uiBg (at TrueColour True) Ed.Selection `shouldBe` Direct (Ed.selectionRgb Dark)
+    it "memoised lookups cover every syntax class, severity and meaning without error (totality)" $ do
+      let r = at TrueColour True
+      length [() | s <- everything :: [Syntax], bg (syntaxAttr r s) == bg (baseAttr r)] `shouldBe` length (everything :: [Syntax])
+      length [() | s <- everything :: [Severity], bg (severityAttr r s) == bg (baseAttr r)] `shouldBe` length (everything :: [Severity])
+      length (nub [fg (meaningAttr r m) | m <- everything :: [Meaning]]) `shouldSatisfy` (> 5)
+
+  describe "terminal session (OSC 10/11/12/4 in, 104/110/111/112 out)" $ do
+    it "emits nothing when colour is off" $ (enter (Caps NoColour True True) dark, leave (Caps NoColour True True)) `shouldBe` ("", "")
+    it "sets the brand background and 16 palette slots, and restores all on leave" $ do
+      let c = Caps TrueColour True True
+          out = enter c dark
+      out `shouldContain` "\ESC]11;rgb:17/11/1f\ESC\\"
+      out `shouldContain` "\ESC]12;rgb:f4/b0/3e\ESC\\"
+      length (filter (== '\ESC') out) `shouldBe` 38
+      leave c `shouldBe` "\ESC]104\ESC\\\ESC]110\ESC\\\ESC]111\ESC\\\ESC]112\ESC\\"
+    it "the first palette slot is the raised plane (black)" $ enter (Caps Ansi16 False True) dark `shouldContain` "\ESC]4;0;rgb:2a/21/38"
+
+  describe "xterm-256 matching" $ do
     it "nearestXterm is exact on cube corners" $ (nearestXterm (Rgb 0 0 0), nearestXterm (Rgb 255 255 255)) `shouldBe` (16, 231)
     it "nearestXterm never selects a redefinable system colour (property)" $ forAll genRgb $ \c -> nearestXterm c >= 16
     it "scales to a large input (strict sum over 10^5 colours; sum is a strict fold in base >= 4.16)" $
@@ -246,10 +333,6 @@ suite = do
     it "black is the raised plane, white is muted, bright white is text, bright black is the quiet comment colour" $
       [(slotRgb m Black, slotRgb m White, lookup "bright-white" (ansi16 m), lookup "bright-black" (ansi16 m)) | m <- everything]
         `shouldBe` [(swatch m Raised, swatch m Muted, Just (swatch m Text), Just (swatch m SynComment)) | m <- everything]
-    it "setPalette emits one OSC-4 sequence per slot, terminated" $ do
-      let out = setPalette dark
-      length (filter (== '\ESC') out) `shouldBe` 32
-      out `shouldSatisfy` isPrefixOf "\ESC]4;0;rgb:2a/21/38"
 
   describe "editor scopes" $ do
     it "every scope resolves to a colour distinct from the editor floor, in both modes" $

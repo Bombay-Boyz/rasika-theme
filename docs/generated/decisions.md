@@ -60,22 +60,22 @@ Everything below is OUR decision, not the PDF's.
 | `editor.status-failed` | dark `#F0646E` / light `#C93A45` | inferred — adjustable |  |
 | `editor.ghci-output` | dark `#9C90B3` / light `#6B5F82` | inferred — adjustable |  |
 | `editor.ghci-error` | dark `#F0646E` / light `#C93A45` | inferred — adjustable |  |
-| `ansi.black` | dark `#2A2138` / light `#EFE9F7` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.red` | dark `#F0646E` / light `#C93A45` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.green` | dark `#7CC49A` / light `#2A7D52` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.yellow` | dark `#F4B03E` / light `#A85F00` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.blue` | dark `#6FB1E8` / light `#2563B0` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.magenta` | dark `#9B7BE0` / light `#6A44B8` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.cyan` | dark `#76BBC1` / light `#287081` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.white` | dark `#9C90B3` / light `#6B5F82` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.bright-black` | dark `#7F7396` / light `#8A7FA0` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.bright-red` | dark `#EF8590` / light `#A03241` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.bright-green` | dark `#98CDB1` / light `#28644A` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.bright-yellow` | dark `#F2BE6C` / light `#874E0D` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.bright-blue` | dark `#8FBFEB` / light `#255191` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.bright-magenta` | dark `#B096E5` / light `#583A97` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.bright-cyan` | dark `#94C6CE` / light `#275B6E` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
-| `ansi.bright-white` | dark `#EDE7F5` / light `#231A33` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Terminal. |
+| `ansi.black` | dark `#2A2138` / light `#EFE9F7` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.red` | dark `#F0646E` / light `#C93A45` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.green` | dark `#7CC49A` / light `#2A7D52` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.yellow` | dark `#F4B03E` / light `#A85F00` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.blue` | dark `#6FB1E8` / light `#2563B0` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.magenta` | dark `#9B7BE0` / light `#6A44B8` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.cyan` | dark `#76BBC1` / light `#287081` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.white` | dark `#9C90B3` / light `#6B5F82` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-black` | dark `#7F7396` / light `#8A7FA0` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-red` | dark `#EF8590` / light `#A03241` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-green` | dark `#98CDB1` / light `#28644A` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-yellow` | dark `#F2BE6C` / light `#874E0D` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-blue` | dark `#8FBFEB` / light `#255191` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-magenta` | dark `#B096E5` / light `#583A97` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-cyan` | dark `#94C6CE` / light `#275B6E` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-white` | dark `#EDE7F5` / light `#231A33` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
 | `type.label.family` | → `type.family.figtree` | inferred — adjustable | Derived conservatively from the PDF scale. |
 | `type.label.weight` | 500 | inferred — adjustable | Derived conservatively from the PDF scale. |
 | `type.label.size` | 14px | inferred — adjustable | Derived conservatively from the PDF scale. |

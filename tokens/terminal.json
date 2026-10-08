@@ -6,7 +6,7 @@
         "light": "#EFE9F7"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "blue": {
       "$value": {
@@ -14,7 +14,7 @@
         "light": "#2563B0"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "bright-black": {
       "$value": {
@@ -22,7 +22,7 @@
         "light": "#8A7FA0"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "bright-blue": {
       "$value": {
@@ -30,7 +30,7 @@
         "light": "#255191"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "bright-cyan": {
       "$value": {
@@ -38,7 +38,7 @@
         "light": "#275B6E"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "bright-green": {
       "$value": {
@@ -46,7 +46,7 @@
         "light": "#28644A"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "bright-magenta": {
       "$value": {
@@ -54,7 +54,7 @@
         "light": "#583A97"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "bright-red": {
       "$value": {
@@ -62,7 +62,7 @@
         "light": "#A03241"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "bright-white": {
       "$value": {
@@ -70,7 +70,7 @@
         "light": "#231A33"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "bright-yellow": {
       "$value": {
@@ -78,7 +78,7 @@
         "light": "#874E0D"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "cyan": {
       "$value": {
@@ -86,7 +86,7 @@
         "light": "#287081"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "green": {
       "$value": {
@@ -94,7 +94,7 @@
         "light": "#2A7D52"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "magenta": {
       "$value": {
@@ -102,7 +102,7 @@
         "light": "#6A44B8"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "red": {
       "$value": {
@@ -110,7 +110,7 @@
         "light": "#C93A45"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "white": {
       "$value": {
@@ -118,7 +118,7 @@
         "light": "#6B5F82"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     },
     "yellow": {
       "$value": {
@@ -126,7 +126,7 @@
         "light": "#A85F00"
       },
       "$provenance": "inferred",
-      "$description": "Semantic ANSI slot; see Rasika.Core.Terminal."
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     }
   }
 }

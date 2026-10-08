@@ -10,7 +10,7 @@ import Rasika.Core.Mark (asset, clearSpacePercent, minWidthPx, Lockup (..), word
 import Rasika.Core.Meaning (Ground (..), groundSwatch, meaning)
 import Rasika.Core.Scale
 import Rasika.Core.Style (Style (..))
-import Rasika.Core.Terminal (ansi16)
+import Rasika.Core.Palette16 (ansi16)
 import Rasika.Core.Syntax (Syntax (..), syntaxStyle)
 import Rasika.Core.Token
 import Rasika.Core.Typography
@@ -65,9 +65,9 @@ syntaxes = concatMap one everything
 editor :: [Entry]
 editor = [Entry (name ["editor", kebab (show u)]) (VByMode (paintRgb Dark (uiPaint Dark u)) (paintRgb Light (uiPaint Light u))) (if u `elem` [CurrentLine, LineNumber, GhciPrompt] then Specified else Inferred) "" | u <- everything]
 
--- | The sixteen ANSI slots (see Rasika.Core.Terminal); a palette for terminals that accept one.
+-- | The sixteen ANSI slots (see Rasika.Core.Palette16); a palette for terminals that accept one.
 terminal :: [Entry]
-terminal = [inferred ["ansi", n] (VByMode d l) "Semantic ANSI slot; see Rasika.Core.Terminal." | ((n, d), (_, l)) <- zip (ansi16 Dark) (ansi16 Light)]
+terminal = [inferred ["ansi", n] (VByMode d l) "Semantic ANSI slot; see Rasika.Core.Palette16." | ((n, d), (_, l)) <- zip (ansi16 Dark) (ansi16 Light)]
 
 typography :: [Entry]
 typography = [specified ["type", "family", slug f] (VStack (stack f)) "PDF p.6." | f <- everything]

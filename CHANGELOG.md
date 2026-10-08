@@ -3,6 +3,18 @@
 This project follows the PVP. The public surface is `Rasika`, the generated `--rasika-*` CSS variables and
 `tokens/*.json`; everything under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release.
 
+## 0.3.0.0
+
+### Terminal integration (breaking: `Rasika.Adapter.Ansi` is replaced by `Rasika.Terminal`)
+- `Rasika.Terminal.Caps.detect`: pure capability detection (NO_COLOR, COLORTERM, TERM, known terminals,
+  curly-underline support with `RASIKA_CURLY` override).
+- `Rasika.Terminal.Attr`: cell attributes as data; `diff`/`apply` with the law
+  `foldl (flip apply) a (diff a b) == b`; `spans` threads terminal state with `mapAccumL`.
+- `Rasika.Terminal.resolve`: theme × capabilities tabulated once; graceful at 24-bit, 256, 16 and no colour.
+- `enter` / `leave`: OSC 10/11/12/4 session start and OSC 104/110/111/112 restore.
+- Demo is now a mini editor frame; `--depth`, `--curly`, `--osc` flags preview degradation.
+- `Rasika.Core.Terminal` renamed `Rasika.Core.Palette16`.
+
 ## 0.2.1.0
 
 - **Brand decisions, guide wins:** light-theme keyword/string/red keep the guide's values (8 text pairs waived).

@@ -1,6 +1,6 @@
 cabal-version:      3.0
 name:               rasika-theme
-version:            0.2.1.0
+version:            0.3.0.0
 synopsis:           Rasika design system: a typed canon with ANSI, CSS and JSON adapters
 description:
   The visual identity of the Rasika Haskell editor and website as a typed, total, platform-independent
@@ -47,7 +47,7 @@ common warnings
 library
   import:           warnings
   hs-source-dirs:   src
-  build-depends:    base >=4.17 && <5, containers >=0.6 && <0.8
+  build-depends:    base >=4.17 && <5, array >=0.5 && <0.6, containers >=0.6 && <0.8
   exposed-modules:
     Rasika
     Rasika.Core.Colour
@@ -60,7 +60,7 @@ library
     Rasika.Core.Diagnostic
     Rasika.Core.Component
     Rasika.Core.Editor
-    Rasika.Core.Terminal
+    Rasika.Core.Palette16
     Rasika.Core.Icon
     Rasika.Core.Mark
     Rasika.Core.Theme
@@ -68,8 +68,10 @@ library
     Rasika.Core.Canon
     Rasika.Core.Contrast
     Rasika.Adapter.Json
+    Rasika.Terminal
+    Rasika.Terminal.Attr
+    Rasika.Terminal.Caps
     Rasika.Adapter.Css
-    Rasika.Adapter.Ansi
     Rasika.Adapter.Svg
     Rasika.Adapter.Markdown
     Rasika.Adapter.Html

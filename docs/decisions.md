@@ -30,6 +30,17 @@ the HTML tier directly; dark syntax colours therefore changed, and `Sampled` pro
 | Icon glyph geometry | authored | the guide shows icons as pictures; 16 paths drawn to its contract |
 | Mark colour | asset, `#FE8B01`-ish | the supplied artwork is orange, not `#F4B03E`; used untouched |
 
+## Terminal decisions
+
+| Decision | Value | Reason |
+|---|---|---|
+| Integration is library-agnostic | `Attr`/`Colour` data | an adapter per TUI library is one function; no dependency enters the core |
+| NO_COLOR | colour off, attributes kept | no-color.org is about colour; italic/underline remain the second cue |
+| Curly underline | only for known terminals; else straight | an unsupported `4:3` degrades unpredictably; a straight underline always shows |
+| Planes on 16-colour terminals | not painted | the terminal's own background is the only reliable plane at that depth |
+| Underline colour | not modelled | every brand underline takes its text colour |
+| Session | OSC 10/11/12/4 and resets | makes the whole terminal on-brand, including programs that only know "red" |
+
 ## Brand decisions (resolved: the guide wins)
 
 1. **Light-theme accents follow the guide exactly.** Keyword/warning `#A85F00` (4.11:1 on Raised), string/success

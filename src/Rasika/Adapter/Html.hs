@@ -11,7 +11,7 @@ import Rasika.Core.Component (Component, State)
 import Rasika.Core.Contrast
 import Rasika.Core.Diagnostic
 import Rasika.Core.Editor (UiScope)
-import Rasika.Core.Terminal (Slot (..))
+import Rasika.Core.Palette16 (Slot (..))
 import Rasika.Core.Icon (catalogueHue)
 import Rasika.Core.Meaning (Meaning, meaning)
 import Rasika.Core.Token
