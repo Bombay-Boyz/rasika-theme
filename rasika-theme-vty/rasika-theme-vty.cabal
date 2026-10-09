@@ -17,6 +17,11 @@ build-type:         Simple
 tested-with:        GHC ==9.4.7
 extra-doc-files:    README.md
 
+flag vty6
+  description: Build against vty >= 6 (needs vty-crossplatform for mkVty). The solver turns this off to use vty 5.x
+  default:     True
+  manual:      False
+
 flag werror
   description: Treat warnings as errors (development and CI)
   default:     False
@@ -36,17 +41,30 @@ library
   import:           warnings
   hs-source-dirs:   src
   exposed-modules:  Rasika.Terminal.Vty
-  build-depends:    base >=4.17 && <5, rasika-theme >=0.3.1 && <0.4, vty >=5.38 && <6
+  build-depends:    base >=4.17 && <5, rasika-theme >=0.3.1 && <0.4
+  if flag(vty6)
+    build-depends:  vty >=6 && <7
+  else
+    build-depends:  vty >=5.38 && <6
 
 executable rasika-vty-demo
   import:           warnings
   hs-source-dirs:   examples
   main-is:          Main.hs
-  build-depends:    base, rasika-theme, rasika-theme-vty, vty
+  build-depends:    base, rasika-theme, rasika-theme-vty
+  if flag(vty6)
+    build-depends:  vty >=6 && <7, vty-crossplatform >=0.1 && <1
+    cpp-options:    -DVTY6
+  else
+    build-depends:  vty >=5.38 && <6
 
 test-suite rasika-theme-vty-test
   import:           warnings
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test
   main-is:          Spec.hs
-  build-depends:    base, rasika-theme, rasika-theme-vty, vty, hspec >=2.10 && <2.12
+  build-depends:    base, rasika-theme, rasika-theme-vty, hspec >=2.10 && <2.12
+  if flag(vty6)
+    build-depends:  vty >=6 && <7
+  else
+    build-depends:  vty >=5.38 && <6
