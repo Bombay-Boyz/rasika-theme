@@ -49,6 +49,8 @@ library
 
 executable rasika-vty-demo
   import:           warnings
+  -- vty reads input on OS threads: any program that uses vty must link the threaded RTS.
+  ghc-options:      -threaded
   hs-source-dirs:   examples
   main-is:          Main.hs
   build-depends:    base, rasika-theme, rasika-theme-vty

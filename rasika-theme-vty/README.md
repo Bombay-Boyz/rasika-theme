@@ -14,6 +14,9 @@ let r = resolve (vtyCaps vty) dark              -- depth negotiated by vty itsel
 update vty (picture r (frameImage rows))        -- rows :: [[(Attr, String)]]
 ```
 
+**Link with `-threaded`.** vty reads input on OS threads; without it the program stops at startup with
+"RTS doesn't support multiple OS threads".
+
 vty cannot draw curly underlines and has no escape passthrough, so wrap `mkVty`/`shutdown` with
 `Rasika.Terminal.enter`/`leave` to set the terminal's background, cursor and palette.
 Builds against vty 5.38+ or vty 6.x (a cabal flag, chosen by the solver; vty 6 needs `vty-crossplatform` for `mkVty`).
