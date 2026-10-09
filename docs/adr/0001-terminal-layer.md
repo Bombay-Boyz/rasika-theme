@@ -9,6 +9,16 @@ binary with minimal dependencies (§5, §10), clipboard over SSH (§8.1), modal 
 (§8.1), and Unicode correctness named as a Stage-0 risk. The theme already provides `Caps`, the `Attr`
 algebra (law: `foldl (flip apply) a (diff a b) == b`), `resolve`, `look` and `enter`/`leave`.
 
+## Decision in one paragraph (read this first)
+
+Decide the BOUNDARY now and the BACKEND by measurement. Nothing here asks you to write a terminal library
+before the product exists. Stage 0 may use vty behind the port (the adapter already exists and costs about a
+hundred lines), because that produces evidence cheaply; the gates below then say whether to keep it. My
+prediction, with moderate confidence and no measurement behind it, is that the static-binary, dependency and
+escape-sequence requirements will eventually favour an owned layer. If you value shipping the thin slice
+sooner and the gates pass with vty, keeping vty is equally gold standard: the standard is the boundary, not
+the library.
+
 ## Decision
 
 1. **The editor core never imports a terminal library.** It is pure: `view :: Model -> Frame`,

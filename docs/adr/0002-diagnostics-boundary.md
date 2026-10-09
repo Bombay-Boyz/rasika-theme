@@ -11,6 +11,14 @@ Status: proposed · Needs verification: Tadka requires GHC ≥ 9.6; this was ana
 - ANSI output has no golden fixtures (none contain an ESC byte); it is guarded by property tests only.
 - Tadka already has an independent Unicode width/grapheme implementation (UAX #29, UCD 15.1).
 
+## Decision in one paragraph (read this first)
+
+Tadka is a published, independent library, so changes to it must benefit all its users and break none. A role
+annotated output does: it also serves HTML or other renderers and any theme. It is an addition, not a
+rewrite. If you prefer not to touch Tadka yet, the fallback is to parse Tadka's ANSI output in Rasika and map
+its colour slots to brand slots. That works for severity colours and breaks if Tadka's bytes change; use it only
+as a labelled stopgap.
+
 ## Decision
 
 1. **Tadka does not depend on `rasika-theme`, and Rasika does not parse Tadka's escape codes.** Both rejected:
@@ -43,7 +51,9 @@ caret logic that is Tadka's reason to exist).
 1. Add ANSI golden fixtures for every existing diagnostic fixture under `ColorAlways` (none exist).
 2. Introduce `Role`, thread it through the graphical renderer while still emitting identical bytes.
 3. Prove equivalence: ANSI goldens byte-identical; `stripAnsi (renderAnsi d) == renderPlain d` as a property.
-4. Make `Doc Role` the public output; keep the current `Doc Ann` as a compatibility view for one minor version (PVP).
+4. **Additive only** (a minor release under the PVP): export `layout`, `Role` and the renderers as NEW functions and
+   leave today's `render`, `Doc Ann` and every existing signature untouched. Nothing a current user depends on
+   changes. Deprecating the old path, if ever, is a separate major-version decision.
 
 ## What would change this decision
 
