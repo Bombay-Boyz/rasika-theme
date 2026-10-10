@@ -4,7 +4,7 @@
 module Emulator (Segmenter, toySegment, emulate) where
 
 import Data.Char (GeneralCategory (NonSpacingMark), generalCategory)
-import Data.List (foldl')
+
 import Data.Maybe (mapMaybe)
 import Rasika.Core.Colour (Rgb (..))
 import Rasika.Terminal.Attr
