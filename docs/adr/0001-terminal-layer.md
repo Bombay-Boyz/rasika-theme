@@ -21,8 +21,9 @@ the library.
 
 ## Progress
 
-The pure core named in the decision exists: `Rasika.Terminal.{Frame,Diff,Model}` (0.3.2.0). Still open: the `Event`
-type and input parser, the `Port` record, and the width authority (ADR 0002 item 5).
+The pure core named in the decision exists: `Rasika.Terminal.{Frame,Diff,Model}` (0.3.2.0). The input half exists too:
+`Rasika.Terminal.Input` (0.3.3.0), a pure incremental parser with the chunk-independence law. Still open: raw mode,
+resize and the `Port` record (all effectful, via the `unix` boot package), and the width authority (ADR 0002 item 5).
 
 ## Decision
 

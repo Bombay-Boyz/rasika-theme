@@ -3,6 +3,17 @@
 This project follows the PVP. The public surface is `Rasika`, the generated `--rasika-*` CSS variables and
 `tokens/*.json`; everything under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release.
 
+## 0.3.3.0
+
+- `Rasika.Terminal.Input`: pure incremental input parser (`feed`, `flush`, `parseAll`) with `Event`, `Key`, `Mods`,
+  `Phase`; understands UTF-8, xterm/VT keys, kitty keyboard protocol, SGR mouse, bracketed paste, focus events and
+  probe replies (cursor position, OSC, device attributes). Bounded by `Limits`.
+- `Rasika.Terminal.Input.Encode`: the exact inverse on canonical events, for tests and keystroke injection.
+- Laws: round trip; chunk independence on arbitrary bytes; buffer bound; paste split at every position; mutation-tested.
+- Found and resolved while writing the round-trip law: modified F3 as `CSI 1;m R` collides with a cursor report; the
+  canonical form is `CSI 13;m ~`.
+- New dependency: `bytestring` (a GHC boot library).
+
 ## 0.3.2.0
 
 - `Rasika.Terminal.Frame`: cells, rows and frames whose invariants hold by construction (ADR 0001).

@@ -1,6 +1,6 @@
 cabal-version:      3.0
 name:               rasika-theme
-version:            0.3.2.0
+version:            0.3.3.0
 synopsis:           Rasika design system: a typed canon with ANSI, CSS and JSON adapters
 description:
   The visual identity of the Rasika Haskell editor and website as a typed, total, platform-independent
@@ -47,7 +47,7 @@ common warnings
 library
   import:           warnings
   hs-source-dirs:   src
-  build-depends:    base >=4.17 && <5, array >=0.5 && <0.6, containers >=0.6 && <0.8
+  build-depends:    base >=4.17 && <5, array >=0.5 && <0.6, bytestring >=0.11 && <0.13, containers >=0.6 && <0.8
   exposed-modules:
     Rasika
     Rasika.Core.Colour
@@ -73,6 +73,8 @@ library
     Rasika.Terminal.Caps
     Rasika.Terminal.Diff
     Rasika.Terminal.Frame
+    Rasika.Terminal.Input
+    Rasika.Terminal.Input.Encode
     Rasika.Terminal.Model
     Rasika.Terminal.Scheme
     Rasika.Adapter.Css
@@ -99,5 +101,5 @@ test-suite rasika-theme-test
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test
   main-is:          Spec.hs
-  other-modules:    Emulator
-  build-depends:    base, rasika-theme, hspec >=2.10 && <2.12, QuickCheck >=2.14 && <2.16, directory >=1.3 && <1.4, filepath >=1.4 && <1.6, containers
+  other-modules:    Emulator, InputSpec
+  build-depends:    base, rasika-theme, hspec >=2.10 && <2.12, QuickCheck >=2.14 && <2.16, bytestring, directory >=1.3 && <1.4, filepath >=1.4 && <1.6, containers

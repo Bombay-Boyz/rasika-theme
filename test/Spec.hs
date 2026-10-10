@@ -14,6 +14,7 @@ import Test.QuickCheck
 import Rasika.Terminal
 import Rasika.Terminal.Scheme
 import Emulator (emulate, toySegment)
+import InputSpec (inputSpec)
 import Rasika.Terminal.Diff (Op (..), diffFrame, encode)
 import Rasika.Terminal.Frame
 import Rasika.Terminal.Model (Col (..), blankScreen, garbledScreen, interpret, render, screenRows)
@@ -450,6 +451,8 @@ suite = do
     it "ClearAll then paint reproduces a frame on any screen of its size (property)" $
       forAll genFrame $ \b -> interpret (ClearAll : diffFrame (blankFrame plain (frameCols b) (frameHeight b)) b) (garbledScreen (frameCols b) (frameHeight b)) == render b
     it "blankScreen is what a blank frame renders to" $ render (blankFrame plain 4 2) `shouldBe` blankScreen 4 2
+
+  inputSpec
 
   describe "xterm-256 matching" $ do
     it "nearestXterm is exact on cube corners" $ (nearestXterm (Rgb 0 0 0), nearestXterm (Rgb 255 255 255)) `shouldBe` (16, 231)
