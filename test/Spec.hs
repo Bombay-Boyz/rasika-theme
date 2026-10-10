@@ -13,6 +13,10 @@ import Test.QuickCheck
 
 import Rasika.Terminal
 import Rasika.Terminal.Scheme
+import Emulator (emulate, toySegment)
+import Rasika.Terminal.Diff (Op (..), diffFrame, encode)
+import Rasika.Terminal.Frame
+import Rasika.Terminal.Model (Col (..), blankScreen, garbledScreen, interpret, render, screenRows)
 import Numeric (showHex)
 import Rasika.Adapter.Css (stylesheet)
 import Rasika.Adapter.Svg (iconSvg)
@@ -22,7 +26,7 @@ import Rasika.Core.Canon
 import Rasika.Core.Colour
 import Rasika.Core.Component
 import qualified Rasika.Core.Meaning as Mn
-import Rasika.Core.Contrast
+import Rasika.Core.Contrast hiding (Row)
 import Rasika.Core.Diagnostic
 import qualified Rasika.Core.Editor as Ed
 import Rasika.Core.Palette16 (Slot (..), ansi16, slotRgb)
@@ -33,7 +37,7 @@ import Rasika.Core.Scale (Radius (..), Step, borderPx, px, radiusPx, surfacesSha
 import Rasika.Core.Style (Line (..), Slant (..), Style (slant, tone, line))
 import Rasika.Core.Syntax
 import Rasika.Core.Theme (colour, dark, light)
-import Data.Maybe (mapMaybe)
+import Data.Maybe (catMaybes, fromMaybe, mapMaybe)
 import Rasika.Core.Token
 import Rasika.Core.Typography (Family (..), Role (..), Spec (family, leading, sizePx, weight), allowed)
 import qualified Rasika.Core.Typography as Ty
@@ -50,6 +54,38 @@ stripSgr = \case
   '\ESC' : '[' : r -> stripSgr (drop 1 (dropWhile (/= 'm') r))
   c : r -> c : stripSgr r
   [] -> []
+
+-- | Frames for the diff laws: a small alphabet with wide (漢字) and combining (e + U+0301) clusters, five attributes.
+genAttrs :: Gen Attr
+genAttrs = elements [plain, plain {fg = Ansi 1}, plain {fg = Direct (Rgb 1 2 3), bg = Cube 200}, plain {italic = True, under = Curly}, plain {bg = Ansi 12}]
+
+genCells :: Gen [Cell]
+genCells = do
+  t <- listOf (elements "ab c\28450\23383e\769\770")
+  catMaybes <$> mapM (\(cl, w) -> mkCell cl w <$> genAttrs) (toySegment t)
+
+genRow :: Int -> Gen Row
+genRow c = mkRow plain c <$> genCells
+
+genFrame :: Gen Frame
+genFrame = do
+  c <- choose (1, 10)
+  r <- choose (1, 4)
+  mkFrame plain c r <$> vectorOf r (genRow c)
+
+-- | A frame and a nearby one: rows kept, regenerated, or edited at a single cell.
+genPair :: Gen (Frame, Frame)
+genPair = do
+  a <- genFrame
+  b <- mkFrame plain (frameCols a) (frameHeight a) <$> mapM (mutate (frameCols a)) (frameRows a)
+  pure (a, b)
+  where
+    mutate c row = oneof [pure row, genRow c, editOne c row]
+    editOne c row = do
+      let cs = rowCells row
+      i <- choose (0, length cs - 1)
+      new <- genCells
+      pure (mkRow plain c (take i cs ++ new ++ drop (i + 1) cs))
 
 genRgb :: Gen Rgb
 genRgb = Rgb <$> arbitrary <*> arbitrary <*> arbitrary
@@ -363,6 +399,57 @@ suite = do
       chooseMode [("COLORFGBG", "0;15")] Nothing `shouldBe` Light
       chooseMode [] Nothing `shouldBe` Dark
       chooseMode [("RASIKA_THEME", "nonsense")] Nothing `shouldBe` Dark
+
+  describe "frame, diff and the terminal model (ADR 0001)" $ do
+    let cellOf ch a = fromMaybe (blank plain) (mkCell [ch] 1 a)
+        wide ch a = fromMaybe (blank plain) (mkCell [ch] 2 a)
+        red = plain {fg = Ansi 1}
+        rowOf = mkFrame plain 5 1 . (: []) . mkRow plain 5
+        written ops = sum [length cs | Put cs <- ops]
+    it "mkCell accepts widths 1 and 2 and non-empty clusters only" $
+      map (\(c, w) -> fmap cwidth (mkCell c w plain)) [("a", 1), ("\28450", 2), ("", 1), ("a", 0), ("a", 3)] `shouldBe` [Just 1, Just 2, Nothing, Nothing, Nothing]
+    it "mkRow covers exactly n columns, always (property)" $
+      forAll (choose (0, 12)) $ \n -> forAll genCells $ \cs -> sum (map cwidth (rowCells (mkRow plain n cs))) == n
+    it "a wide cell that would straddle the edge becomes a blank, never half-drawn" $
+      map cluster (rowCells (mkRow plain 3 [cellOf 'a' plain, cellOf 'b' plain, wide '\28450' plain])) `shouldBe` ["a", "b", " "]
+    it "diffFrame a a is empty (property)" $ forAll genFrame $ \a -> null (diffFrame a a)
+    it "an identical blank frame diffs to nothing" $ diffFrame (blankFrame plain 80 24) (blankFrame plain 80 24) `shouldBe` []
+    it "LAW: interpret (diffFrame a b) (render a) == render b (property)" $
+      forAll genPair $ \(a, b) -> interpret (diffFrame a b) (render a) == render b
+    it "LAW end to end: the ENCODED BYTES, parsed by an independent emulator, reach render b (property)" $
+      forAll genPair $ \(a, b) -> emulate toySegment (fst (encode plain (diffFrame a b))) (render a) == render b
+    it "after a resize the diff needs no knowledge of the old content: even a garbled screen ends correct (property)" $
+      forAll genFrame $ \a -> forAll genFrame $ \b -> (frameCols a, frameHeight a) /= (frameCols b, frameHeight b) ==>
+        emulate toySegment (fst (encode plain (diffFrame a b))) (garbledScreen (frameCols b) (frameHeight b)) == render b
+    it "never rewrites an unchanged cell: cells written equals cells changed, by an independent oracle (property)" $
+      forAll genPair $ \(a, b) ->
+        let changedCells = length [() | (old, new) <- zip (screenRows (render a)) (screenRows (render b)), (o, n@(Start {})) <- zip old new, o /= n]
+        in written (diffFrame a b) == changedCells
+    it "a single-cell edit is one Goto and one Put" $
+      diffFrame (rowOf [cellOf c plain | c <- "abcde"]) (rowOf [cellOf c plain | c <- "abXde"])
+        `shouldBe` [Goto 0 2, Put [cellOf 'X' plain]]
+    it "REGRESSION overwriting half of a wide cell rewrites its other half" $ do
+      let a = rowOf [cellOf 'x' plain, wide '\28450' plain, cellOf 'y' plain]
+          b = rowOf [cellOf 'x' plain, cellOf 'p' plain, cellOf 'q' plain, cellOf 'y' plain]
+      diffFrame a b `shouldBe` [Goto 0 1, Put [cellOf 'p' plain, cellOf 'q' plain]]
+    it "the model is sensitive: a diff that left half a wide cell behind would be caught" $ do
+      let a = rowOf [cellOf 'x' plain, wide '\28450' plain, cellOf 'y' plain]
+          b = rowOf [cellOf 'x' plain, cellOf 'p' plain, cellOf 'q' plain, cellOf 'y' plain]
+      interpret [Goto 0 1, Put [cellOf 'p' plain]] (render a) `shouldNotBe` render b
+      any (elem Garbled) (screenRows (interpret [Goto 0 1, Put [cellOf 'p' plain]] (render a))) `shouldBe` True
+    it "golden bytes: a coloured single-cell edit, and a clear" $ do
+      encode plain [Goto 1 2, Put [cellOf 'x' red]] `shouldBe` ("\ESC[2;3H\ESC[31mx", red)
+      encode red [ClearAll] `shouldBe` ("\ESC[0m\ESC[2J\ESC[H", plain)
+    it "equal neighbouring attributes share one sequence; a wide cell advances two columns" $
+      fst (encode plain [Put [cellOf 'a' red, cellOf 'b' red, wide '\28450' red]]) `shouldBe` "\ESC[31mab\28450"
+    it "scales: a fully different 200x60 frame (12,000 cells) is one Put per row, and the law holds" $ do
+      let big ch = mkFrame plain 200 60 (replicate 60 (mkRow plain 200 (replicate 200 (cellOf ch plain))))
+          ops = diffFrame (big 'a') (big 'b')
+      (written ops, length [() | Goto _ _ <- ops]) `shouldBe` (12000, 60)
+      interpret ops (render (big 'a')) `shouldBe` render (big 'b')
+    it "ClearAll then paint reproduces a frame on any screen of its size (property)" $
+      forAll genFrame $ \b -> interpret (ClearAll : diffFrame (blankFrame plain (frameCols b) (frameHeight b)) b) (garbledScreen (frameCols b) (frameHeight b)) == render b
+    it "blankScreen is what a blank frame renders to" $ render (blankFrame plain 4 2) `shouldBe` blankScreen 4 2
 
   describe "xterm-256 matching" $ do
     it "nearestXterm is exact on cube corners" $ (nearestXterm (Rgb 0 0 0), nearestXterm (Rgb 255 255 255)) `shouldBe` (16, 231)

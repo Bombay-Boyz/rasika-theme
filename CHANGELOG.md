@@ -3,6 +3,15 @@
 This project follows the PVP. The public surface is `Rasika`, the generated `--rasika-*` CSS variables and
 `tokens/*.json`; everything under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release.
 
+## 0.3.2.0
+
+- `Rasika.Terminal.Frame`: cells, rows and frames whose invariants hold by construction (ADR 0001).
+- `Rasika.Terminal.Diff`: `diffFrame` (minimal; rewrites any overlapped wide cell in full) and `encode`.
+- `Rasika.Terminal.Model`: executable reference semantics of a screen, with `Garbled` modelling half-overwritten
+  wide characters so no diff can silently depend on terminal repair behaviour.
+- Tests: the screen-level law, the byte-level law through an independent emulator, resize, an independent
+  "no unchanged cell rewritten" oracle, regressions, goldens, a 12,000-cell scale case; both laws mutation-tested.
+
 ## 0.3.1.0
 
 - `Rasika.Terminal.Scheme`: automatic light/dark (OSC 11 reply parser, `COLORFGBG`, precedence, brand default).

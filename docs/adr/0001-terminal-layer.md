@@ -19,6 +19,11 @@ escape-sequence requirements will eventually favour an owned layer. If you value
 sooner and the gates pass with vty, keeping vty is equally gold standard: the standard is the boundary, not
 the library.
 
+## Progress
+
+The pure core named in the decision exists: `Rasika.Terminal.{Frame,Diff,Model}` (0.3.2.0). Still open: the `Event`
+type and input parser, the `Port` record, and the width authority (ADR 0002 item 5).
+
 ## Decision
 
 1. **The editor core never imports a terminal library.** It is pure: `view :: Model -> Frame`,
