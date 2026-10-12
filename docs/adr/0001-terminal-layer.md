@@ -22,8 +22,10 @@ the library.
 ## Progress
 
 The pure core named in the decision exists: `Rasika.Terminal.{Frame,Diff,Model}` (0.3.2.0). The input half exists too:
-`Rasika.Terminal.Input` (0.3.3.0), a pure incremental parser with the chunk-independence law. Still open: raw mode,
-resize and the `Port` record (all effectful, via the `unix` boot package), and the width authority (ADR 0002 item 5).
+`Rasika.Terminal.Input` (0.3.3.0), a pure incremental parser with the chunk-independence law. The effectful port exists too
+(`rasika-theme:port`, 0.4.0.0), tested on a real pseudo-terminal, and `rasika-spike` produces the gate measurements
+(`docs/stage0.md`). Still open: gate measurements on real terminals (yours), the static-link check on musl, and the
+width authority (ADR 0002 item 5).
 
 ## Decision
 

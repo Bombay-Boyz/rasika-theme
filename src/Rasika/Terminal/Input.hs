@@ -24,7 +24,7 @@
 -- Modifiers hyper, meta, caps-lock and num-lock are not modelled.
 module Rasika.Terminal.Input
   ( Event (..), Key (..), Mods (..), noMods, Phase (..), MouseKind (..), MouseButton (..)
-  , Limits (..), defaultLimits, Parser, parser, feed, flush, parseAll, pendingBytes
+  , Limits (..), defaultLimits, Parser, parser, feed, flush, parseAll, pendingBytes, awaitingTimeout
   ) where
 
 import Data.Bits (shiftL, (.&.), (.|.))
@@ -86,6 +86,11 @@ pendingBytes :: Parser -> Int
 pendingBytes p = BS.length (pending p) + case mode p of
   Normal -> 0
   Paste (PasteState _ n c) -> n + BS.length c
+
+-- | Is an escape timeout meaningful right now? True when an incomplete sequence is buffered (and we are not
+-- inside a paste, which never times out). The reader waits with a timeout exactly then, and calls 'flush' on expiry.
+awaitingTimeout :: Parser -> Bool
+awaitingTimeout p = case mode p of Normal -> not (BS.null (pending p)); Paste _ -> False
 
 data Result = Emit Event ByteString | Begin ByteString | Wait
 

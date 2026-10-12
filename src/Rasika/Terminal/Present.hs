@@ -1,0 +1,41 @@
+{-# LANGUAGE OverloadedStrings #-}
+-- | Frames to bytes, with the state that makes it incremental: the last frame shown, the terminal's current
+-- attribute (pen) and cursor. PURE: the effectful port only writes what this returns.
+--
+-- Law (property-tested through the byte emulator): after presenting any sequence of frames, a terminal that
+-- received exactly the returned bytes shows the last frame and has its cursor where asked — wherever it
+-- started, because the first present (or one after 'invalidate', e.g. a resize) clears the screen first.
+--
+-- A non-empty update is wrapped in synchronized output (DEC mode 2026, ignored where unsupported) with the cursor
+-- hidden while drawing, which is what makes a frame appear atomically instead of tearing.
+module Rasika.Terminal.Present (Presenter, initialPresenter, invalidate, present) where
+
+import Data.ByteString (ByteString)
+import Data.Maybe (fromMaybe)
+import Rasika.Terminal.Attr (Attr, plain)
+import Rasika.Terminal.Diff (diffFrame, encode)
+import Rasika.Terminal.Frame (Frame, blankFrame)
+import Rasika.Terminal.Input.Encode (encodeUtf8)
+
+data Presenter = Presenter { lastFrame :: Maybe Frame, pen :: Attr, lastCursor :: Maybe (Maybe (Int, Int)) }
+
+initialPresenter :: Presenter
+initialPresenter = Presenter Nothing plain Nothing
+
+-- | The screen's content is no longer known (resize, suspend, foreign output): the next present repaints it all.
+invalidate :: Presenter -> Presenter
+invalidate p = p {lastFrame = Nothing, lastCursor = Nothing}
+
+-- | @present p frame cursor@: bytes to write, and the new state. @cursor@ is 0-based (row, column) or hidden.
+present :: Presenter -> Frame -> Maybe (Int, Int) -> (ByteString, Presenter)
+present p f cur = (bytes, p {lastFrame = Just f, pen = pen', lastCursor = Just cur})
+  where
+    ops = diffFrame (fromMaybe (blankFrame plain 0 0) (lastFrame p)) f
+    (body, pen') = encode (pen p) ops
+    unchanged = null ops && lastCursor p == Just cur
+    bytes
+      | unchanged = ""
+      | null ops = encodeUtf8 (place cur)
+      | otherwise = encodeUtf8 ("\ESC[?2026h\ESC[?25l" ++ body ++ place cur ++ "\ESC[?2026l")
+    place Nothing = "\ESC[?25l"
+    place (Just (r, c)) = "\ESC[" ++ show (r + 1) ++ ";" ++ show (c + 1) ++ "H\ESC[?25h"

@@ -14,7 +14,9 @@ import Test.QuickCheck
 import Rasika.Terminal
 import Rasika.Terminal.Scheme
 import Emulator (emulate, toySegment)
+import Gen (genCells, genFrame, genPair)
 import InputSpec (inputSpec)
+import SessionSpec (sessionSpec)
 import Rasika.Terminal.Diff (Op (..), diffFrame, encode)
 import Rasika.Terminal.Frame
 import Rasika.Terminal.Model (Col (..), blankScreen, garbledScreen, interpret, render, screenRows)
@@ -38,7 +40,7 @@ import Rasika.Core.Scale (Radius (..), Step, borderPx, px, radiusPx, surfacesSha
 import Rasika.Core.Style (Line (..), Slant (..), Style (slant, tone, line))
 import Rasika.Core.Syntax
 import Rasika.Core.Theme (colour, dark, light)
-import Data.Maybe (catMaybes, fromMaybe, mapMaybe)
+import Data.Maybe (fromMaybe, mapMaybe)
 import Rasika.Core.Token
 import Rasika.Core.Typography (Family (..), Role (..), Spec (family, leading, sizePx, weight), allowed)
 import qualified Rasika.Core.Typography as Ty
@@ -55,38 +57,6 @@ stripSgr = \case
   '\ESC' : '[' : r -> stripSgr (drop 1 (dropWhile (/= 'm') r))
   c : r -> c : stripSgr r
   [] -> []
-
--- | Frames for the diff laws: a small alphabet with wide (漢字) and combining (e + U+0301) clusters, five attributes.
-genAttrs :: Gen Attr
-genAttrs = elements [plain, plain {fg = Ansi 1}, plain {fg = Direct (Rgb 1 2 3), bg = Cube 200}, plain {italic = True, under = Curly}, plain {bg = Ansi 12}]
-
-genCells :: Gen [Cell]
-genCells = do
-  t <- listOf (elements "ab c\28450\23383e\769\770")
-  catMaybes <$> mapM (\(cl, w) -> mkCell cl w <$> genAttrs) (toySegment t)
-
-genRow :: Int -> Gen Row
-genRow c = mkRow plain c <$> genCells
-
-genFrame :: Gen Frame
-genFrame = do
-  c <- choose (1, 10)
-  r <- choose (1, 4)
-  mkFrame plain c r <$> vectorOf r (genRow c)
-
--- | A frame and a nearby one: rows kept, regenerated, or edited at a single cell.
-genPair :: Gen (Frame, Frame)
-genPair = do
-  a <- genFrame
-  b <- mkFrame plain (frameCols a) (frameHeight a) <$> mapM (mutate (frameCols a)) (frameRows a)
-  pure (a, b)
-  where
-    mutate c row = oneof [pure row, genRow c, editOne c row]
-    editOne c row = do
-      let cs = rowCells row
-      i <- choose (0, length cs - 1)
-      new <- genCells
-      pure (mkRow plain c (take i cs ++ new ++ drop (i + 1) cs))
 
 genRgb :: Gen Rgb
 genRgb = Rgb <$> arbitrary <*> arbitrary <*> arbitrary
@@ -453,6 +423,7 @@ suite = do
     it "blankScreen is what a blank frame renders to" $ render (blankFrame plain 4 2) `shouldBe` blankScreen 4 2
 
   inputSpec
+  sessionSpec
 
   describe "xterm-256 matching" $ do
     it "nearestXterm is exact on cube corners" $ (nearestXterm (Rgb 0 0 0), nearestXterm (Rgb 255 255 255)) `shouldBe` (16, 231)

@@ -1,6 +1,6 @@
 cabal-version:      3.0
 name:               rasika-theme-vty
-version:            0.1.0.0
+version:            0.1.1.0
 synopsis:           vty adapter for rasika-theme: Attr -> vty Attr, images, pictures
 description:
   Opt-in adapter. The core @rasika-theme@ package has no vty dependency; this package maps its terminal
@@ -41,7 +41,7 @@ library
   import:           warnings
   hs-source-dirs:   src
   exposed-modules:  Rasika.Terminal.Vty
-  build-depends:    base >=4.17 && <5, rasika-theme >=0.3.1 && <0.4
+  build-depends:    base >=4.17 && <5, rasika-theme >=0.3.1 && <0.5
   if flag(vty6)
     build-depends:  vty >=6 && <7
   else

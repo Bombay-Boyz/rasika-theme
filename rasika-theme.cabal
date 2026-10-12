@@ -1,6 +1,6 @@
 cabal-version:      3.0
 name:               rasika-theme
-version:            0.3.3.0
+version:            0.4.0.0
 synopsis:           Rasika design system: a typed canon with ANSI, CSS and JSON adapters
 description:
   The visual identity of the Rasika Haskell editor and website as a typed, total, platform-independent
@@ -70,12 +70,15 @@ library
     Rasika.Adapter.Json
     Rasika.Terminal
     Rasika.Terminal.Attr
+    Rasika.Terminal.Clipboard
     Rasika.Terminal.Caps
     Rasika.Terminal.Diff
     Rasika.Terminal.Frame
     Rasika.Terminal.Input
     Rasika.Terminal.Input.Encode
     Rasika.Terminal.Model
+    Rasika.Terminal.Present
+    Rasika.Terminal.Session
     Rasika.Terminal.Scheme
     Rasika.Adapter.Css
     Rasika.Adapter.Svg
@@ -83,6 +86,17 @@ library
     Rasika.Adapter.Html
     Rasika.Showcase
     Rasika.Build
+
+-- The effectful boundary: depends on POSIX (unix), so it lives in its own sub-library and the portable core never does.
+library port
+  import:           warnings
+  visibility:       public
+  hs-source-dirs:   port/src
+  exposed-modules:
+    Rasika.Terminal.Port
+    Rasika.Terminal.Posix.Raw
+    Rasika.Terminal.Posix.Winsize
+  build-depends:    base >=4.17 && <5, bytestring >=0.11 && <0.13, rasika-theme, stm >=2.5 && <2.6, unix >=2.7 && <2.9
 
 executable rasika-generate
   import:           warnings
@@ -101,5 +115,22 @@ test-suite rasika-theme-test
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test
   main-is:          Spec.hs
-  other-modules:    Emulator, InputSpec
-  build-depends:    base, rasika-theme, hspec >=2.10 && <2.12, QuickCheck >=2.14 && <2.16, bytestring, directory >=1.3 && <1.4, filepath >=1.4 && <1.6, containers
+  other-modules:    Emulator, Gen, InputSpec, SessionSpec
+  build-depends:    base, rasika-theme, hspec >=2.10 && <2.12, QuickCheck >=2.14 && <2.16, bytestring, text, directory >=1.3 && <1.4, filepath >=1.4 && <1.6, containers
+
+-- Stage-0 spike (ADR 0001): the real stack on a real terminal, with a measurement report.
+executable rasika-spike
+  import:           warnings
+  hs-source-dirs:   spike
+  main-is:          Main.hs
+  build-depends:    base, bytestring, rasika-theme, rasika-theme:port
+
+-- Runs the REAL port on a pseudo-terminal; needs /dev/ptmx (any Linux CI runner has it).
+test-suite rasika-theme-port-test
+  import:           warnings
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   port/test, test
+  main-is:          PortSpec.hs
+  other-modules:    Emulator, Gen
+  build-depends:    base, bytestring, rasika-theme, rasika-theme:port, hspec, QuickCheck, text, unix, containers
+  ghc-options:      -threaded

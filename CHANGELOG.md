@@ -3,6 +3,20 @@
 This project follows the PVP. The public surface is `Rasika`, the generated `--rasika-*` CSS variables and
 `tokens/*.json`; everything under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release.
 
+## 0.4.0.0
+
+- New sub-library `rasika-theme:port` (POSIX): `Rasika.Terminal.Port` (`withPort`, `Port`, `PortEvent`),
+  `Posix.Raw` (raw mode with restore), `Posix.Winsize` (the one foreign call, `ioctl(TIOCGWINSZ)`, via `capi`).
+- New pure modules in the core: `Session` (mode enter/leave), `Clipboard` (OSC 52, base64), `Present` (frames to bytes,
+  synchronized output, `invalidate`); `Input.awaitingTimeout`; `Input.Encode.encodeUtf8`.
+- New executable `rasika-spike` and `docs/stage0.md`: the gate measurements for ADR 0001.
+- New test suite `rasika-theme-port-test`: the real port on a pseudo-terminal (14 examples).
+- Found by the pty tests and fixed: GHC's `hSetBuffering NoBuffering` on a terminal handle clears ICANON before the
+  "original" attributes were saved (so they were restored wrongly); restoring attributes and closing handles on a
+  hung-up terminal raise EIO and must not replace the body's result. Also found: a resize must invalidate the screen even
+  when the size is unchanged (the first version of that test did not detect its mutant).
+- Bumped to 0.4.0.0: `Port` is new API and `Rasika.Terminal.Input` exports one more name.
+
 ## 0.3.3.0
 
 - `Rasika.Terminal.Input`: pure incremental input parser (`feed`, `flush`, `parseAll`) with `Event`, `Key`, `Mods`,

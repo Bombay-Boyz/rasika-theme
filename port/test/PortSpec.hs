@@ -1,0 +1,194 @@
+{-# LANGUAGE OverloadedStrings #-}
+-- | The real port, on a real pseudo-terminal: this process plays the terminal emulator on the master side.
+module Main (main) where
+
+import Control.Concurrent (ThreadId, forkIO, killThread, threadDelay)
+import Control.Concurrent.MVar
+import Control.Exception (IOException, SomeException, bracket, catch, throwIO, try)
+import Control.Monad (forever, replicateM_)
+import Data.ByteString (ByteString)
+import qualified Data.ByteString as BS
+import qualified Data.Text as T
+import qualified Data.Text.Encoding as TE
+import GHC.Clock (getMonotonicTime)
+import System.Exit (ExitCode (ExitFailure))
+import System.IO (Handle, hClose, hFlush, hSetBinaryMode)
+import System.Posix.IO (fdToHandle)
+import System.Posix.Signals (raiseSignal, sigTERM)
+import System.Posix.Terminal
+import System.Posix.Types (Fd)
+import System.Timeout (timeout)
+import Test.Hspec
+import Test.QuickCheck (generate)
+import Emulator (emulateFull, toySegment)
+import Gen (genPair)
+import Rasika.Terminal.Attr (plain)
+import Rasika.Terminal.Clipboard (osc52)
+import Rasika.Terminal.Frame (frameCols, frameHeight, mkFrame)
+import Rasika.Terminal.Input
+import Rasika.Terminal.Model (garbledScreen, render)
+import Rasika.Terminal.Port
+import Rasika.Terminal.Posix.Winsize (setWinsize, sigWINCH)
+import Rasika.Terminal.Session
+
+data Pty = Pty { master :: Fd, slave :: Fd, toMaster :: Handle, fromPort :: MVar ByteString, drainer :: ThreadId }
+
+withPty :: Int -> Int -> (Pty -> IO a) -> IO a
+withPty cols rows = bracket setup teardown
+  where
+    setup = do
+      (m, s) <- openPseudoTerminal
+      _ <- setWinsize m cols rows
+      h <- fdToHandle m
+      hSetBinaryMode h True
+      buf <- newMVar BS.empty
+      t <- forkIO (forever (BS.hGetSome h 4096 >>= \b -> modifyMVar_ buf (pure . (<> b))) `catch` \(_ :: IOException) -> pure ())
+      pure (Pty m s h buf t)
+    teardown p = killThread (drainer p) >> hClose (toMaster p) `catch` \(_ :: IOException) -> pure ()
+
+send :: Pty -> ByteString -> IO ()
+send p b = BS.hPut (toMaster p) b >> hFlush (toMaster p)
+
+-- | Poll until the bytes the port wrote satisfy a predicate (at most two seconds).
+waitFor :: Pty -> (ByteString -> Bool) -> IO ByteString
+waitFor p ok = go (200 :: Int)
+  where
+    go 0 = readMVar (fromPort p)
+    go n = do
+      b <- readMVar (fromPort p)
+      if ok b then pure b else threadDelay 10000 >> go (n - 1)
+
+next :: Port -> IO (Maybe PortEvent)
+next = timeout 2000000 . portNextEvent
+
+press :: Key -> PortEvent
+press k = PInput (EKey k noMods Press)
+
+modeSnapshot :: Fd -> IO [Bool]
+modeSnapshot fd = (\a -> map (`terminalMode` a) [ProcessInput, EnableEcho, KeyboardInterrupts, ProcessOutput, StartStopOutput, MapCRtoLF]) <$> getTerminalAttributes fd
+
+-- | How many times a sequence appears (non-overlapping).
+occurrences :: ByteString -> ByteString -> Int
+occurrences needle = go 0
+  where
+    go n hay = case BS.breakSubstring needle hay of
+      (_, rest) | BS.null rest -> n
+                | otherwise -> go (n + 1) (BS.drop (BS.length needle) rest)
+
+quick :: Config
+quick = defaultConfig {escapeMicros = 30000}
+
+main :: IO ()
+main = hspec $ describe "the port on a pseudo-terminal" $ do
+  it "writes the session enter bytes, then the leave bytes, and nothing else for an idle session" $ withPty 80 24 $ \pty -> do
+    withPortFds defaultConfig (slave pty) (slave pty) (\_ -> threadDelay 30000)
+    out <- waitFor pty ((>= BS.length (enterBytes defaultModes <> leaveBytes defaultModes)) . BS.length)
+    out `shouldBe` enterBytes defaultModes <> leaveBytes defaultModes
+
+  it "is raw inside and restores the terminal attributes exactly, on normal exit" $ withPty 80 24 $ \pty -> do
+    modesBefore <- modeSnapshot (slave pty)
+    inside <- withPortFds defaultConfig (slave pty) (slave pty) (\_ -> modeSnapshot (slave pty))
+    modesAfter <- modeSnapshot (slave pty)
+    (modesBefore, inside, modesAfter) `shouldBe` (replicate 6 True, replicate 6 False, replicate 6 True)
+
+  it "restores the terminal and writes the leave bytes when the body throws" $ withPty 80 24 $ \pty -> do
+    r <- try (withPortFds defaultConfig (slave pty) (slave pty) (\_ -> throwIO (userError "boom")))
+    modesAfter <- modeSnapshot (slave pty)
+    out <- waitFor pty (BS.isSuffixOf (leaveBytes defaultModes))
+    (either (\e -> show (e :: SomeException)) (const "no exception") r, modesAfter, BS.isSuffixOf (leaveBytes defaultModes) out)
+      `shouldBe` ("user error (boom)", replicate 6 True, True)
+
+  it "restores the terminal on SIGTERM, which it turns into an exit instead of dying raw" $ withPty 80 24 $ \pty -> do
+    r <- try (withPortFds defaultConfig (slave pty) (slave pty) (\_ -> raiseSignal sigTERM >> threadDelay 2000000))
+    modesAfter <- modeSnapshot (slave pty)
+    out <- waitFor pty (BS.isSuffixOf (leaveBytes defaultModes))
+    (r, modesAfter, BS.isSuffixOf (leaveBytes defaultModes) out) `shouldBe` (Left (ExitFailure 143), replicate 6 True, True)
+
+  it "reads the size from the kernel" $ withPty 100 30 $ \pty ->
+    withPortFds defaultConfig (slave pty) (slave pty) portSize `shouldReturn` (100, 30)
+
+  it "delivers parsed input in order, including a sequence split across reads" $ withPty 80 24 $ \pty ->
+    withPortFds quick {escapeMicros = 300000} (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      send pty "ab" >> send pty "\ESC[" >> threadDelay 5000 >> send pty "A"
+      evs <- mapM (const (next port)) [1 .. 3 :: Int]
+      evs `shouldBe` map Just [press (KChar 'a'), press (KChar 'b'), press KUp]
+
+  it "a lone ESC becomes Escape only after the escape timeout" $ withPty 80 24 $ \pty ->
+    withPortFds quick (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      t0 <- getMonotonicTime
+      send pty "\ESC"
+      ev <- next port
+      t1 <- getMonotonicTime
+      (ev, t1 - t0 >= 0.02) `shouldBe` (Just (press KEscape), True)
+
+  it "bracketed paste and mouse arrive as events" $ withPty 80 24 $ \pty ->
+    withPortFds quick (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      send pty "\ESC[200~hi\nthere\ESC[201~\ESC[<0;5;3M"
+      a <- next port
+      b <- next port
+      (a, b) `shouldBe` (Just (PInput (EPaste "hi\nthere")), Just (PInput (EMouse MPress BLeft noMods 4 2)))
+
+  it "SIGWINCH becomes one PResize carrying the new size, and the next present repaints from scratch" $ withPty 80 24 $ \pty ->
+    withPortFds quick (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      portPresent port (mkFrame plain 80 24 []) Nothing
+      _ <- setWinsize (master pty) 100 30
+      replicateM_ 3 (raiseSignal sigWINCH)
+      ev <- next port
+      sz <- portSize port
+      portPresent port (mkFrame plain 100 30 []) Nothing
+      out <- waitFor pty (\o -> BS.length o > 200 && "\ESC[2J" `BS.isInfixOf` BS.drop (BS.length (enterBytes defaultModes) + 40) o)
+      (ev, sz, "\ESC[2J" `BS.isInfixOf` BS.drop (BS.length (enterBytes defaultModes) + 40) out) `shouldBe` (Just (PResize 100 30), (100, 30), True)
+
+  it "a resize invalidates the screen even when the size is unchanged: the identical frame is repainted in full" $ withPty 80 24 $ \pty ->
+    withPortFds quick (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      let frame = mkFrame plain 80 24 []
+      portPresent port frame Nothing
+      portPresent port frame Nothing           -- unchanged: must write nothing
+      _ <- waitFor pty (\o -> occurrences "\ESC[2J" o >= 1)
+      before' <- occurrences "\ESC[2J" <$> readMVar (fromPort pty)
+      raiseSignal sigWINCH
+      ev <- next port
+      portPresent port frame Nothing           -- same size, same frame, but the screen is no longer trusted
+      out <- waitFor pty (\o -> occurrences "\ESC[2J" o >= 2)
+      (ev, before', occurrences "\ESC[2J" out) `shouldBe` (Just (PResize 80 24), 1, 2)
+
+  it "portInvalidate repaints an identical frame, and portBytes counts what was written" $ withPty 80 24 $ \pty ->
+    withPortFds quick (slave pty) (slave pty) $ \port -> do
+      let frame = mkFrame plain 80 24 []
+      portPresent port frame Nothing
+      n1 <- portBytes port
+      portPresent port frame Nothing
+      n2 <- portBytes port
+      portInvalidate port
+      portPresent port frame Nothing
+      n3 <- portBytes port
+      (n1 > BS.length (enterBytes defaultModes), n2 == n1, n3 > n2) `shouldBe` (True, True, True)
+
+  it "OSC 52 clipboard bytes reach the terminal" $ withPty 80 24 $ \pty -> do
+    withPortFds quick (slave pty) (slave pty) (`portClipboard` "hi")
+    out <- waitFor pty (BS.isInfixOf (osc52 "hi"))
+    BS.isInfixOf (osc52 "hi") out `shouldBe` True
+
+  it "reports PClosed when the terminal side hangs up" $ withPty 80 24 $ \pty ->
+    withPortFds quick (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      killThread (drainer pty)          -- a reader blocked in hGetSome holds the handle lock that hClose needs
+      hClose (toMaster pty)
+      next port `shouldReturn` Just PClosed
+
+  it "what the port writes, fed to an independent emulator, shows each presented frame (20 random frame pairs)" $
+    replicateM_ 20 $ do
+      (a, b) <- generate genPair
+      withPty (frameCols a) (frameHeight a) $ \pty -> do
+        withPortFds quick (slave pty) (slave pty) $ \port -> portPresent port a (Just (0, 0)) >> portPresent port b Nothing
+        let pre = enterBytes defaultModes
+            post = leaveBytes defaultModes
+        out <- waitFor pty (BS.isSuffixOf post)
+        let body = BS.take (BS.length out - BS.length pre - BS.length post) (BS.drop (BS.length pre) out)
+            (scr, _, vis) = emulateFull toySegment (T.unpack (TE.decodeUtf8 body)) (garbledScreen (frameCols b) (frameHeight b))
+        (scr == render b, vis) `shouldBe` (True, False)

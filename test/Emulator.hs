@@ -1,10 +1,9 @@
 -- | TEST-ONLY: a byte-level terminal emulator for the exact subset 'Rasika.Terminal.Diff.encode' emits (CUP, ED 2,
 -- SGR), plus a toy width authority. It is the independent second half of the end-to-end law
 -- @emulate (encode (diffFrame a b)) (render a) == render b@: it parses BYTES, so an encoder bug cannot hide.
-module Emulator (Segmenter, toySegment, emulate) where
+module Emulator (Segmenter, toySegment, emulate, emulateFull) where
 
 import Data.Char (GeneralCategory (NonSpacingMark), generalCategory)
-
 import Data.Maybe (mapMaybe)
 import Rasika.Core.Colour (Rgb (..))
 import Rasika.Terminal.Attr
@@ -17,15 +16,19 @@ type Segmenter = String -> [(String, Int)]
 
 -- | Not authoritative: U+4E00–U+9FFF are wide; a non-spacing mark joins the previous cluster.
 toySegment :: Segmenter
-toySegment = reverse . foldl' step []
+toySegment = reverse . foldl step []
   where
     step ((s, w) : rest) c | generalCategory c == NonSpacingMark = (s ++ [c], w) : rest
     step acc c = ([c], if c >= '\x4E00' && c <= '\x9FFF' then 2 else 1) : acc
 
-data St = St { screen :: Screen, cursor :: (Int, Int), pen :: Attr }
+data St = St { screen :: Screen, cursor :: (Int, Int), pen :: Attr, visible :: Bool }
 
 emulate :: Segmenter -> String -> Screen -> Screen
-emulate seg input s0 = screen (go input (St s0 (0, 0) plain))
+emulate seg input s0 = let (s, _, _) = emulateFull seg input s0 in s
+
+-- | The final screen, cursor (row, column) and cursor visibility.
+emulateFull :: Segmenter -> String -> Screen -> (Screen, (Int, Int), Bool)
+emulateFull seg input s0 = let st = go input (St s0 (0, 0) plain True) in (screen st, cursor st, visible st)
   where
     go [] st = st
     go ('\ESC' : '[' : rest) st = case break (\c -> c >= '@' && c <= '~') rest of
@@ -36,8 +39,10 @@ emulate seg input s0 = screen (go input (St s0 (0, 0) plain))
     csi 'H' params st = st {cursor = home params}
     csi 'J' "2" st = st {screen = interpret [ClearAll] (screen st)}
     csi 'm' params st = st {pen = sgr' (splitOn ';' params) (pen st)}
+    csi 'h' "?25" st = st {visible = True}
+    csi 'l' "?25" st = st {visible = False}
     csi _ _ st = st
-    text txt st = foldl' put st (seg txt)
+    text txt st = foldl put st (seg txt)
     put st (cl, w) = case mkCell cl w (pen st) of
       Just c -> let (r, col) = cursor st in st {screen = writeCell r col c (screen st), cursor = (r, col + w)}
       Nothing -> st

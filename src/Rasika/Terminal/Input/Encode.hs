@@ -7,7 +7,7 @@
 -- Escape is always @CSI 27 u@ (a bare ESC byte is ambiguous); everything with modifiers or a non-press phase uses
 -- the @CSI … u@ or @CSI 1 ; mods …@ forms. An event whose encoding exceeds the parser's 'Rasika.Terminal.Input.Limits'
 -- is not canonical: the parser deliberately cuts it (hostile-input bound).
-module Rasika.Terminal.Input.Encode (encodeEvent) where
+module Rasika.Terminal.Input.Encode (encodeEvent, encodeUtf8) where
 
 import Data.Bits (shiftR, (.&.), (.|.))
 import Data.ByteString (ByteString)
@@ -79,6 +79,11 @@ encodeKey k m ph = case k of
     tilde n = "\ESC[" <> num n <> modField m ph <> "~"
     printable c = ord c >= 0x20 && c /= '\DEL'
     fkeys = [(5, 15), (6, 17), (7, 18), (8, 19), (9, 20), (10, 21), (11, 23), (12, 24), (13, 25), (14, 26), (15, 28), (16, 29), (17, 31), (18, 32), (19, 33), (20, 34)]
+
+-- | A string as UTF-8 bytes (total: every 'Char' is a scalar value or a surrogate; surrogates encode as their
+-- three-byte form, which no terminal will accept, so callers should not produce them).
+encodeUtf8 :: String -> ByteString
+encodeUtf8 = BS.concat . map utf8
 
 utf8 :: Char -> ByteString
 utf8 c = BS.pack (map fromIntegral bytes)
