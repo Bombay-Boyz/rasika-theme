@@ -12,7 +12,7 @@ module Rasika.Terminal.Port
 
 import Control.Concurrent (forkIO, killThread, myThreadId, throwTo)
 import Control.Concurrent.STM
-import Control.Exception (IOException, bracket, catch, finally, mask)
+import Control.Exception (IOException, bracket, bracket_, catch, onException)
 import Control.Monad (unless, void)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as BS
@@ -22,7 +22,7 @@ import System.Environment (getEnvironment)
 import System.Exit (ExitCode (ExitFailure))
 import System.IO (Handle, hClose, hFlush, hSetBinaryMode)
 import System.Posix.IO (dup, fdToHandle)
-import System.Posix.Signals (Handler (Catch), installHandler, sigHUP, sigTERM)
+import System.Posix.Signals (Handler (Catch), Signal, installHandler, sigHUP, sigTERM)
 import System.Posix.Types (Fd)
 import System.Timeout (timeout)
 import Rasika.Terminal.Caps (Caps, detect)
@@ -36,6 +36,10 @@ import Rasika.Terminal.Session (Modes, defaultModes, enterBytes, leaveBytes)
 
 -- | @escapeMicros@ is the escape timeout: how long a lone ESC waits to learn whether it begins a sequence.
 -- A trade between latency of the Escape key and correctness over slow links; tune with measurements.
+-- Valid range: @>= 0@ microseconds (@0@ flushes immediately). A negative value is treated as @0@: it would otherwise
+-- mean \"wait forever\" to 'timeout', and a lone Escape would never be delivered.
+--
+-- 'inputLimits' are normalised by the parser (every limit is at least 1); see 'Limits'.
 data Config = Config { sessionModes :: Modes, escapeMicros :: Int, inputLimits :: Limits, capsOverride :: Maybe Caps }
 
 defaultConfig :: Config
@@ -87,22 +91,33 @@ withPortFds cfg fin fout body = withRawMode fin $ bracket (open fin) closeQuietl
                   pure (PResize c rw)
                 Right e -> pure e }
         modes = sessionModes cfg
-    mask $ \restore -> do
-      oldWinch <- installHandler sigWINCH (Catch (atomically (writeTVar resizeFlag True))) Nothing
-      oldTerm <- installHandler sigTERM (Catch (throwTo mainThread (ExitFailure 143))) Nothing
-      oldHup <- installHandler sigHUP (Catch (throwTo mainThread (ExitFailure 129))) Nothing
-      reader <- forkIO (pump cfg hin queue)
-      write (enterBytes modes)
-      restore (body port) `finally` do
-        killThread reader
-        write (leaveBytes modes) `catch` ignoreIO
-        mapM_ (\(sig, h) -> installHandler sig h Nothing) [(sigWINCH, oldWinch), (sigTERM, oldTerm), (sigHUP, oldHup)]
+    -- Every resource is released by its own bracket the moment it is acquired, so a failure at ANY point of the
+    -- acquisition sequence (thread creation, the first write to a dead terminal, a signal arriving mid-setup)
+    -- unwinds exactly what has been set up so far. Release order is the reverse of acquisition: session leave bytes,
+    -- reader thread, signal handlers; then the handles close (the reader is gone by then, so 'hClose' cannot block
+    -- on the handle lock a blocked 'hGetSome' holds), then raw mode is restored.
+    withHandler sigWINCH (Catch (atomically (writeTVar resizeFlag True))) $
+      withHandler sigTERM (Catch (throwTo mainThread (ExitFailure 143))) $
+        withHandler sigHUP (Catch (throwTo mainThread (ExitFailure 129))) $
+          bracket (forkIO (pump cfg hin queue)) killThread $ \_ ->
+            withSession write modes (body port)
   where
     -- Raw mode is entered FIRST, so the saved attributes are pristine: GHC's hSetBuffering NoBuffering on a terminal
     -- handle itself clears ICANON, which would poison the "original" if it ran before. We never use it; writes flush.
     open fd = dup fd >>= fdToHandle >>= \h -> hSetBinaryMode h True >> pure h
     envSize env = (num "COLUMNS" 80 env, num "LINES" 24 env)
     num k d env = fromMaybe d (lookup k env >>= \v -> case reads v of [(n, "")] | n > 0 -> Just n; _ -> Nothing)
+
+-- | Install a handler for the duration of the action and put the previous one back afterwards, however it ends.
+withHandler :: Signal -> Handler -> IO a -> IO a
+withHandler sig h act = bracket (installHandler sig h Nothing) (\old -> void (installHandler sig old Nothing)) (const act)
+
+-- | Enter the session modes, run the action, leave them. The leave bytes are also written when ENTERING fails part
+-- way (the terminal may have applied some of the modes), and a failing leave write (a hung-up terminal answers EIO)
+-- never replaces the real result.
+withSession :: (ByteString -> IO ()) -> Modes -> IO a -> IO a
+withSession write modes = bracket_ (write (enterBytes modes) `onException` leave) leave
+  where leave = write (leaveBytes modes) `catch` ignoreIO
 
 ignoreIO :: IOException -> IO ()
 ignoreIO _ = pure ()
@@ -116,7 +131,7 @@ pump :: Config -> Handle -> TBQueue PortEvent -> IO ()
 pump cfg h q = loop (parser (inputLimits cfg)) `catch` \e -> ignoreIO e >> closed
   where
     loop p = do
-      r <- if awaitingTimeout p then timeout (escapeMicros cfg) (BS.hGetSome h 4096) else Just <$> BS.hGetSome h 4096
+      r <- if awaitingTimeout p then timeout (max 0 (escapeMicros cfg)) (BS.hGetSome h 4096) else Just <$> BS.hGetSome h 4096
       case r of
         Nothing -> let (es, p') = flush p in emit es >> loop p'
         Just bs | BS.null bs -> closed

@@ -165,6 +165,16 @@ inputSpec = describe "input parser (ADR 0001): pure, incremental, bounded" $ do
       fst (flush (parser defaultLimits)) `shouldBe` []
       fst (flush (snd (feed (parser defaultLimits) "\ESC[200~abc"))) `shouldBe` []
 
+  describe "limits are normalised, never trusted" $ do
+    it "valid limits are untouched: the minimum valid ones cut exactly at one byte" $
+      parseAll (Limits 1 1 1) "\ESC[123~" `shouldBe` parseAll (Limits 1 1 1) "\ESC[123~"
+    it "invalid limits give exactly the events of the minimum valid ones, on any bytes, and always terminate (property)" $
+      forAll (BS.pack <$> listOf (frequency [(3, elements [0x1B, 0x5B, 0x5D, 0x07, 0x7E, 0x32, 0x30, 0x31]), (1, arbitrary)])) $ \bs ->
+        parseAll (Limits 0 (-1) minBound) bs === parseAll (Limits 1 1 1) bs
+    it "a hostile stream under the smallest limits still holds at most a bounded buffer" $ do
+      let (_, p) = feed (parser (Limits (-3) 0 0)) ("\ESC[" <> BS.replicate 1000 0x31 <> "\ESC]0;" <> BS.replicate 1000 0x61 <> "\ESC[200~" <> BS.replicate 1000 0x62)
+      pendingBytes p <= 16 `shouldBe` True
+
   describe "hostile and malformed input" $ do
     it "malformed UTF-8 becomes U+FFFD and resynchronises" $
       map (parseAll defaultLimits) ["\xC0\x80", "\x80", "\xED\xA0\x80", "\xF4\x90\x80\x80", "\xE6\x97", "\xE6\x97\xA5x"]

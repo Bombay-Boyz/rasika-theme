@@ -5,7 +5,7 @@ module Main (main) where
 import Control.Concurrent (ThreadId, forkIO, killThread, threadDelay)
 import Control.Concurrent.MVar
 import Control.Exception (IOException, SomeException, bracket, catch, throwIO, try)
-import Control.Monad (forever, replicateM_)
+import Control.Monad (forever, replicateM_, void)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as BS
 import qualified Data.Text as T
@@ -13,8 +13,8 @@ import qualified Data.Text.Encoding as TE
 import GHC.Clock (getMonotonicTime)
 import System.Exit (ExitCode (ExitFailure))
 import System.IO (Handle, hClose, hFlush, hSetBinaryMode)
-import System.Posix.IO (fdToHandle)
-import System.Posix.Signals (raiseSignal, sigTERM)
+import System.Posix.IO (closeFd, createPipe, fdToHandle)
+import System.Posix.Signals (Handler (Catch), installHandler, raiseSignal, sigTERM)
 import System.Posix.Terminal
 import System.Posix.Types (Fd)
 import System.Timeout (timeout)
@@ -28,7 +28,7 @@ import Rasika.Terminal.Frame (frameCols, frameHeight, mkFrame)
 import Rasika.Terminal.Input
 import Rasika.Terminal.Model (garbledScreen, render)
 import Rasika.Terminal.Port
-import Rasika.Terminal.Posix.Winsize (setWinsize, sigWINCH)
+import Rasika.Terminal.Posix.Winsize (getWinsize, setWinsize, sigWINCH)
 import Rasika.Terminal.Session
 
 data Pty = Pty { master :: Fd, slave :: Fd, toMaster :: Handle, fromPort :: MVar ByteString, drainer :: ThreadId }
@@ -192,3 +192,35 @@ main = hspec $ describe "the port on a pseudo-terminal" $ do
         let body = BS.take (BS.length out - BS.length pre - BS.length post) (BS.drop (BS.length pre) out)
             (scr, _, vis) = emulateFull toySegment (T.unpack (TE.decodeUtf8 body)) (garbledScreen (frameCols b) (frameHeight b))
         (scr == render b, vis) `shouldBe` (True, False)
+
+  -- Failure injection during ACQUISITION (not just in the body): the output descriptor is a pipe whose reader is gone,
+  -- so the very first write (the session enter bytes) fails, after the signal handlers are installed and the reader
+  -- thread has started. Everything set up so far must unwind.
+  it "a failing first write unwinds the whole setup: it returns, restores raw mode and the previous signal handlers" $ withPty 80 24 $ \pty -> do
+    (r, w) <- createPipe
+    closeFd r
+    hit <- newEmptyMVar
+    bracket (installHandler sigTERM (Catch (void (tryPutMVar hit ()))) Nothing) (\old -> installHandler sigTERM old Nothing) $ \_ -> do
+      modesBefore <- modeSnapshot (slave pty)
+      res <- timeout 5000000 (try (withPortFds defaultConfig (slave pty) w (\_ -> pure ())) :: IO (Either IOException ()))
+      closeFd w `catch` \(_ :: IOException) -> pure ()
+      modesAfter <- modeSnapshot (slave pty)
+      -- Had our handler been left replaced, this SIGTERM would be thrown at this thread as ExitFailure 143 instead.
+      raiseSignal sigTERM
+      fired <- timeout 1000000 (takeMVar hit)
+      let outcome = case res of Nothing -> "hung"; Just (Left _) -> "failed"; Just (Right ()) -> "returned"
+      (outcome :: String, modesAfter == modesBefore, fired) `shouldBe` ("failed", True, Just ())
+
+  it "a negative escape timeout is treated as zero: a lone ESC is still delivered" $ withPty 80 24 $ \pty ->
+    withPortFds quick {escapeMicros = -1} (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      send pty "\ESC"
+      next port `shouldReturn` Just (press KEscape)
+
+  it "setWinsize refuses dimensions the kernel cannot hold, without calling ioctl, and keeps exact ones" $ withPty 80 24 $ \pty -> do
+    refused <- mapM (uncurry (setWinsize (master pty))) [(0, 24), (-1, 24), (80, 0), (80, -5), (65536, 24), (80, 65536), (65616, 24), (maxBound, 24), (minBound, 24)]
+    unchanged <- getWinsize (master pty)
+    smallest <- (,) <$> setWinsize (master pty) 1 1 <*> getWinsize (master pty)
+    largest <- (,) <$> setWinsize (master pty) 65535 65535 <*> getWinsize (master pty)
+    (refused, unchanged, smallest, largest)
+      `shouldBe` (replicate 9 False, Just (80, 24), (True, Just (1, 1)), (True, Just (65535, 65535)))

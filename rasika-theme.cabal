@@ -24,6 +24,10 @@ extra-source-files:
   css/*.css
   assets/icons/*.svg
   examples/website/index.template.html
+  -- Generated files that the drift test and `rasika-generate --check` read: without them an unpacked sdist cannot
+  -- verify itself.
+  docs/generated/*.md
+  examples/website/index.html
 
 source-repository head
   type:     git
@@ -134,3 +138,11 @@ test-suite rasika-theme-port-test
   other-modules:    Emulator, Gen
   build-depends:    base, bytestring, rasika-theme, rasika-theme:port, hspec, QuickCheck, text, unix, containers
   ghc-options:      -threaded
+
+-- Opt-in measurements (`cabal bench`); never a gate, and no dependency beyond base and bytestring.
+benchmark rasika-theme-bench
+  import:           warnings
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   bench
+  main-is:          Bench.hs
+  build-depends:    base, bytestring, rasika-theme

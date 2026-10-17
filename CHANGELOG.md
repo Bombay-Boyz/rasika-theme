@@ -3,6 +3,23 @@
 This project follows the PVP. The public surface is `Rasika`, the generated `--rasika-*` CSS variables and
 `tokens/*.json`; everything under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release.
 
+## Unreleased
+
+- `withPortFds`: the whole acquisition sequence is now exception-safe. Signal handlers, the reader thread and the
+  session modes are each released by their own `bracket`; a failure while entering the terminal (for example a first
+  write to a dead terminal) used to leave SIGTERM/SIGHUP handlers installed and could hang the caller in cleanup.
+- `setWinsize` returns `False` for dimensions outside `1 .. 65535` instead of wrapping them into a different size.
+- Input limits (`Limits`, `escapeMicros`) are normalised at the boundary: values below 1 behave as 1, a negative escape
+  timeout as 0 (it previously meant "wait forever", so a lone Escape was never delivered). Valid ranges are documented.
+- `rasika-generate --check`: unreadable generated files are reported through the typed `cannot read PATH: ...` error
+  (reads are forced inside the handler) instead of an unstructured exception.
+- Packaging: `docs/generated/*.md` and `examples/website/index.html` are now in the source distribution; without them
+  the unpacked package failed its own drift test and `rasika-generate --check`.
+- CI: the vty adapter is a required job; HLint covers `port/`, `spike/` and `rasika-theme-vty/`; a new `sdist` job
+  validates, unpacks and builds/tests the source distribution; `scripts/test-generate.sh` covers the generator's
+  failure paths.
+- New opt-in benchmark `rasika-theme-bench` (`cabal bench`): parser throughput and presenter output. Not a CI gate.
+
 ## 0.4.0.0
 
 - New sub-library `rasika-theme:port` (POSIX): `Rasika.Terminal.Port` (`withPort`, `Port`, `PortEvent`),

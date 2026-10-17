@@ -1,9 +1,9 @@
 -- | IO shell for 'artifacts': write them, or with @--check@ fail if the tree has drifted from the canon.
 module Main (main) where
 
-import Control.Exception (IOException, try)
+import Control.Exception (IOException, evaluate, try)
 import GHC.IO.Encoding (setLocaleEncoding, utf8)
-import Control.Monad (filterM, unless)
+import Control.Monad (unless)
 import System.Directory (createDirectoryIfMissing, doesFileExist)
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
@@ -29,17 +29,25 @@ attempt wrap io = either (\e -> Left (wrap (show (e :: IOException)))) Right <$>
 write :: (FilePath, String) -> IO (Either GenerateError ())
 write (p, s) = attempt (CannotWrite p) (createDirectoryIfMissing True (takeDirectory p) >> writeFile p s)
 
-stale :: (FilePath, String) -> IO Bool
-stale (p, s) = do
+-- | Has this file drifted from the canon? A missing file has. Reading is forced INSIDE the 'attempt': 'readFile' is
+-- lazy, so without 'evaluate' a decoding or I/O error would surface later, outside the typed error path.
+stale :: (FilePath, String) -> IO (Either GenerateError Bool)
+stale (p, s) = attempt (CannotRead p) $ do
   ok <- doesFileExist p
-  if not ok then pure True else (/= s) <$> readFile p
+  if not ok then pure True else do
+    c <- readFile p
+    evaluate (length c `seq` c /= s)
 
 run :: Bool -> IO (Either GenerateError ())
 run check = attempt (CannotRead templatePath) (readFile templatePath) >>= either (pure . Left) go
   where
     go template = let as = artifacts template in
-      if check then (\ds -> if null ds then Right () else Left (Drifted (map fst ds))) <$> filterM stale as
+      if check then verdict <$> mapM (\a -> fmap (fst a,) <$> stale a) as
       else sequence_ <$> mapM write as
+    -- The first unreadable file is an I/O error; otherwise every drifted path is reported together.
+    verdict rs = sequence rs >>= \ps -> case [p | (p, True) <- ps] of
+      [] -> Right ()
+      ds -> Left (Drifted ds)
 
 main :: IO ()
 main = do

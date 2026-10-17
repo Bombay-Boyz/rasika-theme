@@ -17,17 +17,19 @@ jobs:
       - run: cabal test all
       # The checked-in tokens, CSS, JSON, icons and docs must equal the canon's rendering.
       - run: cabal run rasika-generate -- --check
+      # The generator's failure paths: missing file, drift, unreadable file, missing template.
+      - run: scripts/test-generate.sh "$(cabal list-bin rasika-generate)"
   lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: haskell-actions/hlint-setup@v2
+      # Every maintained Haskell component, including the POSIX port, the stage-0 spike, the benchmark and the vty adapter.
       - uses: haskell-actions/hlint-run@v2
-        with: { path: '["src/", "app/", "test/", "examples/editor/"]', fail-on: suggestion }
+        with: { path: '["src/", "app/", "test/", "examples/editor/", "port/", "spike/", "bench/", "rasika-theme-vty/"]', fail-on: suggestion }
   vty:
-    # Opt-in adapter; non-blocking until it has run green on a runner.
+    # A supported, REQUIRED component: a broken adapter turns CI red.
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y libncurses-dev libtinfo-dev
@@ -35,3 +37,23 @@ jobs:
         with: { ghc-version: '9.4.7', cabal-version: 'latest' }
       - run: cabal build --project-file=cabal.project.vty all
       - run: cabal test --project-file=cabal.project.vty rasika-theme-vty-test
+      - run: cd rasika-theme-vty && cabal check
+  sdist:
+    # The published source archive must be self-sufficient. Validate the package, create the archive, UNPACK it in a clean
+    # directory and build, test and drift-check from there, so a file missing from the archive fails here and not on a
+    # consumer's machine. (Benchmarks are built, not run: they are never a gate.)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with: { ghc-version: '9.4.7', cabal-version: 'latest' }
+      - run: cabal check
+      - run: cabal sdist --output-directory "$RUNNER_TEMP/sdist"
+      - name: Build, test and drift-check the unpacked archive
+        run: |
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xzf "$RUNNER_TEMP"/sdist/rasika-theme-*.tar.gz -C "$RUNNER_TEMP/unpacked" --strip-components=1
+          cd "$RUNNER_TEMP/unpacked"
+          cabal build all --enable-tests --enable-benchmarks
+          cabal test all
+          cabal run rasika-generate -- --check

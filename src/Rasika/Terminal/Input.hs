@@ -66,7 +66,14 @@ data Event
   deriving (Eq, Show)
 
 -- | Every buffer the parser can hold is bounded by these.
+--
+-- Valid range: every field is a byte count @>= 1@. 'parser' normalises, it never fails: a value below 1 behaves as 1,
+-- so the parser stays total, terminating and bounded for any record a caller builds.
 data Limits = Limits { maxSequence :: Int, maxOsc :: Int, maxPaste :: Int } deriving (Eq, Show)
+
+-- | The limits the parser actually enforces: each field raised to at least 1.
+normaliseLimits :: Limits -> Limits
+normaliseLimits (Limits a b c) = Limits (max 1 a) (max 1 b) (max 1 c)
 
 defaultLimits :: Limits
 defaultLimits = Limits 256 4096 (4 * 1024 * 1024)
@@ -79,7 +86,7 @@ data Mode = Normal | Paste PasteState
 data Parser = Parser { limits :: Limits, mode :: Mode, pending :: ByteString }
 
 parser :: Limits -> Parser
-parser lim = Parser lim Normal BS.empty
+parser lim = Parser (normaliseLimits lim) Normal BS.empty
 
 -- | Bytes buffered but not yet an event (an incomplete sequence, or the tail of a paste).
 pendingBytes :: Parser -> Int

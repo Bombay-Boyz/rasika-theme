@@ -33,9 +33,14 @@ getWinsize (Fd fd) = allocaBytes 8 $ \p -> do
     pure (if rows == 0 || cols == 0 then Nothing else Just (fromIntegral cols, fromIntegral rows))
 
 -- | Set the size (used by tests that drive a pseudo-terminal, and by tools that resize one). 'True' on success.
+-- Both dimensions must be in @1 .. 65535@ (the kernel stores 16 bits, and zero means "no size", as for 'getWinsize');
+-- anything else returns 'False' WITHOUT calling @ioctl@, instead of wrapping silently into a different size.
 setWinsize :: Fd -> Int -> Int -> IO Bool
-setWinsize (Fd fd) cols rows = allocaBytes 8 $ \p -> do
-  fillBytes p 0 8
-  pokeByteOff p 0 (fromIntegral rows :: Word16)
-  pokeByteOff p 2 (fromIntegral cols :: Word16)
-  (== 0) <$> c_ioctl fd tiocswinsz p
+setWinsize (Fd fd) cols rows
+  | not (representable cols && representable rows) = pure False
+  | otherwise = allocaBytes 8 $ \p -> do
+      fillBytes p 0 8
+      pokeByteOff p 0 (fromIntegral rows :: Word16)
+      pokeByteOff p 2 (fromIntegral cols :: Word16)
+      (== 0) <$> c_ioctl fd tiocswinsz p
+  where representable n = n >= 1 && n <= fromIntegral (maxBound :: Word16)
