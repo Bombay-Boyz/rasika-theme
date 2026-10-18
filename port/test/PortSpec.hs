@@ -7,14 +7,18 @@ import Control.Concurrent.MVar
 import Control.Exception (IOException, SomeException, bracket, catch, throwIO, try)
 import Control.Monad (forever, replicateM_, void)
 import Data.ByteString (ByteString)
+import Data.Maybe (mapMaybe)
 import qualified Data.ByteString as BS
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
 import GHC.Clock (getMonotonicTime)
 import System.Exit (ExitCode (ExitFailure))
-import System.IO (Handle, hClose, hFlush, hSetBinaryMode)
-import System.Posix.IO (closeFd, createPipe, fdToHandle)
+import System.IO (Handle, IOMode (ReadMode, WriteMode), hClose, hFlush, hSetBinaryMode, openFile)
+import System.Posix.Directory (removeDirectory)
+import System.Posix.Files (createNamedPipe, removeLink, unionFileModes, ownerReadMode, ownerWriteMode)
+import System.Posix.IO (closeFd, createPipe, fdToHandle, handleToFd)
 import System.Posix.Signals (Handler (Catch), installHandler, raiseSignal, sigTERM)
+import System.Posix.Temp (mkdtemp)
 import System.Posix.Terminal
 import System.Posix.Types (Fd)
 import System.Timeout (timeout)
@@ -24,7 +28,7 @@ import Emulator (emulateFull, toySegment)
 import Gen (genPair)
 import Rasika.Terminal.Attr (plain)
 import Rasika.Terminal.Clipboard (osc52)
-import Rasika.Terminal.Frame (frameCols, frameHeight, mkFrame)
+import Rasika.Terminal.Frame (Frame, frameCols, frameHeight, mkCell, mkFrame, mkRow)
 import Rasika.Terminal.Input
 import Rasika.Terminal.Model (garbledScreen, render)
 import Rasika.Terminal.Port
@@ -224,3 +228,40 @@ main = hspec $ describe "the port on a pseudo-terminal" $ do
     largest <- (,) <$> setWinsize (master pty) 65535 65535 <*> getWinsize (master pty)
     (refused, unchanged, smallest, largest)
       `shouldBe` (replicate 9 False, Just (80, 24), (True, Just (1, 1)), (True, Just (65535, 65535)))
+
+  -- The terminal goes away mid-session and comes back (a FIFO: the writer stays valid while its reader is closed and
+  -- reopened). The failed write may have put ANY prefix of the frame on the wire, so the presenter must not believe
+  -- the failed frame is on screen: after recovering, the next present has to repaint in full and be exactly right.
+  it "a failed present invalidates the presenter: the next present after recovery repaints from scratch and the model is right" $
+    withPty 80 24 $ \pty -> withFifo $ \path -> do
+      rd1 <- openFile path ReadMode
+      wr <- openFile path WriteMode >>= handleToFd
+      let fa = textFrame ["alpha", "bravo"]
+          fb = textFrame ["alpha", "BRAVO"]
+          fc = textFrame ["charlie", "bravo"]
+      (failed, bytes) <- withPortFds quick (slave pty) wr $ \port -> do
+        portPresent port fa Nothing
+        _ <- BS.hGetNonBlocking rd1 1048576           -- drain: only what is written AFTER recovery may be seen below
+        hClose rd1                                    -- the terminal goes away: the next write fails with EPIPE
+        failed <- try (portPresent port fb Nothing) :: IO (Either IOException ())
+        rd2 <- openFile path ReadMode                 -- and comes back
+        portPresent port fc Nothing
+        threadDelay 50000
+        out <- BS.hGetNonBlocking rd2 1048576
+        hClose rd2
+        pure (failed, out)
+      let (scr, _, _) = emulateFull toySegment (T.unpack (TE.decodeUtf8 bytes)) (garbledScreen (frameCols fc) (frameHeight fc))
+      (either (const "failed") (const "no failure") failed :: String, "\ESC[2J" `BS.isInfixOf` bytes, scr == render fc)
+        `shouldBe` ("failed", True, True)
+
+-- | A small frame of plain text (8 columns by 3 rows).
+textFrame :: [String] -> Frame
+textFrame ls = mkFrame plain 8 3 [mkRow plain 8 (mapMaybe (\c -> mkCell [c] 1 plain) l) | l <- ls]
+
+-- | A named pipe in a fresh temporary directory, removed afterwards.
+withFifo :: (FilePath -> IO a) -> IO a
+withFifo act = bracket (mkdtemp "/tmp/rasika-port-fifo") (\d -> (removeLink (d <> "/p") `catch` ignore) >> removeDirectory d `catch` ignore) $ \d -> do
+  let path = d <> "/p"
+  createNamedPipe path (ownerReadMode `unionFileModes` ownerWriteMode)
+  act path
+  where ignore (_ :: IOException) = pure ()

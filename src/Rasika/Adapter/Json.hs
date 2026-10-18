@@ -2,10 +2,11 @@
 -- Generated from 'canonical', never edited.
 module Rasika.Adapter.Json (domainFiles, themeFile) where
 
-import Data.Char (isControl)
+import Data.Char (isControl, ord)
 import Data.List (intercalate)
 import qualified Data.Map.Strict as M
 import Data.Maybe (fromMaybe)
+import Numeric (showHex)
 import Rasika.Core.Brand (Mode (..))
 import Rasika.Core.Colour (hex)
 import Rasika.Core.Token
@@ -22,7 +23,19 @@ render ind = \case
   where
     pad n = replicate n ' '
     show' s = "\"" ++ concatMap esc s ++ "\""
-    esc c | c == '"' = "\\\"" | c == '\\' = "\\\\" | isControl c = " " | otherwise = [c]
+    -- RFC 8259 section 7: quote, backslash and U+0000..U+001F MUST be escaped. Nothing is ever replaced: decoding the
+    -- output gives back exactly the input. DEL and the C1 controls are escaped too (legal, and safe to paste into a terminal).
+    esc c = case c of
+      '"' -> "\\\""
+      '\\' -> "\\\\"
+      '\n' -> "\\n"
+      '\r' -> "\\r"
+      '\t' -> "\\t"
+      '\b' -> "\\b"
+      '\f' -> "\\f"
+      _ | isControl c -> "\\u" ++ hex4 (ord c)
+        | otherwise -> [c]
+    hex4 n = let h = showHex n "" in replicate (4 - length h) '0' ++ h
 
 -- | Group @(path, value)@ by leading segment; a path that ends here is a leaf.
 nest :: [([String], J)] -> J

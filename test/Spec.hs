@@ -15,6 +15,7 @@ import Rasika.Terminal
 import Rasika.Terminal.Scheme
 import Emulator (emulate, toySegment)
 import Gen (genCells, genFrame, genPair)
+import HardeningSpec (hardeningSpec)
 import InputSpec (inputSpec)
 import SessionSpec (sessionSpec)
 import Rasika.Terminal.Diff (Op (..), diffFrame, encode)
@@ -424,6 +425,7 @@ suite = do
 
   inputSpec
   sessionSpec
+  hardeningSpec
 
   describe "xterm-256 matching" $ do
     it "nearestXterm is exact on cube corners" $ (nearestXterm (Rgb 0 0 0), nearestXterm (Rgb 255 255 255)) `shouldBe` (16, 231)

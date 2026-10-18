@@ -8,7 +8,8 @@
 module Rasika.Terminal.Scheme (backgroundQuery, parseBackgroundReply, modeOfBackground, fromColorFgBg, chooseMode) where
 
 import Data.Char (isHexDigit)
-import Data.Maybe (mapMaybe)
+import Data.List (stripPrefix)
+import Data.Maybe (fromMaybe)
 import Numeric (readHex)
 import Rasika.Core.Brand (Mode (..), Swatch (..), swatch)
 import Rasika.Core.Colour (Rgb (..), contrast)
@@ -18,34 +19,34 @@ import Text.Read (readMaybe)
 backgroundQuery :: String
 backgroundQuery = "\ESC]11;?\ESC\\"
 
--- | Parse @…rgb:R/G/B…@ with 1–4 hex digits per component (xterm, kitty, VTE, iTerm2, WezTerm all differ),
--- scaled to 8 bits by rounding. Total: anything else is 'Nothing'. Law: @parse (format v) = Just v@ for the
+-- | Parse an OSC 11 background reply: @rgb:R/G/B@ with EXACTLY three components of 1–4 hex digits each (xterm, kitty,
+-- VTE, iTerm2, WezTerm all differ in width), scaled to 8 bits by rounding. Accepted framing, and only this: an
+-- optional @ESC ] 11 ;@ introducer (the payload of 'Rasika.Terminal.Input.EOsc' has none) and an optional @ESC \\@ or
+-- BEL terminator. Anything else (trailing text, a fourth component, empty or over-long components, @rgba:@) is
+-- 'Nothing': a malformed reply must not be mistaken for a colour. Total. Law: @parse (format v) = Just v@ for the
 -- 2- and 4-digit forms (property-tested).
 parseBackgroundReply :: String -> Maybe Rgb
-parseBackgroundReply s = case breakOn "rgb:" s of
-  Nothing -> Nothing
-  Just rest -> case components rest of
-    [r, g, b] -> Just (Rgb r g b)
+parseBackgroundReply s = do
+  body <- stripPrefix "rgb:" (unterminate (introduced s))
+  case splitOnSlash body of
+    [r, g, b] -> Rgb <$> scale r <*> scale g <*> scale b
     _ -> Nothing
   where
-    components = mapMaybe scale . take 3 . fields
-    fields r = case span isHexDigit r of
-      ([], _) -> []
-      (h, '/' : more) -> h : fields more
+    introduced x = fromMaybe x (stripPrefix "\ESC]11;" x)
+    unterminate x = case (suffixStripped "\ESC\\" x, suffixStripped "\a" x) of
+      (Just y, _) -> y
+      (_, Just y) -> y
+      _ -> x
+    suffixStripped suf x = reverse <$> stripPrefix (reverse suf) (reverse x)
+    splitOnSlash x = case break (== '/') x of
+      (h, '/' : more) -> h : splitOnSlash more
       (h, _) -> [h]
-    scale h = case readHex h of
-      [(v, "")] | length h <= 4 -> Just (fromIntegral ((v * 255 + m `div` 2) `div` m :: Int))
-        where m = 16 ^ length h - 1
-      _ -> Nothing
-
-breakOn :: String -> String -> Maybe String
-breakOn needle = go
-  where
-    go [] = Nothing
-    go h@(_ : t) = case stripPrefix' needle h of Just r -> Just r; Nothing -> go t
-    stripPrefix' [] r = Just r
-    stripPrefix' (x : xs) (y : ys) | x == y = stripPrefix' xs ys
-    stripPrefix' _ _ = Nothing
+    scale h
+      | null h || length h > 4 || not (all isHexDigit h) = Nothing
+      | otherwise = case readHex h of
+          [(v, "")] -> Just (fromIntegral ((v * 255 + m `div` 2) `div` m :: Int))
+            where m = 16 ^ length h - 1
+          _ -> Nothing
 
 -- | The mode whose body text reads better on this background: the brand's own definition of "dark terminal".
 modeOfBackground :: Rgb -> Mode

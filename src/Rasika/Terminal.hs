@@ -141,7 +141,10 @@ enter c th
   | otherwise = concat ([osc "10" (raw th Text), osc "11" (raw th Ink), osc "12" (uiColour th Cursor)]
       ++ [osc ("4;" ++ show i) rgb | (i, (_, rgb)) <- zip [0 :: Int ..] (ansi16 (themeMode th))])
 
--- | Session end: restore the terminal's own palette, foreground, background and cursor colour (OSC 104/110/111/112).
+-- | Session end: RESET the palette, foreground, background and cursor colour to the terminal's own configured
+-- defaults (OSC 104/110/111/112). The contract is a reset, not a restore: colours that something changed dynamically
+-- before 'enter' (a script, another program) are not recovered, because that would need the previous values queried
+-- and saved, which not every terminal can answer. The sequences are fixed and tested.
 leave :: Caps -> String
 leave c = if depth c == NoColour then "" else concat ["\ESC]" ++ n ++ "\ESC\\" | n <- ["104", "110", "111", "112"]]
 

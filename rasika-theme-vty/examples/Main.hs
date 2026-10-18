@@ -4,6 +4,8 @@
 -- the terminal's OSC 11 reply to 'chooseMode'.
 module Main (main) where
 
+import Control.Exception (IOException, bracket, bracket_, catch)
+import Control.Monad (void)
 import qualified Graphics.Vty as V
 #ifdef VTY6
 import Graphics.Vty.CrossPlatform (mkVty)
@@ -23,10 +25,12 @@ main = do
   env <- getEnvironment
   let th = themeOf (chooseMode env Nothing)
       sessionCaps = detect env
-  putStr (enter sessionCaps th) >> hFlush stdout     -- before vty takes the screen
-  vty <- mkVty V.defaultConfig
-  let r = resolve (vtyCaps vty) th
-  V.update vty (picture r (frameImage (frame r)))
-  _ <- V.nextEvent vty
-  V.shutdown vty
-  putStr (leave sessionCaps)                         -- after vty gives it back
+      -- Palette session and vty are each a bracket: the terminal is given back whether acquisition, drawing or event
+      -- handling throws. A failing restore is swallowed so that it can never replace the real exception.
+      palette = bracket_ (emit (enter sessionCaps th)) (emit (leave sessionCaps) `catch` \(_ :: IOException) -> pure ())
+      emit s = putStr s >> hFlush stdout
+  palette $                                          -- before vty takes the screen, after it gives it back
+    bracket (mkVty V.defaultConfig) V.shutdown $ \vty -> do
+      let r = resolve (vtyCaps vty) th
+      V.update vty (picture r (frameImage (frame r)))
+      void (V.nextEvent vty)

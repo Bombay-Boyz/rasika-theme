@@ -17,6 +17,9 @@ clearSpacePercent = 25
 clearSpacePx :: Int -> Int
 clearSpacePx w = (w * clearSpacePercent + 99) `div` 100
 
+-- | The mark's path RELATIVE TO THE PACKAGE ROOT (the source tree or an unpacked source distribution, which ships
+-- it). It is a source-tree path, not an installed-resource lookup: it does not resolve after installation or from
+-- another working directory, and nothing here promises that it does.
 asset :: FilePath
 asset = "assets/mark/rasika-mark.png"
 

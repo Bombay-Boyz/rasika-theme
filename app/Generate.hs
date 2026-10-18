@@ -3,7 +3,6 @@ module Main (main) where
 
 import Control.Exception (IOException, evaluate, try)
 import GHC.IO.Encoding (setLocaleEncoding, utf8)
-import Control.Monad (unless)
 import System.Directory (createDirectoryIfMissing, doesFileExist)
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
@@ -54,4 +53,4 @@ main = do
   setLocaleEncoding utf8
   check <- elem "--check" <$> getArgs
   r <- run check
-  either (\e -> hPutStrLn stderr (describe e) >> exitFailure) (const (unless check (putStrLn "generated"))) r
+  either (\e -> hPutStrLn stderr (describe e) >> exitFailure) (const (putStrLn (if check then "generated files are up to date" else "generated"))) r

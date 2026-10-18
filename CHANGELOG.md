@@ -18,6 +18,27 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 - CI: the vty adapter is a required job; HLint covers `port/`, `spike/` and `rasika-theme-vty/`; a new `sdist` job
   validates, unpacks and builds/tests the source distribution; `scripts/test-generate.sh` covers the generator's
   failure paths.
+- `mkCell` refuses clusters containing any control character (C0, DEL, C1: ESC, BEL, CR/LF, TAB, ...). The diff encoder
+  writes clusters verbatim, so such a cell was an instruction to the terminal. Callers decide how to display control
+  characters (replacement glyph, caret form, tab expansion) before building cells. **Behaviour change.**
+- `portPresent` commits the presenter's new state only after the bytes are written; a failed (possibly partial) write
+  invalidates it, so the next present repaints in full even if the caller caught the exception.
+- `leaveBytes` now begins with `ESC [ ? 2026 l`: a frame write cut short can no longer leave the terminal buffering
+  updates (synchronized output) while the restore bytes are written.
+- JSON output escapes control characters (`\n`, `\t`, `\u00XX`, ...) instead of replacing them with spaces; decoding the
+  output returns the input.
+- `parseBackgroundReply` validates the whole reply: exactly `rgb:R/G/B` (1-4 hex digits each), an optional `ESC ] 11 ;`
+  introducer and an optional `ESC \` / BEL terminator; trailing text, extra components and `rgba:` are rejected.
+- `Rasika.Terminal.Attr`: `Ansi`/`Cube` indices outside their documented ranges encode as the default colour; they can
+  no longer produce an invalid SGR parameter.
+- `rasika-theme-vty` example: terminal palette and vty are released by brackets (exception-safe).
+- Packaging: `assets/mark/*.png` is in the source distribution (the gallery loads it). `Mark.asset` is documented as a
+  package-root-relative source-tree path, not an installed-resource lookup.
+- Contracts documented and pinned by tests: `leave` is a palette RESET to terminal defaults, not a restore; the exact
+  meaning of `flush` for each kind of incomplete input.
+- `rasika-generate --check` prints `generated files are up to date` on success.
+- New CI job `gallery` (and a step in `sdist`): a Playwright smoke test of the generated gallery in a real browser,
+  served from the checkout and from the unpacked source distribution (`smoke/`, Node 22, dev tooling only).
 - New opt-in benchmark `rasika-theme-bench` (`cabal bench`): parser throughput and presenter output. Not a CI gate.
 
 ## 0.4.0.0

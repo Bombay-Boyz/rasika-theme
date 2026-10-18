@@ -67,7 +67,7 @@ sessionSpec :: Spec
 sessionSpec = describe "terminal session, clipboard and presenter" $ do
   describe "session modes" $ do
     it "leave undoes enter in reverse, for all 32 combinations of modes" $
-      [m | m <- allModes, filter (/= Set 25) (tokens (leaveBytes m)) /= map inverse (reverse (tokens (enterBytes m)))] `shouldBe` []
+      [m | m <- allModes, filter (`notElem` [Set 25, Reset 2026]) (tokens (leaveBytes m)) /= map inverse (reverse (tokens (enterBytes m)))] `shouldBe` []
     it "leave always restores the cursor and attributes, even with every mode off" $
       [m | m <- allModes, Set 25 `notElem` tokens (leaveBytes m) || not ("\ESC[0m" `BS.isInfixOf` leaveBytes m)] `shouldBe` []
     it "autowrap is always disabled on entry and restored on exit" $

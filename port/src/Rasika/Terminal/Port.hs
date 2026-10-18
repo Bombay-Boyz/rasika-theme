@@ -80,8 +80,11 @@ withPortFds cfg fin fout body = withRawMode fin $ bracket (open fin) closeQuietl
           , portPresent = \f cur -> do
               p <- readIORef presenter
               let (bytes, p') = present p f cur
+              -- The new state is committed only once the bytes are out. A failed (possibly partial) write leaves the
+              -- screen in an unknown state, so the presenter is invalidated: the next present repaints in full,
+              -- even if the caller catches the exception and carries on.
+              unless (BS.null bytes) (write bytes `onException` modifyIORef' presenter invalidate)
               writeIORef presenter p'
-              unless (BS.null bytes) (write bytes)
           , portNextEvent = do
               r <- atomically ((Left <$> (readTVar resizeFlag >>= check >> writeTVar resizeFlag False)) `orElse` (Right <$> readTBQueue queue))
               case r of

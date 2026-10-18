@@ -153,7 +153,14 @@ drain lim acc n
                 in (c : more, rest)
   where cap = max 1 (maxPaste lim)
 
--- | The escape timeout expired: a lone Escape was Escape, and an unfinished introducer was a typed character.
+-- | The escape timeout expired: what an INCOMPLETE buffer means, case by case (each case is tested):
+--
+-- > ESC                          Escape
+-- > ESC then one printable ASCII  that key with Alt; this includes a lone introducer (ESC [, ESC O, ESC ] are Alt+[, Alt+O, Alt+])
+-- > a cut-off UTF-8 sequence      U+FFFD
+-- > any other incomplete protocol (a CSI or OSC with parameters or payload, …)  EUnknown carrying the original bytes
+--
+-- Mid-paste there is nothing to flush: a paste never times out.
 flush :: Parser -> ([Event], Parser)
 flush p = case (mode p, BS.unpack (pending p)) of
   (Paste _, _) -> ([], p)

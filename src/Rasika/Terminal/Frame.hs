@@ -7,20 +7,27 @@
 --
 -- Width is NOT decided here. Segmenting text into clusters and measuring them is the job of one shared width
 -- authority (ADR 0002); callers inject it by producing cells with 'mkCell'.
+--
+-- Safety IS decided here: the diff encoder writes a cluster to the terminal verbatim, so a cluster that carried
+-- ESC, BEL, CR/LF, TAB, DEL or any C1 control would be an instruction to the terminal, not text to show.
+-- 'mkCell' therefore refuses every control character; callers decide how to display such input (a replacement
+-- glyph, a caret form, a tab expansion) BEFORE building cells.
 module Rasika.Terminal.Frame
   ( Cell, cluster, cwidth, cattr, mkCell, blank
   , Row, rowCells, mkRow
   , Frame, frameCols, frameHeight, frameRows, mkFrame, blankFrame
   ) where
 
+import Data.Char (isControl)
 import Rasika.Terminal.Attr (Attr)
 
 data Cell = Cell { cluster :: String, cwidth :: Int, cattr :: Attr } deriving (Eq, Show)
 
--- | 'Nothing' for an empty cluster or a width other than 1 or 2.
+-- | 'Nothing' for an empty cluster, a width other than 1 or 2, or a cluster containing a control character
+-- (C0, DEL or C1: 'isControl'). Everything else is accepted as is; segmentation and width are the caller's contract.
 mkCell :: String -> Int -> Attr -> Maybe Cell
 mkCell s w a
-  | null s || (w /= 1 && w /= 2) = Nothing
+  | null s || (w /= 1 && w /= 2) || any isControl s = Nothing
   | otherwise = Just (Cell s w a)
 
 blank :: Attr -> Cell
