@@ -15,7 +15,7 @@ Source: `docs/vision.md` (v0.4). ✅ done · 🟡 partial · ⬜ not built (need
 | "Minimal dependencies" (§10) | ⬜ | ✅ |
 
 The theme core is identical either way. The vision lists static linking and terminal quirks as Stage-0 risks, so
-this is a spike question, not a theme question: build the thin slice with vty, and measure the static link early.
+this is a spike question, not a theme question: build the thin slice with vty, and measure the static link early
 
 ## 2. Requirement by requirement
 
