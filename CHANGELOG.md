@@ -5,6 +5,11 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 
 ## Unreleased
 
+## 0.5.0.0 - 2026-10-20
+
+Breaking: `LineStrong` and `Boundary` are new constructors, `googleQuery` and `QuietUse` are removed, and several token
+values change (see Contrast below). Callers that pattern-match exhaustively on `Swatch` or `Meaning` need new cases.
+
 - `Rasika.Core.Mark.installedAsset :: IO FilePath` resolves the brand mark through Cabal `data-files` and `getDataFileName`, so a
   program can read it after installation and from any working directory. `asset` stays the canon's source-tree name.
 - **Contrast (decision D3).** Light saffron ink, cardamom ink, string, chili and both comment colours move to the
@@ -16,6 +21,8 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 - **Fonts are self-hosted (decision B2).** `assets/fonts/*.woff2` with OFL licences and checksums; `googleQuery` is
   removed and the generated CSS no longer contacts Google. The gallery smoke test is hermetic.
 - `controlGlyph` (decision A2) displays a control character as its Unicode control picture; `mkCell` stays strict.
+- The landing page (`site/landing`) is self-hosted too: fonts are deployed beside `index.html` (upload `fonts/`),
+  and `scripts/check-landing.sh` (run in CI) fails on any third-party request or checksum mismatch.
 - CI: required jobs pin GHC 9.4.7 and cabal 3.12.1.0; a non-blocking GHC 9.14 canary is added; font checksums are verified.
 - `withPortFds`: the whole acquisition sequence is now exception-safe. Signal handlers, the reader thread and the
   session modes are each released by their own `bracket`; a failure while entering the terminal (for example a first

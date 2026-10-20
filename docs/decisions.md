@@ -63,6 +63,9 @@ the HTML tier directly; dark syntax colours therefore changed, and `Sampled` pro
 
 ## Other decisions
 
+- **`brand/` is a reference snapshot, not shipped output.** `brand/Rasika - Brand Guidelines (open mark).html` still
+  loads Google Fonts (including Noto Serif Devanagari, which the library does not use) when opened online. It is the
+  design document the canon was derived from; it is left as authored.
 - **Installed assets.** `Mark.asset` is the canon's source-tree name (it appears in the tokens and CSS); `Mark.installedAsset`
   is the run-time lookup through Cabal `data-files`, tested from another working directory.
 - **Terminal control characters.** `mkCell` stays strict (rejects control characters); `controlGlyph` maps a character

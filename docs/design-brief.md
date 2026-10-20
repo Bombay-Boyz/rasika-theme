@@ -1,3 +1,7 @@
+> **Historical.** This is the original brief the project started from. It is kept for provenance and is not the current
+> specification: see `docs/decisions.md` (where the implementation departs from it, and why) and `docs/generated/`.
+> Items such as "quiet" comments and "quiet borders" are superseded by decisions D3 and C2.
+
  Build the Rasika Universal Theme Library
 
 You are an expert design-system architect, UI engineer, typography specialist, and frontend/tooling engineer.

@@ -15,6 +15,8 @@ jobs:
           key: ${{ runner.os }}-ghc9.4.7-${{ hashFiles('rasika-theme.cabal') }}
       - name: Self-hosted fonts match their checksums
         run: cd assets/fonts && sha256sum -c SHA256SUMS
+      - name: The landing page is self-contained
+        run: scripts/check-landing.sh
       - run: cabal build all
       - run: cabal test all
       # The checked-in tokens, CSS, JSON, icons and docs must equal the canon's rendering.

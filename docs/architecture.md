@@ -1,5 +1,10 @@
 # Rasika Theme — Architecture (v1: Haskell editor)
 
+> **Superseded in part.** This is the design record as written before implementation. Where it differs from the code,
+> `docs/decisions.md` and `docs/generated/` win. Known differences: the light-theme accents and both comment colours
+> are now darkened to reach AA (decision D3; §7 and §10 row 4 describe the guide's original values); `Border` is
+> decorative and `Boundary` is the essential edge (C2); the fonts are self-hosted, not loaded from Google (B2).
+
 Status: design draft, rev 2 · Scope: the Rasika editor only · Source of truth: *Rasika brand guidelines, first draft*
 
 ---
