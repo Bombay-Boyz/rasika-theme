@@ -3,11 +3,12 @@
 -- Each entry records its provenance, so the "Implementation Decisions" document is a query, not prose.
 module Rasika.Core.Canon (canonical, decisions) where
 
-import Rasika.Core.Brand (Mode (..), Swatch (..), swatch)
+import Rasika.Core.Brand (Mode (..), Swatch (..), departures, swatch)
 import Rasika.Core.Editor (UiScope (..), paintRgb, uiPaint)
 import Rasika.Core.Icon (gridPx, strokeHundredths)
+import Rasika.Core.Colour (hex)
 import Rasika.Core.Mark (asset, clearSpacePercent, minWidthPx, Lockup (..), wordmarkTracking)
-import Rasika.Core.Meaning (Ground (..), groundSwatch, meaning)
+import Rasika.Core.Meaning (Ground (..), Meaning (..), groundSwatch, meaning)
 import Rasika.Core.Scale
 import Rasika.Core.Style (Style (..))
 import Rasika.Core.Palette16 (ansi16)
@@ -32,8 +33,12 @@ inferred n v = Entry (name n) v Inferred
 colours :: [Entry]
 colours = map one everything ++ [inferred ["color", "bg"] (ref ["color", "ink"]) "Alias of ink: the task's CSS API names the editor background 'bg'."]
   where
-    one s = Entry (name ["color", slug s]) (VByMode (swatch Dark s) (swatch Light s)) Specified (note s)
+    one s = Entry (name ["color", slug s]) (VByMode (swatch Dark s) (swatch Light s)) (prov s) (note s ++ departed s)
+    -- A swatch is the guide's unless it is ours (decision C2) or departs from the guide's value (decision D3).
+    prov s = if s == LineStrong || any (\(x, _, _) -> x == s) departures then Inferred else Specified
+    departed s = concat [" Decision D3: " ++ show m ++ " adjusted to AA; the guide's value is " ++ hex g ++ "." | (x, m, g) <- departures, x == s]
     note = \case
+      LineStrong -> "Decision C2: the edge of a control whose boundary identifies it (input, select, checkbox, radio); 3:1 on every backdrop. Line stays the decorative hairline."
       SaffronInk -> "Brand guide HTML --saffron-text. Table saffron is 1.75:1 as light-theme text; dark = saffron."
       CardamomInk -> "Brand guide HTML light string colour. Table cardamom is 3.97:1 as light-theme text; dark = cardamom."
       OnViolet -> "Brand guide HTML --on-violet: text on a violet fill."
@@ -44,7 +49,9 @@ colours = map one everything ++ [inferred ["color", "bg"] (ref ["color", "ink"])
 semantics :: [Entry]
 semantics = map one everything ++ map plane everything
   where
-    one m = Entry (name ["semantic", slug m]) (swatchRef (meaning m)) Specified "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
+    one m = if m == Boundary
+      then Entry (name ["semantic", slug m]) (swatchRef (meaning m)) Inferred "Decision C2: the audited edge of a control that the edge identifies; Border stays the decorative hairline."
+      else Entry (name ["semantic", slug m]) (swatchRef (meaning m)) Specified "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     plane g = specified ["semantic", groundName g] (swatchRef (groundSwatch g)) "PDF p.3: Ink, Surface, Raised."
     swatchRef s = ref ["color", slug s]
 
@@ -89,6 +96,7 @@ borders :: [Entry]
 borders =
   [ specified ["border", "width"] (VPx borderPx) "PDF p.9: 1px."
   , specified ["border", "colour"] (ref ["semantic", "border"]) "PDF p.9: Line."
+  , inferred ["border", "colour-strong"] (ref ["semantic", "boundary"]) "Decision C2: the edge of inputs, selects, checkboxes and radios, 3:1 on every backdrop."
   , specified ["elevation", "shadow"] (VText "none") "PDF p.9: no drop shadows; depth is Surface and Raised."
   , inferred ["focus", "ring-width"] (VPx ringPx) "A ring thicker than the 1px hairline, for WCAG 2.4.11."
   , inferred ["focus", "ring-offset"] (ref ["space", "1"]) "One grid step." ]

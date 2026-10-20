@@ -17,8 +17,8 @@ data UiScope
   deriving (Eq, Ord, Show, Enum, Bounded)
 
 -- | Violet over Ink. Dark can carry 15% and every text meaning keeps 4.5:1. Light's text is already nearer the
--- threshold, so its wash is 8%: the strongest at which muted, indigo, number and comment text stay legible
--- (the three light accents that cannot, see 'Rasika.Core.Contrast.waivers', miss on Raised too).
+-- threshold, so its wash is 8%: the strongest at which every text meaning, comments included, keeps 4.5:1 on it
+-- ('Rasika.Core.Contrast' audits this; the selection wash is the tightest backdrop of all).
 selectionPercent :: Mode -> Int
 selectionPercent = \case Dark -> 15; Light -> 8
 

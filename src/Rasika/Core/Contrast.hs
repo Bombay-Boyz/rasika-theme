@@ -1,9 +1,10 @@
 -- | Accessibility is DERIVED from the grammar, not curated: every text 'Meaning' is audited on every plane
--- and on the selection tint, in both modes; the two "on fill" meanings are audited on their fills. Three
--- requirements: body text 4.5:1, UI glyphs 3:1 (WCAG 1.4.11), and "quiet" text 3:1 — the brand's deliberately
--- recessive comment colour, which is BELOW AA by the guide's own values and is reported as such.
--- The palette is never adjusted to pass: every miss is a named 'waivers' entry, and the tests demand
--- @failures == waivers@ exactly, so a new miss fails the build and a fixed one forces the entry's removal.
+-- and on the selection tint, in both modes; the two "on fill" meanings are audited on their fills. Two
+-- requirements: text 4.5:1 (WCAG 1.4.3; comments included, there is no quieter tier) and UI glyphs 3:1 (WCAG 1.4.11,
+-- which also covers the essential 'Boundary' edge of a control). The decorative 'Border' hairline is exempt and is
+-- never audited. Every miss is a named 'waivers' entry, and the tests demand @failures == waivers@ exactly, so a new
+-- miss fails the build and a fixed one forces the entry's removal. The palette is adjusted to pass only where
+-- decision D3 says so ('Rasika.Core.Brand.departures'); thresholds are never weakened.
 module Rasika.Core.Contrast
   ( Usage (..), Backdrop (..), Row (..), required, usageOf, backdropRgb, audit, passes, failures, waivers
   ) where
@@ -15,13 +16,13 @@ import Rasika.Core.Editor (selectionRgb)
 import Rasika.Core.Meaning (Ground (..), Meaning (..), groundSwatch, meaning)
 import Rasika.Core.Token (everything)
 
-data Usage = TextUse | QuietUse | GlyphUse deriving (Eq, Ord, Show, Enum, Bounded)
+data Usage = TextUse | GlyphUse deriving (Eq, Ord, Show, Enum, Bounded)
 
 required :: Usage -> Double
-required = \case TextUse -> 4.5; QuietUse -> 3.0; GlyphUse -> 3.0
+required = \case TextUse -> 4.5; GlyphUse -> 3.0
 
 usageOf :: Meaning -> Usage
-usageOf = \case Focus -> GlyphUse; Current -> GlyphUse; Comment -> QuietUse; _ -> TextUse
+usageOf = \case Focus -> GlyphUse; Current -> GlyphUse; Boundary -> GlyphUse; _ -> TextUse
 
 data Backdrop = OnGround Ground | OnSelection | OnFill Swatch deriving (Eq, Ord, Show)
 
@@ -33,7 +34,8 @@ data Row = Row { rMode :: Mode, rFg :: Swatch, rBg :: Backdrop, rUse :: Usage, r
 passes :: Row -> Bool
 passes r = rRatio r >= required (rUse r)
 
--- | Where each meaning is placed: text on planes and on the selection wash; "on" meanings on their fill.
+-- | Where each meaning is placed: text on planes and on the selection wash; "on" meanings on their fill. 'Border' is
+-- decorative (WCAG 1.4.11 exempts it) and has no placements; 'Boundary' is audited like the other glyph meanings.
 placements :: Meaning -> [Backdrop]
 placements = \case
   Border -> []
@@ -50,20 +52,13 @@ audit = [Row m fg bg u ms (contrast (swatch m fg) (backdropRgb m bg)) | ((m, fg,
 failures :: [(Mode, Swatch, Backdrop)]
 failures = [(rMode r, rFg r, rBg r) | r <- audit, not (passes r)]
 
--- | The known gaps, all in 'Light' and all caused by the guide's OWN values, which this system follows exactly
--- (brand decision, docs/decisions.md: the guide wins over WCAG tuning). Two families:
+-- | The one known gap, in 'Light' and caused by the brand itself: the raw saffron the guide paints the caret, active-tab
+-- and rail markers with in both themes. These are non-text indicators at 1.56-1.89:1, below WCAG 1.4.11's 3:1. The
+-- brand signature wins here (decision D3: kept, as a named exception); position is also carried by the current-line
+-- plane, the tab's raised surface and its text weight. The darker alternative, #B7770A (3.07:1), is recorded in
+-- docs/decisions.md and is a one-line change plus deleting these entries if the brand ever adopts it.
 --
--- * Text, 4.04–4.25:1 on Raised and the selection wash, a hair under AA: the guide's keyword colour
---   (#A85F00, its saffron-text), string colour (#2A7D52) and red (#C93A45). Each is also encoded redundantly
---   (underline, glyph, label, position).
--- * Marks, 1.5–1.9:1: the raw saffron the guide paints the caret, active-tab and rail markers with in both
---   themes. They are non-text indicators below WCAG 1.4.11's 3:1; position is also carried by the current-line
---   plane, the tab's raised surface and its text weight.
---
--- Darker alternatives (architecture doc §7: #915E08 / #29774E / #C33640; #B7770A for marks) are recorded in
--- docs/decisions.md and are a one-line change each if the brand ever chooses to adopt them.
+-- There are no text waivers: the guide's light-theme accents and the comment colour were the ones below 4.5:1, and
+-- they were adjusted ('Rasika.Core.Brand.departures').
 waivers :: [(Mode, Swatch, Backdrop)]
-waivers = [(Light, fg, bg) | (fg, bgs) <- [(SaffronInk, tinted), (CardamomInk, tinted), (SynString, tinted), (Chili, tinted), (Saffron, everywhere)], bg <- bgs]
-  where
-    tinted = [OnGround Lift, OnSelection]
-    everywhere = OnSelection : map OnGround everything
+waivers = [(Light, Saffron, bg) | bg <- OnSelection : map OnGround everything]

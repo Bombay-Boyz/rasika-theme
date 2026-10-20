@@ -18,8 +18,8 @@
     },
     "bright-black": {
       "$value": {
-        "dark": "#7F7396",
-        "light": "#8A7FA0"
+        "dark": "#9388A7",
+        "light": "#6E6483"
       },
       "$provenance": "inferred",
       "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
@@ -35,7 +35,7 @@
     "bright-cyan": {
       "$value": {
         "dark": "#94C6CE",
-        "light": "#275B6E"
+        "light": "#26586C"
       },
       "$provenance": "inferred",
       "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
@@ -43,7 +43,7 @@
     "bright-green": {
       "$value": {
         "dark": "#98CDB1",
-        "light": "#28644A"
+        "light": "#275F47"
       },
       "$provenance": "inferred",
       "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
@@ -59,7 +59,7 @@
     "bright-red": {
       "$value": {
         "dark": "#EF8590",
-        "light": "#A03241"
+        "light": "#97303E"
       },
       "$provenance": "inferred",
       "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
@@ -75,7 +75,7 @@
     "bright-yellow": {
       "$value": {
         "dark": "#F2BE6C",
-        "light": "#874E0D"
+        "light": "#7E490D"
       },
       "$provenance": "inferred",
       "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
@@ -83,7 +83,7 @@
     "cyan": {
       "$value": {
         "dark": "#76BBC1",
-        "light": "#287081"
+        "light": "#276D7F"
       },
       "$provenance": "inferred",
       "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
@@ -91,7 +91,7 @@
     "green": {
       "$value": {
         "dark": "#7CC49A",
-        "light": "#2A7D52"
+        "light": "#28764D"
       },
       "$provenance": "inferred",
       "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
@@ -107,7 +107,7 @@
     "red": {
       "$value": {
         "dark": "#F0646E",
-        "light": "#C93A45"
+        "light": "#BE3741"
       },
       "$provenance": "inferred",
       "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
@@ -123,7 +123,7 @@
     "yellow": {
       "$value": {
         "dark": "#F4B03E",
-        "light": "#A85F00"
+        "light": "#9C5800"
       },
       "$provenance": "inferred",
       "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."

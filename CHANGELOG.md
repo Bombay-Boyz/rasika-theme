@@ -5,6 +5,16 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 
 ## Unreleased
 
+- **Contrast (decision D3).** Light saffron ink, cardamom ink, string, chili and both comment colours move to the
+  smallest values that reach AA on every backdrop (`Brand.departures` records the guide's values). Comments have no
+  quiet tier any more (`QuietUse` removed). Only the four raw-saffron "you are here" pairs remain waived.
+  **Visible change:** comments are close in tone to muted text; ANSI slots 7 and 8 are nearly equal.
+- **Essential boundaries (decision C2).** New `Boundary` meaning and `LineStrong` swatch (token
+  `border.colour-strong`); input, select, checkbox and radio use it (3:1), other borders stay decorative.
+- **Fonts are self-hosted (decision B2).** `assets/fonts/*.woff2` with OFL licences and checksums; `googleQuery` is
+  removed and the generated CSS no longer contacts Google. The gallery smoke test is hermetic.
+- `controlGlyph` (decision A2) displays a control character as its Unicode control picture; `mkCell` stays strict.
+- CI: required jobs pin GHC 9.4.7 and cabal 3.12.1.0; a non-blocking GHC 9.14 canary is added; font checksums are verified.
 - `withPortFds`: the whole acquisition sequence is now exception-safe. Signal handlers, the reader thread and the
   session modes are each released by their own `bracket`; a failure while entering the terminal (for example a first
   write to a dead terminal) used to leave SIGTERM/SIGHUP handlers installed and could hang the caller in cleanup.

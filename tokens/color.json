@@ -16,18 +16,18 @@
     "cardamom-ink": {
       "$value": {
         "dark": "#7CC49A",
-        "light": "#2A7D52"
+        "light": "#28764D"
       },
-      "$provenance": "specified",
-      "$description": "Brand guide HTML light string colour. Table cardamom is 3.97:1 as light-theme text; dark = cardamom."
+      "$provenance": "inferred",
+      "$description": "Brand guide HTML light string colour. Table cardamom is 3.97:1 as light-theme text; dark = cardamom. Decision D3: Light adjusted to AA; the guide's value is #2A7D52."
     },
     "chili": {
       "$value": {
         "dark": "#F0646E",
-        "light": "#C93A45"
+        "light": "#BE3741"
       },
-      "$provenance": "specified",
-      "$description": "PDF pp.3-4 colour table."
+      "$provenance": "inferred",
+      "$description": "PDF pp.3-4 colour table. Decision D3: Light adjusted to AA; the guide's value is #C93A45."
     },
     "indigo": {
       "$value": {
@@ -52,6 +52,14 @@
       },
       "$provenance": "specified",
       "$description": "PDF pp.3-4 colour table."
+    },
+    "line-strong": {
+      "$value": {
+        "dark": "#786E87",
+        "light": "#887E97"
+      },
+      "$provenance": "inferred",
+      "$description": "Decision C2: the edge of a control whose boundary identifies it (input, select, checkbox, radio); 3:1 on every backdrop. Line stays the decorative hairline."
     },
     "lotus": {
       "$value": {
@@ -104,10 +112,10 @@
     "saffron-ink": {
       "$value": {
         "dark": "#F4B03E",
-        "light": "#A85F00"
+        "light": "#9C5800"
       },
-      "$provenance": "specified",
-      "$description": "Brand guide HTML --saffron-text. Table saffron is 1.75:1 as light-theme text; dark = saffron."
+      "$provenance": "inferred",
+      "$description": "Brand guide HTML --saffron-text. Table saffron is 1.75:1 as light-theme text; dark = saffron. Decision D3: Light adjusted to AA; the guide's value is #A85F00."
     },
     "surface": {
       "$value": {
@@ -119,11 +127,11 @@
     },
     "syn-comment": {
       "$value": {
-        "dark": "#7F7396",
-        "light": "#8A7FA0"
+        "dark": "#9388A7",
+        "light": "#6E6483"
       },
-      "$provenance": "specified",
-      "$description": "Brand guide HTML --s-*: the tuned syntax tier."
+      "$provenance": "inferred",
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier. Decision D3: Dark adjusted to AA; the guide's value is #7F7396. Decision D3: Light adjusted to AA; the guide's value is #8A7FA0."
     },
     "syn-function": {
       "$value": {
@@ -152,10 +160,10 @@
     "syn-string": {
       "$value": {
         "dark": "#86CBA2",
-        "light": "#2A7D52"
+        "light": "#28764D"
       },
-      "$provenance": "specified",
-      "$description": "Brand guide HTML --s-*: the tuned syntax tier."
+      "$provenance": "inferred",
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier. Decision D3: Light adjusted to AA; the guide's value is #2A7D52."
     },
     "syn-type": {
       "$value": {

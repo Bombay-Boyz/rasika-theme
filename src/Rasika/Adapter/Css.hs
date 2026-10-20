@@ -18,7 +18,7 @@ import Rasika.Core.Scale (Motion)
 import Rasika.Core.Style (Line (..), Slant (..), Style (..))
 import Rasika.Core.Syntax (Syntax, syntaxStyle)
 import Rasika.Core.Token
-import Rasika.Core.Typography (Role (..), Family, googleQuery)
+import Rasika.Core.Typography (FontFile (..), Role (..), familyName, fontFiles, fontPath, unicodeRange, weightValue)
 
 val :: Mode -> Val -> String
 val m v = case forMode m v of
@@ -72,8 +72,20 @@ stylesheet = concat
     densityDefault = ["  --rasika-pad-y: var(--rasika-density-cozy-pad-y);", "  --rasika-pad-x: var(--rasika-density-cozy-pad-x);"]
     compact = ["  --rasika-pad-y: var(--rasika-density-compact-pad-y);", "  --rasika-pad-x: var(--rasika-density-compact-pad-x);"]
 
+-- | The brand typefaces, self-hosted: one @font-face per file in 'fontFiles', addressed from this stylesheet's own
+-- directory (@css/@ sits beside @assets/@). No request leaves the origin; a missing file falls back within the stack.
 fonts :: String
-fonts = "@import url(\"https://fonts.googleapis.com/css2?" ++ intercalate "&" (map googleQuery (everything :: [Family])) ++ "&display=swap\");\n"
+fonts = unlines (map face fontFiles)
+  where
+    face (FontFile f w s) = unlines
+      [ "@font-face {"
+      , "  font-family: \"" ++ familyName f ++ "\";"
+      , "  font-style: normal;"
+      , "  font-weight: " ++ show (weightValue w) ++ ";"
+      , "  font-display: swap;"
+      , "  src: url(\"../" ++ fontPath (FontFile f w s) ++ "\") format(\"woff2\");"
+      , "  unicode-range: " ++ unicodeRange s ++ ";"
+      , "}" ]
 
 reducedMotion :: String
 reducedMotion = "@media (prefers-reduced-motion: reduce) {\n  :root {\n" ++ unlines ["    --rasika-motion-" ++ slug x ++ ": 0ms;" | x <- (everything :: [Motion])] ++ "  }\n}\n"

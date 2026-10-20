@@ -1,5 +1,94 @@
 /* Generated from the Rasika canon (Rasika.Core.Canon). Do not edit. */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap");
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/fraunces-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/fraunces-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/figtree-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/figtree-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/figtree-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/figtree-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/figtree-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/figtree-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
 
 :root {
   --rasika-type-family-fraunces: Fraunces, Georgia, serif;
@@ -83,6 +172,7 @@
   --rasika-color-surface: #1F1829;
   --rasika-color-raised: #2A2138;
   --rasika-color-line: #3A2F4D;
+  --rasika-color-line-strong: #786E87;
   --rasika-color-text: #EDE7F5;
   --rasika-color-muted: #9C90B3;
   --rasika-color-violet: #9B7BE0;
@@ -100,11 +190,12 @@
   --rasika-color-syn-string: #86CBA2;
   --rasika-color-syn-number: #EE8FB5;
   --rasika-color-syn-operator: #BDB1D6;
-  --rasika-color-syn-comment: #7F7396;
+  --rasika-color-syn-comment: #9388A7;
   --rasika-color-bg: var(--rasika-color-ink);
   --rasika-semantic-foreground: var(--rasika-color-text);
   --rasika-semantic-subtle: var(--rasika-color-muted);
   --rasika-semantic-border: var(--rasika-color-line);
+  --rasika-semantic-boundary: var(--rasika-color-line-strong);
   --rasika-semantic-action: var(--rasika-color-violet);
   --rasika-semantic-focus: var(--rasika-color-violet);
   --rasika-semantic-current: var(--rasika-color-saffron);
@@ -130,7 +221,7 @@
   --rasika-semantic-raised: var(--rasika-color-raised);
   --rasika-editor-selection: #2B213C;
   --rasika-editor-current-line: #2A2138;
-  --rasika-editor-line-number: #7F7396;
+  --rasika-editor-line-number: #9388A7;
   --rasika-editor-active-line-number: #F4B03E;
   --rasika-editor-cursor: #F4B03E;
   --rasika-editor-active-tab-marker: #F4B03E;
@@ -152,7 +243,7 @@
   --rasika-ansi-magenta: #9B7BE0;
   --rasika-ansi-cyan: #76BBC1;
   --rasika-ansi-white: #9C90B3;
-  --rasika-ansi-bright-black: #7F7396;
+  --rasika-ansi-bright-black: #9388A7;
   --rasika-ansi-bright-red: #EF8590;
   --rasika-ansi-bright-green: #98CDB1;
   --rasika-ansi-bright-yellow: #F2BE6C;
@@ -161,6 +252,7 @@
   --rasika-ansi-bright-cyan: #94C6CE;
   --rasika-ansi-bright-white: #EDE7F5;
   --rasika-border-colour: var(--rasika-semantic-border);
+  --rasika-border-colour-strong: var(--rasika-semantic-boundary);
 }
 
 @media (prefers-color-scheme: light) {
@@ -170,28 +262,30 @@
   --rasika-color-surface: #FFFFFF;
   --rasika-color-raised: #EFE9F7;
   --rasika-color-line: #DDD3EC;
+  --rasika-color-line-strong: #887E97;
   --rasika-color-text: #231A33;
   --rasika-color-muted: #6B5F82;
   --rasika-color-violet: #6A44B8;
   --rasika-color-saffron: #F4B03E;
   --rasika-color-cardamom: #2F8A5B;
-  --rasika-color-chili: #C93A45;
+  --rasika-color-chili: #BE3741;
   --rasika-color-indigo: #2563B0;
   --rasika-color-lotus: #B93D74;
-  --rasika-color-saffron-ink: #A85F00;
-  --rasika-color-cardamom-ink: #2A7D52;
+  --rasika-color-saffron-ink: #9C5800;
+  --rasika-color-cardamom-ink: #28764D;
   --rasika-color-on-violet: #FFFFFF;
   --rasika-color-on-saffron: #2A1B00;
   --rasika-color-syn-type: #6A44B8;
   --rasika-color-syn-function: #1F5FAE;
-  --rasika-color-syn-string: #2A7D52;
+  --rasika-color-syn-string: #28764D;
   --rasika-color-syn-number: #B3306B;
   --rasika-color-syn-operator: #5A4C73;
-  --rasika-color-syn-comment: #8A7FA0;
+  --rasika-color-syn-comment: #6E6483;
   --rasika-color-bg: var(--rasika-color-ink);
   --rasika-semantic-foreground: var(--rasika-color-text);
   --rasika-semantic-subtle: var(--rasika-color-muted);
   --rasika-semantic-border: var(--rasika-color-line);
+  --rasika-semantic-boundary: var(--rasika-color-line-strong);
   --rasika-semantic-action: var(--rasika-color-violet);
   --rasika-semantic-focus: var(--rasika-color-violet);
   --rasika-semantic-current: var(--rasika-color-saffron);
@@ -217,37 +311,38 @@
   --rasika-semantic-raised: var(--rasika-color-raised);
   --rasika-editor-selection: #EDE7F7;
   --rasika-editor-current-line: #EFE9F7;
-  --rasika-editor-line-number: #8A7FA0;
-  --rasika-editor-active-line-number: #A85F00;
+  --rasika-editor-line-number: #6E6483;
+  --rasika-editor-active-line-number: #9C5800;
   --rasika-editor-cursor: #F4B03E;
   --rasika-editor-active-tab-marker: #F4B03E;
-  --rasika-editor-diff-added: #2A7D52;
-  --rasika-editor-diff-removed: #C93A45;
+  --rasika-editor-diff-added: #28764D;
+  --rasika-editor-diff-removed: #BE3741;
   --rasika-editor-diff-changed: #2563B0;
-  --rasika-editor-status-passed: #2A7D52;
+  --rasika-editor-status-passed: #28764D;
   --rasika-editor-status-building: #2563B0;
-  --rasika-editor-status-hole: #C93A45;
-  --rasika-editor-status-failed: #C93A45;
-  --rasika-editor-ghci-prompt: #A85F00;
+  --rasika-editor-status-hole: #BE3741;
+  --rasika-editor-status-failed: #BE3741;
+  --rasika-editor-ghci-prompt: #9C5800;
   --rasika-editor-ghci-output: #6B5F82;
-  --rasika-editor-ghci-error: #C93A45;
+  --rasika-editor-ghci-error: #BE3741;
   --rasika-ansi-black: #EFE9F7;
-  --rasika-ansi-red: #C93A45;
-  --rasika-ansi-green: #2A7D52;
-  --rasika-ansi-yellow: #A85F00;
+  --rasika-ansi-red: #BE3741;
+  --rasika-ansi-green: #28764D;
+  --rasika-ansi-yellow: #9C5800;
   --rasika-ansi-blue: #2563B0;
   --rasika-ansi-magenta: #6A44B8;
-  --rasika-ansi-cyan: #287081;
+  --rasika-ansi-cyan: #276D7F;
   --rasika-ansi-white: #6B5F82;
-  --rasika-ansi-bright-black: #8A7FA0;
-  --rasika-ansi-bright-red: #A03241;
-  --rasika-ansi-bright-green: #28644A;
-  --rasika-ansi-bright-yellow: #874E0D;
+  --rasika-ansi-bright-black: #6E6483;
+  --rasika-ansi-bright-red: #97303E;
+  --rasika-ansi-bright-green: #275F47;
+  --rasika-ansi-bright-yellow: #7E490D;
   --rasika-ansi-bright-blue: #255191;
   --rasika-ansi-bright-magenta: #583A97;
-  --rasika-ansi-bright-cyan: #275B6E;
+  --rasika-ansi-bright-cyan: #26586C;
   --rasika-ansi-bright-white: #231A33;
   --rasika-border-colour: var(--rasika-semantic-border);
+  --rasika-border-colour-strong: var(--rasika-semantic-boundary);
 }
 }
 
@@ -257,28 +352,30 @@
   --rasika-color-surface: #FFFFFF;
   --rasika-color-raised: #EFE9F7;
   --rasika-color-line: #DDD3EC;
+  --rasika-color-line-strong: #887E97;
   --rasika-color-text: #231A33;
   --rasika-color-muted: #6B5F82;
   --rasika-color-violet: #6A44B8;
   --rasika-color-saffron: #F4B03E;
   --rasika-color-cardamom: #2F8A5B;
-  --rasika-color-chili: #C93A45;
+  --rasika-color-chili: #BE3741;
   --rasika-color-indigo: #2563B0;
   --rasika-color-lotus: #B93D74;
-  --rasika-color-saffron-ink: #A85F00;
-  --rasika-color-cardamom-ink: #2A7D52;
+  --rasika-color-saffron-ink: #9C5800;
+  --rasika-color-cardamom-ink: #28764D;
   --rasika-color-on-violet: #FFFFFF;
   --rasika-color-on-saffron: #2A1B00;
   --rasika-color-syn-type: #6A44B8;
   --rasika-color-syn-function: #1F5FAE;
-  --rasika-color-syn-string: #2A7D52;
+  --rasika-color-syn-string: #28764D;
   --rasika-color-syn-number: #B3306B;
   --rasika-color-syn-operator: #5A4C73;
-  --rasika-color-syn-comment: #8A7FA0;
+  --rasika-color-syn-comment: #6E6483;
   --rasika-color-bg: var(--rasika-color-ink);
   --rasika-semantic-foreground: var(--rasika-color-text);
   --rasika-semantic-subtle: var(--rasika-color-muted);
   --rasika-semantic-border: var(--rasika-color-line);
+  --rasika-semantic-boundary: var(--rasika-color-line-strong);
   --rasika-semantic-action: var(--rasika-color-violet);
   --rasika-semantic-focus: var(--rasika-color-violet);
   --rasika-semantic-current: var(--rasika-color-saffron);
@@ -304,37 +401,38 @@
   --rasika-semantic-raised: var(--rasika-color-raised);
   --rasika-editor-selection: #EDE7F7;
   --rasika-editor-current-line: #EFE9F7;
-  --rasika-editor-line-number: #8A7FA0;
-  --rasika-editor-active-line-number: #A85F00;
+  --rasika-editor-line-number: #6E6483;
+  --rasika-editor-active-line-number: #9C5800;
   --rasika-editor-cursor: #F4B03E;
   --rasika-editor-active-tab-marker: #F4B03E;
-  --rasika-editor-diff-added: #2A7D52;
-  --rasika-editor-diff-removed: #C93A45;
+  --rasika-editor-diff-added: #28764D;
+  --rasika-editor-diff-removed: #BE3741;
   --rasika-editor-diff-changed: #2563B0;
-  --rasika-editor-status-passed: #2A7D52;
+  --rasika-editor-status-passed: #28764D;
   --rasika-editor-status-building: #2563B0;
-  --rasika-editor-status-hole: #C93A45;
-  --rasika-editor-status-failed: #C93A45;
-  --rasika-editor-ghci-prompt: #A85F00;
+  --rasika-editor-status-hole: #BE3741;
+  --rasika-editor-status-failed: #BE3741;
+  --rasika-editor-ghci-prompt: #9C5800;
   --rasika-editor-ghci-output: #6B5F82;
-  --rasika-editor-ghci-error: #C93A45;
+  --rasika-editor-ghci-error: #BE3741;
   --rasika-ansi-black: #EFE9F7;
-  --rasika-ansi-red: #C93A45;
-  --rasika-ansi-green: #2A7D52;
-  --rasika-ansi-yellow: #A85F00;
+  --rasika-ansi-red: #BE3741;
+  --rasika-ansi-green: #28764D;
+  --rasika-ansi-yellow: #9C5800;
   --rasika-ansi-blue: #2563B0;
   --rasika-ansi-magenta: #6A44B8;
-  --rasika-ansi-cyan: #287081;
+  --rasika-ansi-cyan: #276D7F;
   --rasika-ansi-white: #6B5F82;
-  --rasika-ansi-bright-black: #8A7FA0;
-  --rasika-ansi-bright-red: #A03241;
-  --rasika-ansi-bright-green: #28644A;
-  --rasika-ansi-bright-yellow: #874E0D;
+  --rasika-ansi-bright-black: #6E6483;
+  --rasika-ansi-bright-red: #97303E;
+  --rasika-ansi-bright-green: #275F47;
+  --rasika-ansi-bright-yellow: #7E490D;
   --rasika-ansi-bright-blue: #255191;
   --rasika-ansi-bright-magenta: #583A97;
-  --rasika-ansi-bright-cyan: #275B6E;
+  --rasika-ansi-bright-cyan: #26586C;
   --rasika-ansi-bright-white: #231A33;
   --rasika-border-colour: var(--rasika-semantic-border);
+  --rasika-border-colour-strong: var(--rasika-semantic-boundary);
 }
 
 [data-density="compact"] {
@@ -582,7 +680,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
   background: var(--rasika-semantic-surface);
   color: var(--rasika-semantic-foreground);
-  border-color: var(--rasika-semantic-border);
+  border-color: var(--rasika-semantic-boundary);
 }
 .rk-input:hover:not(:disabled):not([aria-disabled="true"]),
 .rk-input[data-state="hover"] {
@@ -629,6 +727,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-input[aria-disabled="true"],
 .rk-input[data-state="disabled"] {
   color: var(--rasika-semantic-subtle);
+  border-color: var(--rasika-semantic-border);
 }
 .rk-select {
   box-sizing: border-box;
@@ -643,7 +742,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
   background: var(--rasika-semantic-surface);
   color: var(--rasika-semantic-foreground);
-  border-color: var(--rasika-semantic-border);
+  border-color: var(--rasika-semantic-boundary);
 }
 .rk-select:hover:not(:disabled):not([aria-disabled="true"]),
 .rk-select[data-state="hover"] {
@@ -690,6 +789,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-select[aria-disabled="true"],
 .rk-select[data-state="disabled"] {
   color: var(--rasika-semantic-subtle);
+  border-color: var(--rasika-semantic-border);
 }
 .rk-checkbox {
   box-sizing: border-box;
@@ -704,7 +804,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
   background: var(--rasika-semantic-surface);
   color: var(--rasika-semantic-foreground);
-  border-color: var(--rasika-semantic-border);
+  border-color: var(--rasika-semantic-boundary);
 }
 .rk-checkbox:hover:not(:disabled):not([aria-disabled="true"]),
 .rk-checkbox[data-state="hover"] {
@@ -751,6 +851,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-checkbox[aria-disabled="true"],
 .rk-checkbox[data-state="disabled"] {
   color: var(--rasika-semantic-subtle);
+  border-color: var(--rasika-semantic-border);
 }
 .rk-radio {
   box-sizing: border-box;
@@ -765,7 +866,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);
   background: var(--rasika-semantic-surface);
   color: var(--rasika-semantic-foreground);
-  border-color: var(--rasika-semantic-border);
+  border-color: var(--rasika-semantic-boundary);
 }
 .rk-radio:hover:not(:disabled):not([aria-disabled="true"]),
 .rk-radio[data-state="hover"] {
@@ -812,6 +913,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-radio[aria-disabled="true"],
 .rk-radio[data-state="disabled"] {
   color: var(--rasika-semantic-subtle);
+  border-color: var(--rasika-semantic-border);
 }
 .rk-tabs {
   box-sizing: border-box;

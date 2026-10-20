@@ -2,6 +2,10 @@
 
 | Mode | Foreground | Background | Use | Ratio | Required | Result | Meanings |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dark | `#786E87` line-strong | floor | glyph-use | 3.85:1 | 3.0:1 | PASS | boundary |
+| Dark | `#786E87` line-strong | plane | glyph-use | 3.59:1 | 3.0:1 | PASS | boundary |
+| Dark | `#786E87` line-strong | lift | glyph-use | 3.19:1 | 3.0:1 | PASS | boundary |
+| Dark | `#786E87` line-strong | selection | glyph-use | 3.16:1 | 3.0:1 | PASS | boundary |
 | Dark | `#EDE7F5` text | floor | text-use | 15.27:1 | 4.5:1 | PASS | foreground |
 | Dark | `#EDE7F5` text | plane | text-use | 14.21:1 | 4.5:1 | PASS | foreground |
 | Dark | `#EDE7F5` text | lift | text-use | 12.64:1 | 4.5:1 | PASS | foreground |
@@ -60,10 +64,14 @@
 | Dark | `#BDB1D6` syn-operator | plane | text-use | 8.54:1 | 4.5:1 | PASS | operator |
 | Dark | `#BDB1D6` syn-operator | lift | text-use | 7.59:1 | 4.5:1 | PASS | operator |
 | Dark | `#BDB1D6` syn-operator | selection | text-use | 7.52:1 | 4.5:1 | PASS | operator |
-| Dark | `#7F7396` syn-comment | floor | quiet-use | 4.22:1 | 3.0:1 | PASS | comment |
-| Dark | `#7F7396` syn-comment | plane | quiet-use | 3.93:1 | 3.0:1 | PASS | comment |
-| Dark | `#7F7396` syn-comment | lift | quiet-use | 3.49:1 | 3.0:1 | PASS | comment |
-| Dark | `#7F7396` syn-comment | selection | quiet-use | 3.46:1 | 3.0:1 | PASS | comment |
+| Dark | `#9388A7` syn-comment | floor | text-use | 5.56:1 | 4.5:1 | PASS | comment |
+| Dark | `#9388A7` syn-comment | plane | text-use | 5.18:1 | 4.5:1 | PASS | comment |
+| Dark | `#9388A7` syn-comment | lift | text-use | 4.6:1 | 4.5:1 | PASS | comment |
+| Dark | `#9388A7` syn-comment | selection | text-use | 4.56:1 | 4.5:1 | PASS | comment |
+| Light | `#887E97` line-strong | floor | glyph-use | 3.55:1 | 3.0:1 | PASS | boundary |
+| Light | `#887E97` line-strong | plane | glyph-use | 3.83:1 | 3.0:1 | PASS | boundary |
+| Light | `#887E97` line-strong | lift | glyph-use | 3.23:1 | 3.0:1 | PASS | boundary |
+| Light | `#887E97` line-strong | selection | glyph-use | 3.17:1 | 3.0:1 | PASS | boundary |
 | Light | `#231A33` text | floor | text-use | 15.36:1 | 4.5:1 | PASS | foreground |
 | Light | `#231A33` text | plane | text-use | 16.57:1 | 4.5:1 | PASS | foreground |
 | Light | `#231A33` text | lift | text-use | 13.95:1 | 4.5:1 | PASS | foreground |
@@ -84,22 +92,22 @@
 | Light | `#F4B03E` saffron | plane | glyph-use | 1.89:1 | 3.0:1 | FAIL (waived) | current |
 | Light | `#F4B03E` saffron | lift | glyph-use | 1.59:1 | 3.0:1 | FAIL (waived) | current |
 | Light | `#F4B03E` saffron | selection | glyph-use | 1.56:1 | 3.0:1 | FAIL (waived) | current |
-| Light | `#C93A45` chili | floor | text-use | 4.66:1 | 4.5:1 | PASS | error hole |
-| Light | `#C93A45` chili | plane | text-use | 5.03:1 | 4.5:1 | PASS | error hole |
-| Light | `#C93A45` chili | lift | text-use | 4.23:1 | 4.5:1 | FAIL (waived) | error hole |
-| Light | `#C93A45` chili | selection | text-use | 4.16:1 | 4.5:1 | FAIL (waived) | error hole |
+| Light | `#BE3741` chili | floor | text-use | 5.1:1 | 4.5:1 | PASS | error hole |
+| Light | `#BE3741` chili | plane | text-use | 5.51:1 | 4.5:1 | PASS | error hole |
+| Light | `#BE3741` chili | lift | text-use | 4.63:1 | 4.5:1 | PASS | error hole |
+| Light | `#BE3741` chili | selection | text-use | 4.56:1 | 4.5:1 | PASS | error hole |
 | Light | `#2563B0` indigo | floor | text-use | 5.57:1 | 4.5:1 | PASS | info link |
 | Light | `#2563B0` indigo | plane | text-use | 6.02:1 | 4.5:1 | PASS | info link |
 | Light | `#2563B0` indigo | lift | text-use | 5.06:1 | 4.5:1 | PASS | info link |
 | Light | `#2563B0` indigo | selection | text-use | 4.98:1 | 4.5:1 | PASS | info link |
-| Light | `#A85F00` saffron-ink | floor | text-use | 4.52:1 | 4.5:1 | PASS | warning keyword |
-| Light | `#A85F00` saffron-ink | plane | text-use | 4.88:1 | 4.5:1 | PASS | warning keyword |
-| Light | `#A85F00` saffron-ink | lift | text-use | 4.11:1 | 4.5:1 | FAIL (waived) | warning keyword |
-| Light | `#A85F00` saffron-ink | selection | text-use | 4.04:1 | 4.5:1 | FAIL (waived) | warning keyword |
-| Light | `#2A7D52` cardamom-ink | floor | text-use | 4.68:1 | 4.5:1 | PASS | success |
-| Light | `#2A7D52` cardamom-ink | plane | text-use | 5.06:1 | 4.5:1 | PASS | success |
-| Light | `#2A7D52` cardamom-ink | lift | text-use | 4.25:1 | 4.5:1 | FAIL (waived) | success |
-| Light | `#2A7D52` cardamom-ink | selection | text-use | 4.18:1 | 4.5:1 | FAIL (waived) | success |
+| Light | `#9C5800` saffron-ink | floor | text-use | 5.11:1 | 4.5:1 | PASS | warning keyword |
+| Light | `#9C5800` saffron-ink | plane | text-use | 5.51:1 | 4.5:1 | PASS | warning keyword |
+| Light | `#9C5800` saffron-ink | lift | text-use | 4.64:1 | 4.5:1 | PASS | warning keyword |
+| Light | `#9C5800` saffron-ink | selection | text-use | 4.56:1 | 4.5:1 | PASS | warning keyword |
+| Light | `#28764D` cardamom-ink | floor | text-use | 5.14:1 | 4.5:1 | PASS | success |
+| Light | `#28764D` cardamom-ink | plane | text-use | 5.54:1 | 4.5:1 | PASS | success |
+| Light | `#28764D` cardamom-ink | lift | text-use | 4.66:1 | 4.5:1 | PASS | success |
+| Light | `#28764D` cardamom-ink | selection | text-use | 4.59:1 | 4.5:1 | PASS | success |
 | Light | `#FFFFFF` on-violet | fill:violet | text-use | 6.71:1 | 4.5:1 | PASS | on-action |
 | Light | `#2A1B00` on-saffron | fill:saffron | text-use | 8.86:1 | 4.5:1 | PASS | on-current |
 | Light | `#6A44B8` syn-type | floor | text-use | 6.21:1 | 4.5:1 | PASS | type constructor |
@@ -110,10 +118,10 @@
 | Light | `#1F5FAE` syn-function | plane | text-use | 6.35:1 | 4.5:1 | PASS | function |
 | Light | `#1F5FAE` syn-function | lift | text-use | 5.34:1 | 4.5:1 | PASS | function |
 | Light | `#1F5FAE` syn-function | selection | text-use | 5.25:1 | 4.5:1 | PASS | function |
-| Light | `#2A7D52` syn-string | floor | text-use | 4.68:1 | 4.5:1 | PASS | literal |
-| Light | `#2A7D52` syn-string | plane | text-use | 5.06:1 | 4.5:1 | PASS | literal |
-| Light | `#2A7D52` syn-string | lift | text-use | 4.25:1 | 4.5:1 | FAIL (waived) | literal |
-| Light | `#2A7D52` syn-string | selection | text-use | 4.18:1 | 4.5:1 | FAIL (waived) | literal |
+| Light | `#28764D` syn-string | floor | text-use | 5.14:1 | 4.5:1 | PASS | literal |
+| Light | `#28764D` syn-string | plane | text-use | 5.54:1 | 4.5:1 | PASS | literal |
+| Light | `#28764D` syn-string | lift | text-use | 4.66:1 | 4.5:1 | PASS | literal |
+| Light | `#28764D` syn-string | selection | text-use | 4.59:1 | 4.5:1 | PASS | literal |
 | Light | `#B3306B` syn-number | floor | text-use | 5.48:1 | 4.5:1 | PASS | number pragma |
 | Light | `#B3306B` syn-number | plane | text-use | 5.91:1 | 4.5:1 | PASS | number pragma |
 | Light | `#B3306B` syn-number | lift | text-use | 4.97:1 | 4.5:1 | PASS | number pragma |
@@ -122,7 +130,7 @@
 | Light | `#5A4C73` syn-operator | plane | text-use | 7.73:1 | 4.5:1 | PASS | operator |
 | Light | `#5A4C73` syn-operator | lift | text-use | 6.51:1 | 4.5:1 | PASS | operator |
 | Light | `#5A4C73` syn-operator | selection | text-use | 6.4:1 | 4.5:1 | PASS | operator |
-| Light | `#8A7FA0` syn-comment | floor | quiet-use | 3.46:1 | 3.0:1 | PASS | comment |
-| Light | `#8A7FA0` syn-comment | plane | quiet-use | 3.73:1 | 3.0:1 | PASS | comment |
-| Light | `#8A7FA0` syn-comment | lift | quiet-use | 3.14:1 | 3.0:1 | PASS | comment |
-| Light | `#8A7FA0` syn-comment | selection | quiet-use | 3.09:1 | 3.0:1 | PASS | comment |
+| Light | `#6E6483` syn-comment | floor | text-use | 5.1:1 | 4.5:1 | PASS | comment |
+| Light | `#6E6483` syn-comment | plane | text-use | 5.51:1 | 4.5:1 | PASS | comment |
+| Light | `#6E6483` syn-comment | lift | text-use | 4.63:1 | 4.5:1 | PASS | comment |
+| Light | `#6E6483` syn-comment | selection | text-use | 4.56:1 | 4.5:1 | PASS | comment |

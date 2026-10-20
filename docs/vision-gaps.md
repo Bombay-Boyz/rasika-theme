@@ -40,7 +40,7 @@ this is a spike question, not a theme question: build the thin slice with vty, a
 | Core/STG panel (§8.6) | ⬜ | reuse Haskell classes; dim the unique-suffix noise |
 | **Colourblind-safe and high-contrast themes (§8.10)** | ⬜ | the guide specifies neither. No meaning currently relies on colour alone (glyph, underline or label each), which is tested, but real variants need brand decisions |
 | Icons in a terminal (§5) | ⬜ | the guide's icons are SVG. A terminal needs a Unicode fallback table, which must be width-tested across terminals (avoid emoji-presentation characters) |
-| Private by default (§3) | ✅ | the library does no IO beyond reading the environment. The *gallery* page loads Google Fonts; self-host before publishing it |
+| Private by default (§3) | ✅ | the library does no IO beyond reading the environment. The brand fonts are self-hosted (`assets/fonts`, decision B2); the gallery makes no third-party request |
 
 ## 3. Decisions needed (in the order I would take them)
 

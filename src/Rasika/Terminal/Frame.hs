@@ -10,15 +10,15 @@
 --
 -- Safety IS decided here: the diff encoder writes a cluster to the terminal verbatim, so a cluster that carried
 -- ESC, BEL, CR/LF, TAB, DEL or any C1 control would be an instruction to the terminal, not text to show.
--- 'mkCell' therefore refuses every control character; callers decide how to display such input (a replacement
--- glyph, a caret form, a tab expansion) BEFORE building cells.
+-- 'mkCell' therefore refuses every control character. A caller that must DISPLAY such input maps it first:
+-- 'controlGlyph' gives the standard visible stand-in; a tab, which needs the column, is expanded by the caller.
 module Rasika.Terminal.Frame
-  ( Cell, cluster, cwidth, cattr, mkCell, blank
+  ( Cell, cluster, cwidth, cattr, mkCell, controlGlyph, blank
   , Row, rowCells, mkRow
   , Frame, frameCols, frameHeight, frameRows, mkFrame, blankFrame
   ) where
 
-import Data.Char (isControl)
+import Data.Char (chr, isControl, ord)
 import Rasika.Terminal.Attr (Attr)
 
 data Cell = Cell { cluster :: String, cwidth :: Int, cattr :: Attr } deriving (Eq, Show)
@@ -29,6 +29,24 @@ mkCell :: String -> Int -> Attr -> Maybe Cell
 mkCell s w a
   | null s || (w /= 1 && w /= 2) || any isControl s = Nothing
   | otherwise = Just (Cell s w a)
+
+-- | The visible stand-in for a character that 'mkCell' would refuse, so an editor can show a control instead of
+-- sending it. Total: anything that is not a control character is returned unchanged.
+--
+-- > C0 (U+0000..U+001F)   the matching "control picture", U+2400..U+241F  (ESC becomes U+241B, TAB U+2409, NUL U+2400)
+-- > DEL (U+007F)          U+2421
+-- > C1 (U+0080..U+009F)   U+FFFD, the replacement character (the control pictures have no C1 block)
+--
+-- The result is never a control character, so @mkCell [controlGlyph c] w a@ accepts it. Width is not decided here
+-- (ADR 0002): these glyphs are one column in every terminal this project targets, but a caller that overrides
+-- widths for ambiguous characters must account for U+FFFD.
+controlGlyph :: Char -> Char
+controlGlyph c
+  | n < 0x20 = chr (0x2400 + n)
+  | n == 0x7F = '\x2421'
+  | isControl c = '\xFFFD'
+  | otherwise = c
+  where n = ord c
 
 blank :: Attr -> Cell
 blank = Cell " " 1

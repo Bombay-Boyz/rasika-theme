@@ -4,7 +4,7 @@
 --
 -- Extension discipline (0.2): 'Component' is a closed sum (this system owns the vocabulary).
 module Rasika.Core.Component
-  ( Component (..), State (..), Kind (..), Fill (..), Visual (..), kind, radius, base, inState, visual
+  ( Component (..), State (..), Kind (..), Fill (..), Visual (..), kind, radius, essentialBoundary, base, inState, visual
   ) where
 
 import Rasika.Core.Meaning (Ground (..))
@@ -42,6 +42,13 @@ kind = \case
   StatusChip -> Indicator; Badge -> Indicator
   CodeEditor -> Editor; Terminal -> Editor; Diff -> Editor
 
+-- | Does the component's own edge identify it? A text field, a select, a checkbox or a radio has no label of its own
+-- that says "this is a control": its boundary is the visual information (WCAG 1.4.11), so it rests on the audited
+-- 'M.Boundary' edge, not the decorative 'M.Border' hairline. Buttons, tabs and the rest are identified by their text,
+-- glyph or fill, and an inactive ('Disabled') component is exempt, so those keep the hairline.
+essentialBoundary :: Component -> Bool
+essentialBoundary c = c `elem` [Input, Select, Checkbox, Radio]
+
 -- | Restrained: controls 6, panels 12, dialogs 16 (PDF p.9); badges 4, status chips pill (HTML guide); editor
 -- surfaces run flush.
 radius :: Component -> Radius
@@ -50,12 +57,13 @@ radius c = case kind c of
   Overlay -> if c == CommandPalette || c == Dialog then RDialog else RPanel
 
 -- | Default look per component. Exactly two components speak in solid violet at rest: the primary button
--- ("do this") and the status bar (HTML guide); everything else sits on a plane with a hairline edge.
+-- ("do this") and the status bar (HTML guide); everything else sits on a plane with a hairline edge, except the
+-- controls whose boundary identifies them ('essentialBoundary'), which keep the audited 'M.Boundary' edge.
 base :: Component -> Visual
 base c = case c of
   PrimaryButton -> loud
   StatusBar -> loud
-  _ -> Visual (Flat (case kind c of Editor -> Floor; Overlay -> Lift; _ -> Plane)) M.Foreground M.Border
+  _ -> Visual (Flat (case kind c of Editor -> Floor; Overlay -> Lift; _ -> Plane)) M.Foreground (if essentialBoundary c then M.Boundary else M.Border)
   where loud = Visual (Solid M.Action) M.OnAction M.Action
 
 -- | Each state is an edit. Signals recolour the edge of anything, and additionally the text of an

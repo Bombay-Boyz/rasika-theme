@@ -6,28 +6,30 @@
 | `color.surface` | dark `#1F1829` / light `#FFFFFF` | specified |
 | `color.raised` | dark `#2A2138` / light `#EFE9F7` | specified |
 | `color.line` | dark `#3A2F4D` / light `#DDD3EC` | specified |
+| `color.line-strong` | dark `#786E87` / light `#887E97` | inferred |
 | `color.text` | dark `#EDE7F5` / light `#231A33` | specified |
 | `color.muted` | dark `#9C90B3` / light `#6B5F82` | specified |
 | `color.violet` | dark `#9B7BE0` / light `#6A44B8` | specified |
 | `color.saffron` | dark `#F4B03E` / light `#F4B03E` | specified |
 | `color.cardamom` | dark `#7CC49A` / light `#2F8A5B` | specified |
-| `color.chili` | dark `#F0646E` / light `#C93A45` | specified |
+| `color.chili` | dark `#F0646E` / light `#BE3741` | inferred |
 | `color.indigo` | dark `#6FB1E8` / light `#2563B0` | specified |
 | `color.lotus` | dark `#EE8FB5` / light `#B93D74` | specified |
-| `color.saffron-ink` | dark `#F4B03E` / light `#A85F00` | specified |
-| `color.cardamom-ink` | dark `#7CC49A` / light `#2A7D52` | specified |
+| `color.saffron-ink` | dark `#F4B03E` / light `#9C5800` | inferred |
+| `color.cardamom-ink` | dark `#7CC49A` / light `#28764D` | inferred |
 | `color.on-violet` | dark `#17111F` / light `#FFFFFF` | specified |
 | `color.on-saffron` | dark `#2A1B00` / light `#2A1B00` | specified |
 | `color.syn-type` | dark `#B39BEF` / light `#6A44B8` | specified |
 | `color.syn-function` | dark `#7DB7EE` / light `#1F5FAE` | specified |
-| `color.syn-string` | dark `#86CBA2` / light `#2A7D52` | specified |
+| `color.syn-string` | dark `#86CBA2` / light `#28764D` | inferred |
 | `color.syn-number` | dark `#EE8FB5` / light `#B3306B` | specified |
 | `color.syn-operator` | dark `#BDB1D6` / light `#5A4C73` | specified |
-| `color.syn-comment` | dark `#7F7396` / light `#8A7FA0` | specified |
+| `color.syn-comment` | dark `#9388A7` / light `#6E6483` | inferred |
 | `color.bg` | → `color.ink` | inferred |
 | `semantic.foreground` | → `color.text` | specified |
 | `semantic.subtle` | → `color.muted` | specified |
 | `semantic.border` | → `color.line` | specified |
+| `semantic.boundary` | → `color.line-strong` | inferred |
 | `semantic.action` | → `color.violet` | specified |
 | `semantic.focus` | → `color.violet` | specified |
 | `semantic.current` | → `color.saffron` | specified |
@@ -125,35 +127,35 @@
 | `syntax.error.line` | `wavy` | inferred |
 | `editor.selection` | dark `#2B213C` / light `#EDE7F7` | inferred |
 | `editor.current-line` | dark `#2A2138` / light `#EFE9F7` | specified |
-| `editor.line-number` | dark `#7F7396` / light `#8A7FA0` | specified |
-| `editor.active-line-number` | dark `#F4B03E` / light `#A85F00` | inferred |
+| `editor.line-number` | dark `#9388A7` / light `#6E6483` | specified |
+| `editor.active-line-number` | dark `#F4B03E` / light `#9C5800` | inferred |
 | `editor.cursor` | dark `#F4B03E` / light `#F4B03E` | inferred |
 | `editor.active-tab-marker` | dark `#F4B03E` / light `#F4B03E` | inferred |
-| `editor.diff-added` | dark `#7CC49A` / light `#2A7D52` | inferred |
-| `editor.diff-removed` | dark `#F0646E` / light `#C93A45` | inferred |
+| `editor.diff-added` | dark `#7CC49A` / light `#28764D` | inferred |
+| `editor.diff-removed` | dark `#F0646E` / light `#BE3741` | inferred |
 | `editor.diff-changed` | dark `#6FB1E8` / light `#2563B0` | inferred |
-| `editor.status-passed` | dark `#7CC49A` / light `#2A7D52` | inferred |
+| `editor.status-passed` | dark `#7CC49A` / light `#28764D` | inferred |
 | `editor.status-building` | dark `#6FB1E8` / light `#2563B0` | inferred |
-| `editor.status-hole` | dark `#F0646E` / light `#C93A45` | inferred |
-| `editor.status-failed` | dark `#F0646E` / light `#C93A45` | inferred |
-| `editor.ghci-prompt` | dark `#F4B03E` / light `#A85F00` | specified |
+| `editor.status-hole` | dark `#F0646E` / light `#BE3741` | inferred |
+| `editor.status-failed` | dark `#F0646E` / light `#BE3741` | inferred |
+| `editor.ghci-prompt` | dark `#F4B03E` / light `#9C5800` | specified |
 | `editor.ghci-output` | dark `#9C90B3` / light `#6B5F82` | inferred |
-| `editor.ghci-error` | dark `#F0646E` / light `#C93A45` | inferred |
+| `editor.ghci-error` | dark `#F0646E` / light `#BE3741` | inferred |
 | `ansi.black` | dark `#2A2138` / light `#EFE9F7` | inferred |
-| `ansi.red` | dark `#F0646E` / light `#C93A45` | inferred |
-| `ansi.green` | dark `#7CC49A` / light `#2A7D52` | inferred |
-| `ansi.yellow` | dark `#F4B03E` / light `#A85F00` | inferred |
+| `ansi.red` | dark `#F0646E` / light `#BE3741` | inferred |
+| `ansi.green` | dark `#7CC49A` / light `#28764D` | inferred |
+| `ansi.yellow` | dark `#F4B03E` / light `#9C5800` | inferred |
 | `ansi.blue` | dark `#6FB1E8` / light `#2563B0` | inferred |
 | `ansi.magenta` | dark `#9B7BE0` / light `#6A44B8` | inferred |
-| `ansi.cyan` | dark `#76BBC1` / light `#287081` | inferred |
+| `ansi.cyan` | dark `#76BBC1` / light `#276D7F` | inferred |
 | `ansi.white` | dark `#9C90B3` / light `#6B5F82` | inferred |
-| `ansi.bright-black` | dark `#7F7396` / light `#8A7FA0` | inferred |
-| `ansi.bright-red` | dark `#EF8590` / light `#A03241` | inferred |
-| `ansi.bright-green` | dark `#98CDB1` / light `#28644A` | inferred |
-| `ansi.bright-yellow` | dark `#F2BE6C` / light `#874E0D` | inferred |
+| `ansi.bright-black` | dark `#9388A7` / light `#6E6483` | inferred |
+| `ansi.bright-red` | dark `#EF8590` / light `#97303E` | inferred |
+| `ansi.bright-green` | dark `#98CDB1` / light `#275F47` | inferred |
+| `ansi.bright-yellow` | dark `#F2BE6C` / light `#7E490D` | inferred |
 | `ansi.bright-blue` | dark `#8FBFEB` / light `#255191` | inferred |
 | `ansi.bright-magenta` | dark `#B096E5` / light `#583A97` | inferred |
-| `ansi.bright-cyan` | dark `#94C6CE` / light `#275B6E` | inferred |
+| `ansi.bright-cyan` | dark `#94C6CE` / light `#26586C` | inferred |
 | `ansi.bright-white` | dark `#EDE7F5` / light `#231A33` | inferred |
 | `type.family.fraunces` | Fraunces, Georgia, serif | specified |
 | `type.family.figtree` | Figtree, system-ui, sans-serif | specified |
@@ -205,6 +207,7 @@
 | `radius.pill` | 999px | specified |
 | `border.width` | 1px | specified |
 | `border.colour` | → `semantic.border` | specified |
+| `border.colour-strong` | → `semantic.boundary` | inferred |
 | `elevation.shadow` | `none` | specified |
 | `focus.ring-width` | 2px | inferred |
 | `focus.ring-offset` | → `space.1` | inferred |

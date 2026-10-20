@@ -19,7 +19,7 @@ import { chromium } from 'playwright';
 // GALLERY_ROOT points the server at another package root, e.g. an unpacked source distribution.
 const root = path.resolve(process.env.GALLERY_ROOT ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const deployed = ['css', 'assets', 'examples/website'];
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json', '.js': 'text/javascript; charset=utf-8' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json', '.js': 'text/javascript; charset=utf-8' };
 
 const server = http.createServer(async (req, res) => {
   const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '');
@@ -41,9 +41,9 @@ if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH
 if (process.getuid?.() === 0) launch.args = ['--no-sandbox'];       // containers run as root
 const browser = await chromium.launch(launch);
 
-// The brand stylesheet imports its three typefaces from Google Fonts. That is a known external dependency: the test blocks
-// it (so the run is hermetic and the page must work with its fallback fonts) and fails on ANY other external host.
-const knownExternalHosts = new Set(['fonts.googleapis.com', 'fonts.gstatic.com']);
+// The brand typefaces are self-hosted (assets/fonts, decision B2). Nothing may leave the origin: every external request is
+// aborted, so the run is hermetic, and the test fails if the page tried to make even one.
+const families = ['Fraunces', 'Figtree', 'JetBrains Mono'];
 
 const problems = [];
 let checks = 0;
@@ -53,7 +53,7 @@ try {
   const page = await browser.newPage();
   const requests = [], failed = [], errors = [], external = [];
   await page.route((url) => url.origin !== origin, (route) => { external.push(new URL(route.request().url()).hostname); return route.abort(); });
-  page.on('response', (r) => { if (!r.url().endsWith('/favicon.ico')) requests.push({ url: r.url(), status: r.status() }); });
+  page.on('response', (r) => { if (!r.url().endsWith('/favicon.ico')) requests.push({ url: r.url(), status: r.status(), type: r.headers()['content-type'] }); });
   page.on('requestfailed', (r) => { if (new URL(r.url()).origin === origin) failed.push(`${r.url()} (${r.failure()?.errorText})`); });
   page.on('pageerror', (e) => errors.push(String(e)));
   // Failed network loads are asserted above from the response/requestfailed lists; the console copy of them is noise.
@@ -71,8 +71,13 @@ try {
     assert.deepEqual(requests.filter((r) => r.status >= 400), []);
     assert.deepEqual(failed, []);
   });
-  check('the only external hosts the page reaches for are the known font hosts', () => {
-    assert.deepEqual([...new Set(external)].filter((h) => !knownExternalHosts.has(h)), []);
+  check('the page makes no third-party request at all', () => {
+    assert.deepEqual([...new Set(external)], []);
+  });
+  check('the self-hosted font files were requested, served as font/woff2, and every one succeeded', () => {
+    const fontRequests = requests.filter((r) => r.url.endsWith('.woff2'));
+    assert.ok(fontRequests.length >= families.length, `only ${fontRequests.length} font file(s) requested`);
+    assert.deepEqual(fontRequests.filter((r) => r.status !== 200 || r.type !== 'font/woff2'), []);
   });
   check('no script or console errors', () => { assert.deepEqual(errors, []); });
 
@@ -80,6 +85,17 @@ try {
   check('every image decoded, including the brand mark', () => {
     assert.ok(images.some((i) => i.src?.endsWith('rasika-mark.png')), 'no brand mark image');
     assert.deepEqual(images.filter((i) => !i.ok), []);
+  });
+
+  const faces = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].map((f) => ({ family: f.family.replace(/["']/g, ''), weight: f.weight, status: f.status }));
+  });
+  check('each of the three brand families has a face that loaded (not merely declared), so no fallback font is standing in', () => {
+    assert.deepEqual(families.filter((fam) => !faces.some((f) => f.family === fam && f.status === 'loaded')), []);
+  });
+  check('every declared face is either loaded or unused (never errored)', () => {
+    assert.deepEqual(faces.filter((f) => f.status === 'error'), []);
   });
 
   const state = () => page.evaluate(() => ({

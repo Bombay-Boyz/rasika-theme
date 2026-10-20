@@ -14,8 +14,12 @@ module Rasika.Core.Meaning (Meaning (..), Ground (..), meaning, groundSwatch) wh
 
 import Rasika.Core.Brand (Swatch (..))
 
+-- | 'Border' is the DECORATIVE hairline (separators, the resting edge of a labelled button or a panel): WCAG 1.4.11
+-- exempts it, so it is not contrast-audited and no component may rely on it to be identified. 'Boundary' is the edge of
+-- a control whose boundary IS its identity (an input, a select, a checkbox, a radio): audited at 3:1 on every backdrop.
+-- Which components need which is 'Rasika.Core.Component.essentialBoundary'; a test keeps the two apart.
 data Meaning
-  = Foreground | Subtle | Border
+  = Foreground | Subtle | Border | Boundary
   | Action | Focus | Current | Success | Warning | Error | Info | Link | Hole
   | OnAction | OnCurrent
   | Type | Constructor | Function | Keyword | Literal | Number | Pragma | Operator | Comment
@@ -23,7 +27,7 @@ data Meaning
 
 meaning :: Meaning -> Swatch
 meaning = \case
-  Foreground -> Text;  Subtle -> Muted;  Border -> Line
+  Foreground -> Text;  Subtle -> Muted;  Border -> Line;  Boundary -> LineStrong
   Action -> Violet;    Focus -> Violet
   OnAction -> OnViolet; OnCurrent -> OnSaffron
   Current -> Saffron; Warning -> SaffronInk; Keyword -> SaffronInk

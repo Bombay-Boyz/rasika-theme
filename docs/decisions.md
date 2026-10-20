@@ -41,17 +41,31 @@ the HTML tier directly; dark syntax colours therefore changed, and `Sampled` pro
 | Underline colour | not modelled | every brand underline takes its text colour |
 | Session | OSC 10/11/12/4 and resets | makes the whole terminal on-brand, including programs that only know "red" |
 
-## Brand decisions (resolved: the guide wins)
+## Brand decisions (resolved: hybrid palette)
 
-1. **Light-theme accents follow the guide exactly.** Keyword/warning `#A85F00` (4.11:1 on Raised), string/success
-   `#2A7D52` (4.25) and red `#C93A45` (4.23) stay as the guide specifies; the 8 resulting text pairs on the light
-   Raised plane and selection wash are pinned as waivers (`Rasika.Core.Contrast.waivers`). Alternatives considered
-   and *not* adopted: `#915E08`, `#29774E`, `#C33640` (architecture doc §7). Adopting any is a one-line change in
-   `Brand.hs` plus deleting its waiver entry; the tests say if you miss one.
-2. **"You are here" marks are raw saffron in both themes**, as the guide paints its caret (`.caret`), active-tab
-   marker (`.tab.on`) and rail marker (`.rail .b.on`). `semantic.current`, `editor.cursor` and
-   `editor.active-tab-marker` therefore resolve to `#F4B03E` in light too. That is 1.5–1.9:1 against light
-   surfaces, below WCAG 1.4.11's 3:1 for non-text marks; four more pinned waivers. Position is also carried by the
-   current-line plane, the tab's raised surface and its text colour. Alternative not adopted: `#B7770A` (3.12:1).
-   Saffron TEXT (keywords, warnings, REPL prompt, active line number) keeps the guide's `--saffron-text`.
-3. **Comments are below AA by design** (3.1–4.2:1) and held to a 3:1 "quiet" floor.
+1. **Text colours meet AA on every backdrop; the guide's value is kept wherever it already did.** Each departure is the
+   smallest move from the guide's value (towards black for accents, towards body text for comments) that reaches at
+   least 4.55:1 on every ground, the selection wash and `OnFill`. Light: saffron ink `#9C5800` (guide `#A85F00`),
+   cardamom ink and string `#28764D` (`#2A7D52`), chili `#BE3741` (`#C93A45`), comment `#6E6483` (`#8A7FA0`). Dark:
+   comment `#9388A7` (`#7F7396`). The guide's values are recorded in `Brand.departures`, shown in the generated
+   swatch provenance, and the tests accept no other difference. The previously recorded alternative `#C33640` for
+   chili measured only 4.43:1 worst-case, so a computed value is used.
+2. **"You are here" marks stay raw saffron in both themes** (the guide's caret, active tab and rail marker). On light
+   surfaces that is 1.5-1.9:1, below WCAG 1.4.11's 3:1 for non-text marks: a named waiver
+   (`Rasika.Core.Contrast.waivers`, four pairs). Position is also carried by the current-line plane, the tab's raised
+   surface and its text colour.
+3. **Comments are text like any other** (AA, no quiet tier). Consequence: a comment is now nearly the same tone as
+   muted text (light `#6E6483` vs `#6B5F82`; dark `#9388A7` vs `#9C90B3`), so ANSI slots 7 and 8 are close. Comments
+   are still distinguished by italics.
+4. **Essential vs decorative borders.** `Border` is a decorative hairline (exempt from WCAG 1.4.11). `Boundary`
+   (`LineStrong`, at least 3:1 on every ground) draws the edge of input, select, checkbox and radio, where the edge is
+   what identifies the control (`Component.essentialBoundary`). Disabled components return to the hairline.
+
+## Other decisions
+
+- **Terminal control characters.** `mkCell` stays strict (rejects control characters); `controlGlyph` maps a character
+  to its Unicode control picture (`U+2400`..., `U+2421` for DEL, U+FFFD for C1) for callers that must display one.
+- **Fonts are self-hosted** (`assets/fonts`, OFL-1.1, checksummed, with provenance and an update procedure in its
+  README). The generated CSS makes no third-party request; the gallery smoke test fails on any external request.
+- **Compiler baseline.** Required CI jobs pin GHC 9.4.7 and cabal 3.12.1.0. A GHC 9.14 job is a non-blocking canary
+  (bounds solve, then a build with `--allow-newer`); a failure there is information, not a gate.

@@ -5,6 +5,7 @@
   --rasika-color-surface: #1F1829;
   --rasika-color-raised: #2A2138;
   --rasika-color-line: #3A2F4D;
+  --rasika-color-line-strong: #786E87;
   --rasika-color-text: #EDE7F5;
   --rasika-color-muted: #9C90B3;
   --rasika-color-violet: #9B7BE0;
@@ -22,11 +23,12 @@
   --rasika-color-syn-string: #86CBA2;
   --rasika-color-syn-number: #EE8FB5;
   --rasika-color-syn-operator: #BDB1D6;
-  --rasika-color-syn-comment: #7F7396;
+  --rasika-color-syn-comment: #9388A7;
   --rasika-color-bg: var(--rasika-color-ink);
   --rasika-semantic-foreground: var(--rasika-color-text);
   --rasika-semantic-subtle: var(--rasika-color-muted);
   --rasika-semantic-border: var(--rasika-color-line);
+  --rasika-semantic-boundary: var(--rasika-color-line-strong);
   --rasika-semantic-action: var(--rasika-color-violet);
   --rasika-semantic-focus: var(--rasika-color-violet);
   --rasika-semantic-current: var(--rasika-color-saffron);
@@ -52,7 +54,7 @@
   --rasika-semantic-raised: var(--rasika-color-raised);
   --rasika-editor-selection: #2B213C;
   --rasika-editor-current-line: #2A2138;
-  --rasika-editor-line-number: #7F7396;
+  --rasika-editor-line-number: #9388A7;
   --rasika-editor-active-line-number: #F4B03E;
   --rasika-editor-cursor: #F4B03E;
   --rasika-editor-active-tab-marker: #F4B03E;
@@ -74,7 +76,7 @@
   --rasika-ansi-magenta: #9B7BE0;
   --rasika-ansi-cyan: #76BBC1;
   --rasika-ansi-white: #9C90B3;
-  --rasika-ansi-bright-black: #7F7396;
+  --rasika-ansi-bright-black: #9388A7;
   --rasika-ansi-bright-red: #EF8590;
   --rasika-ansi-bright-green: #98CDB1;
   --rasika-ansi-bright-yellow: #F2BE6C;
@@ -83,4 +85,5 @@
   --rasika-ansi-bright-cyan: #94C6CE;
   --rasika-ansi-bright-white: #EDE7F5;
   --rasika-border-colour: var(--rasika-semantic-border);
+  --rasika-border-colour-strong: var(--rasika-semantic-boundary);
 }

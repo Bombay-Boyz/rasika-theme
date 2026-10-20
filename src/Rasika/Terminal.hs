@@ -88,7 +88,7 @@ planeColour c rgb = case depth c of
 -- | One distinct ANSI slot per meaning-bearing swatch; the terminal's own foreground for text and planes.
 ansiColour :: Swatch -> Colour
 ansiColour = \case
-  Muted -> Ansi 8; Line -> Ansi 8; SynComment -> Ansi 8
+  Muted -> Ansi 8; Line -> Ansi 8; LineStrong -> Ansi 8; SynComment -> Ansi 8
   Violet -> Ansi 5; SynType -> Ansi 5; Lotus -> Ansi 13; SynNumber -> Ansi 13
   Indigo -> Ansi 4; SynFunction -> Ansi 4; Chili -> Ansi 1
   Saffron -> Ansi 3; SaffronInk -> Ansi 3; Cardamom -> Ansi 2; CardamomInk -> Ansi 2; SynString -> Ansi 2

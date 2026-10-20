@@ -10,6 +10,11 @@
       "$provenance": "specified",
       "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers)."
     },
+    "boundary": {
+      "$value": "{color.line-strong}",
+      "$provenance": "inferred",
+      "$description": "Decision C2: the audited edge of a control that the edge identifies; Border stays the decorative hairline."
+    },
     "canvas": {
       "$value": "{color.ink}",
       "$provenance": "specified",

@@ -9,7 +9,7 @@ import Data.ByteString (ByteString)
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Char8 as BC
 import Data.Char (chr, generalCategory, GeneralCategory (Surrogate), isControl, isHexDigit)
-import Data.List (isPrefixOf, isSuffixOf, stripPrefix, tails)
+import Data.List (isPrefixOf, isSuffixOf, nub, stripPrefix, tails)
 import Data.Maybe (isJust, isNothing)
 import Numeric (readHex)
 import System.Directory (doesFileExist)
@@ -22,7 +22,8 @@ import Rasika.Core.Mark (asset)
 import Rasika.Core.Token (Entry (..), Name (..), Provenance (..), Val (..))
 import Rasika.Terminal (detect, leave)
 import Rasika.Terminal.Attr
-import Rasika.Terminal.Frame (mkCell, cluster, cwidth, mkFrame)
+import Rasika.Terminal.Diff (Op (..), encode)
+import Rasika.Terminal.Frame (cluster, controlGlyph, cwidth, mkCell, mkFrame)
 import Rasika.Terminal.Input
 import Rasika.Terminal.Present (initialPresenter, present)
 import Rasika.Terminal.Scheme (parseBackgroundReply)
@@ -58,6 +59,22 @@ cellSafety = describe "terminal cells carry text, never instructions (RT-01)" $ 
   it "accepted iff non-empty and free of control characters (property)" $
     forAll (listOf (frequency [(1, elements controls), (6, choose ('\32', '\126')), (2, choose ('\160', '\2000'))])) $ \s ->
       isJust (mkCell s 1 plain) === (not (null s) && not (any isControl s))
+
+  describe "controlGlyph: the visible stand-in a caller uses instead of a control (decision A2)" $ do
+    it "maps every control to a glyph that is not a control, which mkCell then accepts" $
+      [c | c <- controls, isControl (controlGlyph c) || isNothing (mkCell [controlGlyph c] 1 plain)] `shouldBe` []
+    it "uses the control pictures for C0 and DEL, and U+FFFD for C1" $ do
+      map controlGlyph "\0\t\n\ESC\US\DEL" `shouldBe` "\x2400\x2409\x240A\x241B\x241F\x2421"
+      map controlGlyph ['\x80', '\x85', '\x9B', '\x9F'] `shouldBe` replicate 4 '\xFFFD'
+    it "keeps C0 and DEL distinguishable from each other (33 distinct glyphs)" $
+      length (nub (map controlGlyph (['\0' .. '\x1f'] ++ ['\x7f']))) `shouldBe` 33
+    it "leaves every other character alone (property)" $
+      forAll (arbitrary `suchThat` (not . isControl)) $ \c -> controlGlyph c === c
+    it "end to end: a hostile string, mapped and encoded, puts no escape or control byte on the wire (property)" $
+      forAll (listOf (frequency [(3, elements controls), (3, choose ('a', 'z')), (1, arbitrary)])) $ \s ->
+        let cells = [c | ch <- s, Just c <- [mkCell [controlGlyph ch] 1 plain]]
+            wire = fst (encode plain [Put cells])
+        in length cells === length s .&&. counterexample wire (not (any isControl wire))
 
 -- ---------------------------------------------------------------- RT-03
 -- | The last synchronized-output toggle in a stream: @Just True@ = begun (2026h), @Just False@ = ended (2026l).

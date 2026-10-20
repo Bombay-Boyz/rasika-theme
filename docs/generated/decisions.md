@@ -4,7 +4,14 @@ Everything below is OUR decision, not the PDF's.
 
 | Decision | Value | Status | Reason |
 | --- | --- | --- | --- |
+| `color.line-strong` | dark `#786E87` / light `#887E97` | inferred — adjustable | Decision C2: the edge of a control whose boundary identifies it (input, select, checkbox, radio); 3:1 on every backdrop. Line stays the decorative hairline. |
+| `color.chili` | dark `#F0646E` / light `#BE3741` | inferred — adjustable | PDF pp.3-4 colour table. Decision D3: Light adjusted to AA; the guide's value is #C93A45. |
+| `color.saffron-ink` | dark `#F4B03E` / light `#9C5800` | inferred — adjustable | Brand guide HTML --saffron-text. Table saffron is 1.75:1 as light-theme text; dark = saffron. Decision D3: Light adjusted to AA; the guide's value is #A85F00. |
+| `color.cardamom-ink` | dark `#7CC49A` / light `#28764D` | inferred — adjustable | Brand guide HTML light string colour. Table cardamom is 3.97:1 as light-theme text; dark = cardamom. Decision D3: Light adjusted to AA; the guide's value is #2A7D52. |
+| `color.syn-string` | dark `#86CBA2` / light `#28764D` | inferred — adjustable | Brand guide HTML --s-*: the tuned syntax tier. Decision D3: Light adjusted to AA; the guide's value is #2A7D52. |
+| `color.syn-comment` | dark `#9388A7` / light `#6E6483` | inferred — adjustable | Brand guide HTML --s-*: the tuned syntax tier. Decision D3: Dark adjusted to AA; the guide's value is #7F7396. Decision D3: Light adjusted to AA; the guide's value is #8A7FA0. |
 | `color.bg` | → `color.ink` | inferred — adjustable | Alias of ink: the task's CSS API names the editor background 'bg'. |
+| `semantic.boundary` | → `color.line-strong` | inferred — adjustable | Decision C2: the audited edge of a control that the edge identifies; Border stays the decorative hairline. |
 | `syntax.type-variable.colour` | → `semantic.type` | inferred — adjustable |  |
 | `syntax.type-variable.slant` | `italic` | inferred — adjustable |  |
 | `syntax.type-variable.line` | `no-line` | inferred — adjustable |  |
@@ -48,33 +55,33 @@ Everything below is OUR decision, not the PDF's.
 | `syntax.error.slant` | `upright` | inferred — adjustable |  |
 | `syntax.error.line` | `wavy` | inferred — adjustable |  |
 | `editor.selection` | dark `#2B213C` / light `#EDE7F7` | inferred — adjustable |  |
-| `editor.active-line-number` | dark `#F4B03E` / light `#A85F00` | inferred — adjustable |  |
+| `editor.active-line-number` | dark `#F4B03E` / light `#9C5800` | inferred — adjustable |  |
 | `editor.cursor` | dark `#F4B03E` / light `#F4B03E` | inferred — adjustable |  |
 | `editor.active-tab-marker` | dark `#F4B03E` / light `#F4B03E` | inferred — adjustable |  |
-| `editor.diff-added` | dark `#7CC49A` / light `#2A7D52` | inferred — adjustable |  |
-| `editor.diff-removed` | dark `#F0646E` / light `#C93A45` | inferred — adjustable |  |
+| `editor.diff-added` | dark `#7CC49A` / light `#28764D` | inferred — adjustable |  |
+| `editor.diff-removed` | dark `#F0646E` / light `#BE3741` | inferred — adjustable |  |
 | `editor.diff-changed` | dark `#6FB1E8` / light `#2563B0` | inferred — adjustable |  |
-| `editor.status-passed` | dark `#7CC49A` / light `#2A7D52` | inferred — adjustable |  |
+| `editor.status-passed` | dark `#7CC49A` / light `#28764D` | inferred — adjustable |  |
 | `editor.status-building` | dark `#6FB1E8` / light `#2563B0` | inferred — adjustable |  |
-| `editor.status-hole` | dark `#F0646E` / light `#C93A45` | inferred — adjustable |  |
-| `editor.status-failed` | dark `#F0646E` / light `#C93A45` | inferred — adjustable |  |
+| `editor.status-hole` | dark `#F0646E` / light `#BE3741` | inferred — adjustable |  |
+| `editor.status-failed` | dark `#F0646E` / light `#BE3741` | inferred — adjustable |  |
 | `editor.ghci-output` | dark `#9C90B3` / light `#6B5F82` | inferred — adjustable |  |
-| `editor.ghci-error` | dark `#F0646E` / light `#C93A45` | inferred — adjustable |  |
+| `editor.ghci-error` | dark `#F0646E` / light `#BE3741` | inferred — adjustable |  |
 | `ansi.black` | dark `#2A2138` / light `#EFE9F7` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
-| `ansi.red` | dark `#F0646E` / light `#C93A45` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
-| `ansi.green` | dark `#7CC49A` / light `#2A7D52` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
-| `ansi.yellow` | dark `#F4B03E` / light `#A85F00` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.red` | dark `#F0646E` / light `#BE3741` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.green` | dark `#7CC49A` / light `#28764D` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.yellow` | dark `#F4B03E` / light `#9C5800` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
 | `ansi.blue` | dark `#6FB1E8` / light `#2563B0` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
 | `ansi.magenta` | dark `#9B7BE0` / light `#6A44B8` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
-| `ansi.cyan` | dark `#76BBC1` / light `#287081` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.cyan` | dark `#76BBC1` / light `#276D7F` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
 | `ansi.white` | dark `#9C90B3` / light `#6B5F82` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
-| `ansi.bright-black` | dark `#7F7396` / light `#8A7FA0` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
-| `ansi.bright-red` | dark `#EF8590` / light `#A03241` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
-| `ansi.bright-green` | dark `#98CDB1` / light `#28644A` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
-| `ansi.bright-yellow` | dark `#F2BE6C` / light `#874E0D` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-black` | dark `#9388A7` / light `#6E6483` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-red` | dark `#EF8590` / light `#97303E` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-green` | dark `#98CDB1` / light `#275F47` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-yellow` | dark `#F2BE6C` / light `#7E490D` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
 | `ansi.bright-blue` | dark `#8FBFEB` / light `#255191` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
 | `ansi.bright-magenta` | dark `#B096E5` / light `#583A97` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
-| `ansi.bright-cyan` | dark `#94C6CE` / light `#275B6E` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `ansi.bright-cyan` | dark `#94C6CE` / light `#26586C` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
 | `ansi.bright-white` | dark `#EDE7F5` / light `#231A33` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
 | `type.label.family` | → `type.family.figtree` | inferred — adjustable | Derived conservatively from the PDF scale. |
 | `type.label.weight` | 500 | inferred — adjustable | Derived conservatively from the PDF scale. |
@@ -86,6 +93,7 @@ Everything below is OUR decision, not the PDF's.
 | `type.caption.leading` | 1.50 | inferred — adjustable | Derived conservatively from the PDF scale. |
 | `radius.flush` | 0px | inferred — adjustable | PDF p.9: 6 / 12 / 16; HTML guide: pill 999; others inferred. |
 | `radius.small` | 4px | inferred — adjustable | PDF p.9: 6 / 12 / 16; HTML guide: pill 999; others inferred. |
+| `border.colour-strong` | → `semantic.boundary` | inferred — adjustable | Decision C2: the edge of inputs, selects, checkboxes and radios, 3:1 on every backdrop. |
 | `focus.ring-width` | 2px | inferred — adjustable | A ring thicker than the 1px hairline, for WCAG 2.4.11. |
 | `focus.ring-offset` | → `space.1` | inferred — adjustable | One grid step. |
 | `motion.fast` | 100ms | inferred — adjustable | Calm: short, no bounce. The PDF sets no durations. |

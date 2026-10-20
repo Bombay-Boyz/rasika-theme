@@ -15,6 +15,7 @@ import Rasika.Terminal
 import Rasika.Terminal.Scheme
 import Emulator (emulate, toySegment)
 import Gen (genCells, genFrame, genPair)
+import FontSpec (fontSpec)
 import HardeningSpec (hardeningSpec)
 import InputSpec (inputSpec)
 import SessionSpec (sessionSpec)
@@ -84,6 +85,15 @@ htmlTable =
   , (SynType, "#B39BEF", "#6A44B8"), (SynFunction, "#7DB7EE", "#1F5FAE"), (SynString, "#86CBA2", "#2A7D52")
   , (SynNumber, "#EE8FB5", "#B3306B"), (SynOperator, "#BDB1D6", "#5A4C73"), (SynComment, "#7F7396", "#8A7FA0") ]
 
+-- | The guide's own values where this system departs from them (decision D3), transcribed independently of Brand.hs.
+guideDepartures :: [(Swatch, Mode, String)]
+guideDepartures =
+  [ (SaffronInk, Light, "#A85F00"), (CardamomInk, Light, "#2A7D52"), (SynString, Light, "#2A7D52")
+  , (Chili, Light, "#C93A45"), (SynComment, Dark, "#7F7396"), (SynComment, Light, "#8A7FA0") ]
+
+departed :: [(Swatch, Mode)]
+departed = [(s, m) | (s, m, _) <- guideDepartures]
+
 hsFiles :: FilePath -> IO [FilePath]
 hsFiles d = do
   ok <- doesDirectoryExist d
@@ -117,10 +127,10 @@ main = setLocaleEncoding utf8 >> hspec suite
 suite :: SpecWith ()
 suite = do
   describe "brand fidelity (PDF pp.3-4)" $ do
-    it "every table colour is exact in both modes" $
-      [(s, swatch Dark s, swatch Light s) | (s, _, _) <- pdfTable] `shouldBe` [(s, hx d, hx l) | (s, d, l) <- pdfTable]
-    it "the HTML guide's tuned tier (saffron-text, on-*, --s-*) is exact in both modes" $
-      [(s', swatch Dark s', swatch Light s') | (s', _, _) <- htmlTable] `shouldBe` [(s', hx d, hx l) | (s', d, l) <- htmlTable]
+    it "every table colour is exact in both modes, except the recorded departures (decision D3)" $
+      [(s, m) | (s, d, l) <- pdfTable, (m, g) <- [(Dark, d), (Light, l)], swatch m s /= hx g, (s, m) `notElem` departed] `shouldBe` []
+    it "the HTML guide's tuned tier (saffron-text, on-*, --s-*) is exact in both modes, except the recorded departures" $
+      [(s, m) | (s, d, l) <- htmlTable, (m, g) <- [(Dark, d), (Light, l)], swatch m s /= hx g, (s, m) `notElem` departed] `shouldBe` []
     it "saffron is the same in both themes" $ swatch Dark Saffron `shouldBe` swatch Light Saffron
     it "legibility tiers equal the table colour in dark" $ do
       swatch Dark SaffronInk `shouldBe` swatch Dark Saffron
@@ -228,20 +238,56 @@ suite = do
       [(m, g) | m <- everything, g <- everything, contrast (swatch m Text) (swatch m (groundSwatch g)) < 4.5] `shouldBe` []
     it "the only AA failures are the documented waivers, exactly" $ sort failures `shouldBe` sort waivers
     it "dark theme has zero failures" $ [f | f@(m, _, _) <- failures, m == Dark] `shouldBe` []
-    it "no brand colour was altered to pass: every waived pair is genuinely below 4.5" $
-      and [contrast (swatch m fg) (backdropRgb m bg) < 4.5 | (m, fg, bg) <- waivers] `shouldBe` True
-    it "waivers are light-only; text waivers never fall below 4:1" $ do
+    it "every waived pair genuinely misses its threshold: nothing that passes is waived" $
+      [(rMode r, rFg r, rBg r) | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers, passes r] `shouldBe` []
+    it "the single remaining exception is the raw-saffron mark in light: glyph use only, never below 1.5:1; no text is waived" $ do
       [m | (m, _, _) <- waivers, m /= Light] `shouldBe` []
-      minimum [contrast (swatch m fg) (backdropRgb m bg) | (m, fg, bg) <- waivers, fg /= Saffron] `shouldSatisfy` (>= 4.0)
-    it "waived marks are glyph uses of raw saffron; every other waiver is text; marks never fall below 1.5:1" $ do
-      [(rFg r, rUse r) | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers, (rFg r == Saffron) /= (rUse r == GlyphUse)] `shouldBe` []
+      [fg | (_, fg, _) <- waivers, fg /= Saffron] `shouldBe` []
+      [rUse r | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers, rUse r /= GlyphUse] `shouldBe` []
       minimum [contrast (swatch m Saffron) (backdropRgb m bg) | (m, Saffron, bg) <- waivers] `shouldSatisfy` (>= 1.5)
-    it "the guide's comment colour is quiet, not AA: it keeps a 3:1 floor on every backdrop in both modes" $
-      [(rMode r, rBg r, rRatio r) | r <- audit, rUse r == QuietUse, rRatio r < 3] `shouldBe` []
+    it "comments are text like any other: AA (4.5:1) on every backdrop in both modes, and there is no quieter tier" $ do
+      usageOf Mn.Comment `shouldBe` TextUse
+      [(rMode r, rBg r, rRatio r) | r <- audit, rFg r == SynComment, rRatio r < 4.5] `shouldBe` []
     it "on-violet text meets AA on a violet fill, on-saffron on a saffron fill" $
       [(rMode r, rFg r) | r <- audit, not (passes r), OnFill _ <- [rBg r]] `shouldBe` []
     it "text meets AA on the selection wash in dark" $
       [rFg r | r <- audit, rMode r == Dark, rBg r == OnSelection, rUse r == TextUse, not (passes r)] `shouldBe` []
+
+  describe "departures from the guide (decision D3)" $ do
+    it "the set of departures is closed and pinned: exactly these six, each recording the guide's own value" $ do
+      sort [(s, m, g) | (s, m, Rgb r gg b) <- departures, let g = (r, gg, b)] `shouldBe` sort [(s, m, (r, gg, b)) | (s, m, h) <- guideDepartures, let Rgb r gg b = hx h]
+    it "each departure was needed: the guide's value misses on some backdrop it is used on, and ours passes on every one" $
+      [ (s, m) | (s, m, g) <- departures
+      , let rows = [r | r <- audit, rMode r == m, rFg r == s]
+      , null rows || not (any (\r -> contrast g (backdropRgb m (rBg r)) < required (rUse r)) rows) || not (all passes rows) ] `shouldBe` []
+    it "each departure is a small move (no channel by more than 0x20), so hue and character are kept" $
+      [ (s, m) | (s, m, Rgb a b c) <- departures, let Rgb x y z = swatch m s
+      , maximum [abs (fromIntegral a - fromIntegral x), abs (fromIntegral b - fromIntegral y), abs (fromIntegral c - fromIntegral z)] > (0x20 :: Int) ] `shouldBe` []
+    it "light saffron, cardamom, string and red text reach 4.5:1 on every backdrop, as does the comment in both modes" $
+      [(rMode r, rFg r, rBg r) | r <- audit, rFg r `elem` [SaffronInk, CardamomInk, SynString, Chili, SynComment], rRatio r < 4.5] `shouldBe` []
+
+  describe "essential boundaries (decision C2)" $ do
+    it "the classification is exactly input, select, checkbox and radio" $
+      [c | c <- everything, essentialBoundary c] `shouldBe` [Input, Select, Checkbox, Radio]
+    it "an essential component never falls back to the decorative hairline, except when Disabled (inactive components are exempt)" $
+      [(c, s) | c <- everything, essentialBoundary c, s <- everything, s /= Disabled, edge (visual c s) == Mn.Border] `shouldBe` []
+    it "every other component rests on the hairline or an action edge, never on the strong boundary" $
+      [c | c <- everything, not (essentialBoundary c), edge (visual c Normal) `notElem` [Mn.Border, Mn.Action]] `shouldBe` []
+    it "the boundary is audited as a glyph on every ground and the selection wash in both modes, and passes everywhere" $ do
+      let rows = [r | r <- audit, rFg r == LineStrong]
+      sort [(rMode r, rBg r) | r <- rows] `shouldBe` sort [(m, bd) | m <- everything, bd <- OnSelection : map OnGround everything]
+      [(rMode r, rBg r, rRatio r) | r <- rows, not (passes r), rUse r /= GlyphUse || rRatio r < 3] `shouldBe` []
+    it "the decorative hairline is never audited, and stays the guide's colour" $ do
+      [rMode r | r <- audit, rFg r == Line] `shouldBe` []
+      [(m, swatch m Line) | m <- everything] `shouldBe` [(Dark, hx "#3A2F4D"), (Light, hx "#DDD3EC")]
+    it "the generated CSS gives exactly the essential components the boundary colour, and Disabled returns them to the hairline" $ do
+      let blockFrom key = takeWhile (/= '}') (concat (take 1 [t | t <- tails stylesheet, key `isPrefixOf` t]))
+          strong c = "border-color: var(--rasika-semantic-boundary);" `isInfixOf` blockFrom (".rk-" ++ slug c ++ " {")
+      [c | c <- everything, strong c /= essentialBoundary c] `shouldBe` []
+      "border-color: var(--rasika-semantic-border);" `isInfixOf` blockFrom ".rk-input:disabled" `shouldBe` True
+    it "in a terminal the boundary draws in its own colour: an input's edge differs from a button's" $ do
+      let r = resolve (Caps TrueColour True True) dark
+      (border (look r Input Normal), border (look r Button Normal)) `shouldBe` (Direct (swatch Dark LineStrong), Direct (swatch Dark Line))
 
   describe "terminal capabilities (a pure function of the environment)" $ do
     it "NO_COLOR (non-empty) and TERM=dumb mean no colour; an empty NO_COLOR does not" $ do
@@ -426,6 +472,7 @@ suite = do
   inputSpec
   sessionSpec
   hardeningSpec
+  fontSpec
 
   describe "xterm-256 matching" $ do
     it "nearestXterm is exact on cube corners" $ (nearestXterm (Rgb 0 0 0), nearestXterm (Rgb 255 255 255)) `shouldBe` (16, 231)

@@ -5,6 +5,11 @@
       "$provenance": "specified",
       "$description": "PDF p.9: Line."
     },
+    "colour-strong": {
+      "$value": "{semantic.boundary}",
+      "$provenance": "inferred",
+      "$description": "Decision C2: the edge of inputs, selects, checkboxes and radios, 3:1 on every backdrop."
+    },
     "width": {
       "$value": "1px",
       "$provenance": "specified",
