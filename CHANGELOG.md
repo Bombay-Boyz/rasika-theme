@@ -5,6 +5,8 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 
 ## Unreleased
 
+- `Rasika.Core.Mark.installedAsset :: IO FilePath` resolves the brand mark through Cabal `data-files` and `getDataFileName`, so a
+  program can read it after installation and from any working directory. `asset` stays the canon's source-tree name.
 - **Contrast (decision D3).** Light saffron ink, cardamom ink, string, chili and both comment colours move to the
   smallest values that reach AA on every backdrop (`Brand.departures` records the guide's values). Comments have no
   quiet tier any more (`QuietUse` removed). Only the four raw-saffron "you are here" pairs remain waived.

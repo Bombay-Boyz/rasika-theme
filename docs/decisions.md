@@ -63,6 +63,8 @@ the HTML tier directly; dark syntax colours therefore changed, and `Sampled` pro
 
 ## Other decisions
 
+- **Installed assets.** `Mark.asset` is the canon's source-tree name (it appears in the tokens and CSS); `Mark.installedAsset`
+  is the run-time lookup through Cabal `data-files`, tested from another working directory.
 - **Terminal control characters.** `mkCell` stays strict (rejects control characters); `controlGlyph` maps a character
   to its Unicode control picture (`U+2400`..., `U+2421` for DEL, U+FFFD for C1) for callers that must display one.
 - **Fonts are self-hosted** (`assets/fonts`, OFL-1.1, checksummed, with provenance and an update procedure in its

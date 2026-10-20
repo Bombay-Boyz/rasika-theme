@@ -18,6 +18,8 @@ category:           Text, Graphics, Development
 build-type:         Simple
 tested-with:        GHC ==9.4.7
 extra-doc-files:    README.md CHANGELOG.md
+-- Resolved at run time by Rasika.Core.Mark.installedAsset (Paths_rasika_theme.getDataFileName).
+data-files:         assets/mark/rasika-mark.png
 extra-source-files:
   tokens/*.json
   themes/*.json
@@ -57,6 +59,8 @@ library
   import:           warnings
   hs-source-dirs:   src
   build-depends:    base >=4.17 && <5, array >=0.5 && <0.6, bytestring >=0.11 && <0.13, containers >=0.6 && <0.8
+  autogen-modules:  Paths_rasika_theme
+  other-modules:    Paths_rasika_theme
   exposed-modules:
     Rasika
     Rasika.Core.Colour

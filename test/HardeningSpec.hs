@@ -12,13 +12,13 @@ import Data.Char (chr, generalCategory, GeneralCategory (Surrogate), isControl, 
 import Data.List (isPrefixOf, isSuffixOf, nub, stripPrefix, tails)
 import Data.Maybe (isJust, isNothing)
 import Numeric (readHex)
-import System.Directory (doesFileExist)
-import System.FilePath (takeDirectory, (</>))
+import System.Directory (doesFileExist, withCurrentDirectory)
+import System.FilePath (isAbsolute, takeDirectory, (</>))
 import Test.Hspec
 import Test.QuickCheck
 import Rasika.Adapter.Json (domainFiles)
 import Rasika.Core.Colour (Rgb (..))
-import Rasika.Core.Mark (asset)
+import Rasika.Core.Mark (asset, installedAsset)
 import Rasika.Core.Token (Entry (..), Name (..), Provenance (..), Val (..))
 import Rasika.Terminal (detect, leave)
 import Rasika.Terminal.Attr
@@ -249,6 +249,12 @@ localAssets = describe "everything the gallery loads from disk is in the package
     concat ms `shouldBe` []
   it "the mark asset path names a file that ships in the package" $
     doesFileExist asset `shouldReturn` True
+  it "the installed-resource lookup finds the mark from any working directory, with the same bytes" $ do
+    p <- installedAsset
+    isAbsolute p `shouldBe` True
+    here <- BS.readFile asset
+    there <- withCurrentDirectory "/" (BS.readFile p)
+    there `shouldBe` here
   it "the page does reference the mark (so the checks above are not vacuous)" $ do
     t <- readFile "examples/website/index.template.html"
     any (asset `isSuffixOf`) (references t) `shouldBe` True
