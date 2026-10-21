@@ -10,8 +10,8 @@ description:
   appearance only; applications own behaviour.
 license:            MIT
 license-file:       LICENSE
-author:             Rasika contributors
-maintainer:         Bombay-Boyz <https://github.com/Bombay-Boyz>
+author:             Bombay Boyz
+maintainer:         Bombay Boyz <https://github.com/Bombay-Boyz>
 homepage:           https://github.com/Bombay-Boyz/rasika-theme
 bug-reports:        https://github.com/Bombay-Boyz/rasika-theme/issues
 category:           Text, Graphics, Development

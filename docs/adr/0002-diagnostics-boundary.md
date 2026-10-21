@@ -57,5 +57,5 @@ caret logic that is Tadka's reason to exist).
 
 ## What would change this decision
 
-If Tadka's maintainers (you) decide ANSI-baked output is part of its contract, then expose roles through a
+If Tadka's maintainers decide ANSI-baked output is part of its contract, then expose roles through a
 second function instead and leave `Doc Ann` as is. The boundary rule (no dependency either way) still stands.

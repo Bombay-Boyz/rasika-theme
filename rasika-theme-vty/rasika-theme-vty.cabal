@@ -9,8 +9,8 @@ description:
   wrap 'mkVty' / 'shutdown' with @Rasika.Terminal.enter@ / @leave@.
 license:            MIT
 license-file:       LICENSE
-author:             Rasika contributors
-maintainer:         Bombay-Boyz <https://github.com/Bombay-Boyz>
+author:             Bombay Boyz
+maintainer:         Bombay Boyz <https://github.com/Bombay-Boyz>
 homepage:           https://github.com/Bombay-Boyz/rasika-theme
 category:           Text, Graphics
 build-type:         Simple
