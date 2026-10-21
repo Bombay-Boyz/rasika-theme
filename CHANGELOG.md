@@ -5,6 +5,9 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 
 ## Unreleased
 
+- Documentation: README rewritten and shortened; `docs/decisions.md` restructured and brought in line with the code;
+  stale version tags and cross-references removed from comments.
+
 ## 0.5.0.0 - 2026-10-20
 
 Breaking: `LineStrong` and `Boundary` are new constructors, `googleQuery` and `QuietUse` are removed, and several token

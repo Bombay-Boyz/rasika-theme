@@ -2,7 +2,7 @@
 -- to the application. The 31×12 table is not stored — it is /derived/: a component has a 'Kind', a kind has a
 -- base look, and each state is a small pure edit ('inState'). Adding a state or kind updates every adapter.
 --
--- Extension discipline (0.2): 'Component' is a closed sum (this system owns the vocabulary).
+-- Extension discipline: 'Component' is a closed sum (this system owns the vocabulary).
 module Rasika.Core.Component
   ( Component (..), State (..), Kind (..), Fill (..), Visual (..), kind, radius, essentialBoundary, base, inState, visual
   ) where

@@ -1,6 +1,6 @@
 -- | The consumer-facing handle. A 'Theme' is a mode plus a density; everything else is a pure function of it.
 -- The type is abstract: there is no way to build a theme with a different saffron, a shadow, or a gradient,
--- because no such field exists. The correct path is the only path (override policy, §36).
+-- because no such field exists. The correct path is the only path.
 module Rasika.Core.Theme
   ( Theme, dark, light, themeOf, withDensity, themeMode, themeDensity, colour, raw, groundRgb, syntaxRgb, uiColour
   ) where

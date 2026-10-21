@@ -1,76 +1,66 @@
-# Implementation Decisions
+# Decisions
 
-The authoritative, machine-generated list is `docs/generated/decisions.md` (every non-"specified" `Entry`).
-Highlights, newest first.
+Where the implementation chooses, infers or departs from the brand guide, and why. The machine-generated list of every
+inferred value is `docs/generated/decisions.md`; this file holds the reasoning.
 
-## Brand sources and what they specify
+## Brand sources
 
 | Source | Specifies |
 |---|---|
-| PDF | 12-swatch table, typography scale, 4px spacing, 1px Line borders, no shadows, radii 6/12/16, icon contract, mark rules |
-| HTML guide (`brand/`) | everything above **plus** the tuned tier: `--saffron-text`, `--on-violet`, `--on-saffron`, `--s-kw/type/fn/str/num/op/com`; pill chips (999); violet status bar; wavy hole underline 4px offset; diagnostic block with 3px red left edge |
+| PDF guide | the 12 table swatches, type scale, 4px spacing, 1px borders, no shadows, radii 6/12/16, icon contract, mark rules |
+| HTML guide (`brand/`) | all of the above plus the tuned tier: `--saffron-text`, `--on-violet`, `--on-saffron`, `--s-kw/type/fn/str/num/op/com`, pill chips, violet status bar, wavy hole underline, diagnostic block |
 
-Version 0.1 used the table swatches for syntax and treated the HTML tier as a "sampled" approximation. 0.2 reads
-the HTML tier directly; dark syntax colours therefore changed, and `Sampled` provenance no longer exists.
+The tuned tier drives syntax, warnings and text on fills; the table swatches drive surfaces and marks.
 
-## Still ours (inferred, adjustable)
+## Palette and accessibility
+
+1. **Text meets AA on every backdrop.** Where the guide's value already did, it is kept. Where not, the value moves by
+   the smallest step (towards black for accents, towards body text for comments) that reaches 4.55:1 on every ground,
+   the selection wash and `OnFill`. Light: saffron ink `#9C5800` (guide `#A85F00`), cardamom ink and string `#28764D`
+   (`#2A7D52`), chili `#BE3741` (`#C93A45`), comment `#6E6483` (`#8A7FA0`). Dark: comment `#9388A7` (`#7F7396`).
+   `Brand.departures` records the guide's values, the generated provenance shows them, and the tests accept no other
+   difference. The earlier candidate `#C33640` for chili measured 4.43:1, so a computed value is used.
+2. **"You are here" marks stay raw saffron in both themes** (cursor, active-tab marker, rail marker, as the guide
+   paints them). On light surfaces that is 1.5-1.9:1, below WCAG 1.4.11's 3:1: four named waivers
+   (`Contrast.waivers`). The current-line plane, the tab's raised surface and its text colour also carry position.
+3. **Comments are ordinary text**: AA, no quieter tier. They are now close to muted text (light `#6E6483` vs `#6B5F82`,
+   dark `#9388A7` vs `#9C90B3`) and ANSI slots 7 and 8 nearly coincide; italics still set comments apart.
+4. **Essential and decorative borders.** `Border` is a decorative hairline, exempt from 1.4.11. `Boundary`
+   (`LineStrong`, at least 3:1 on every ground) is the edge of input, select, checkbox and radio, where the edge
+   identifies the control (`Component.essentialBoundary`). A disabled control returns to the hairline.
+5. **Selection wash**: violet over ink, 15% dark and 8% light, the strongest at which every text meaning keeps AA (audited).
+
+## Inferred values (the guide is silent)
 
 | Decision | Value | Reason |
 |---|---|---|
-| `radius.small`, `radius.flush` | 4px, 0 | badges and editor surfaces need two more than the guide names |
-| Focus ring | 2px, offset 4px, violet | WCAG 2.4.11; the PDF says focus is violet (the HTML page's own chrome uses saffron — treated as documentation styling) |
+| Radii `small`, `flush` | 4px, 0 | badges and editor surfaces need two more than the guide names |
+| Focus ring | 2px, offset 4px, violet | WCAG 2.4.11; the PDF says focus is violet |
 | Motion | 100/160/240ms, ease-out | the guide sets none; calm, no bounce |
-| `Label`, `Caption` roles | 14/500/1.3, 12/400/1.5 | derived from the guide's scale |
-| Wordmark tracking | −0.02em | guide says "tight" |
-| Selection wash | violet over ink, 15% dark / 8% light | strongest at which text keeps contrast, per mode (audited) |
-| Cursor, active tab, active line number | saffron-text | "you are here" in its legible tier |
-| Diff and status colours | cardamom / chili / indigo | architecture doc §5.4; colour is never the only cue |
-| ANSI-16 | semantic slots | see `Rasika.Core.Terminal` |
-| 16-colour fallback | by meaning | violet→35, indigo→34, saffron→33, cardamom→32, chili→31, lotus→95 |
-| Icon glyph geometry | authored | the guide shows icons as pictures; 16 paths drawn to its contract |
-| Mark colour | asset, `#FE8B01`-ish | the supplied artwork is orange, not `#F4B03E`; used untouched |
+| `Label`, `Caption` | 14/500/1.3, 12/400/1.5 | derived from the type scale |
+| Wordmark tracking | -0.02em | the guide says "tight" |
+| Diff and status colours | cardamom, chili, indigo | colour is never the only cue |
+| Icon geometry | 16 authored paths | the guide shows pictures, not geometry |
+| Mark colour | the asset's own orange | used unmodified; it is not `#F4B03E` |
 
-## Terminal decisions
+## Terminal
 
 | Decision | Value | Reason |
 |---|---|---|
-| Integration is library-agnostic | `Attr`/`Colour` data | an adapter per TUI library is one function; no dependency enters the core |
-| NO_COLOR | colour off, attributes kept | no-color.org is about colour; italic/underline remain the second cue |
-| Curly underline | only for known terminals; else straight | an unsupported `4:3` degrades unpredictably; a straight underline always shows |
-| Planes on 16-colour terminals | not painted | the terminal's own background is the only reliable plane at that depth |
+| Library-agnostic | `Attr` and `Colour` data | an adapter for a TUI library is one function |
+| `NO_COLOR` | colour off, attributes kept | italic and underline remain the second cue |
+| Curly underline | known terminals only | an unsupported `4:3` degrades unpredictably; a straight line always shows |
+| 16-colour planes | not painted | the terminal's own background is the only reliable plane |
+| 16-colour slots | by meaning | violet 35, indigo 34, saffron 33, cardamom 32, chili 31, lotus 95 (`Rasika.Core.Palette16`) |
 | Underline colour | not modelled | every brand underline takes its text colour |
-| Session | OSC 10/11/12/4 and resets | makes the whole terminal on-brand, including programs that only know "red" |
+| Session | OSC 10/11/12/4 in, 104/110/111/112 out | a reset to the terminal's defaults, not a restore of earlier custom colours |
+| Cells | `mkCell` rejects control characters | `controlGlyph` gives callers a safe display form (`U+2400` pictures, `U+FFFD` for C1) |
 
-## Brand decisions (resolved: hybrid palette)
+## Packaging and tooling
 
-1. **Text colours meet AA on every backdrop; the guide's value is kept wherever it already did.** Each departure is the
-   smallest move from the guide's value (towards black for accents, towards body text for comments) that reaches at
-   least 4.55:1 on every ground, the selection wash and `OnFill`. Light: saffron ink `#9C5800` (guide `#A85F00`),
-   cardamom ink and string `#28764D` (`#2A7D52`), chili `#BE3741` (`#C93A45`), comment `#6E6483` (`#8A7FA0`). Dark:
-   comment `#9388A7` (`#7F7396`). The guide's values are recorded in `Brand.departures`, shown in the generated
-   swatch provenance, and the tests accept no other difference. The previously recorded alternative `#C33640` for
-   chili measured only 4.43:1 worst-case, so a computed value is used.
-2. **"You are here" marks stay raw saffron in both themes** (the guide's caret, active tab and rail marker). On light
-   surfaces that is 1.5-1.9:1, below WCAG 1.4.11's 3:1 for non-text marks: a named waiver
-   (`Rasika.Core.Contrast.waivers`, four pairs). Position is also carried by the current-line plane, the tab's raised
-   surface and its text colour.
-3. **Comments are text like any other** (AA, no quiet tier). Consequence: a comment is now nearly the same tone as
-   muted text (light `#6E6483` vs `#6B5F82`; dark `#9388A7` vs `#9C90B3`), so ANSI slots 7 and 8 are close. Comments
-   are still distinguished by italics.
-4. **Essential vs decorative borders.** `Border` is a decorative hairline (exempt from WCAG 1.4.11). `Boundary`
-   (`LineStrong`, at least 3:1 on every ground) draws the edge of input, select, checkbox and radio, where the edge is
-   what identifies the control (`Component.essentialBoundary`). Disabled components return to the hairline.
-
-## Other decisions
-
-- **`brand/` is a reference snapshot, not shipped output.** `brand/Rasika - Brand Guidelines (open mark).html` still
-  loads Google Fonts (including Noto Serif Devanagari, which the library does not use) when opened online. It is the
-  design document the canon was derived from; it is left as authored.
-- **Installed assets.** `Mark.asset` is the canon's source-tree name (it appears in the tokens and CSS); `Mark.installedAsset`
-  is the run-time lookup through Cabal `data-files`, tested from another working directory.
-- **Terminal control characters.** `mkCell` stays strict (rejects control characters); `controlGlyph` maps a character
-  to its Unicode control picture (`U+2400`..., `U+2421` for DEL, U+FFFD for C1) for callers that must display one.
-- **Fonts are self-hosted** (`assets/fonts`, OFL-1.1, checksummed, with provenance and an update procedure in its
-  README). The generated CSS makes no third-party request; the gallery smoke test fails on any external request.
-- **Compiler baseline.** Required CI jobs pin GHC 9.4.7 and cabal 3.12.1.0. A GHC 9.14 job is a non-blocking canary
-  (bounds solve, then a build with `--allow-newer`); a failure there is information, not a gate.
+- **Fonts are self-hosted** (`assets/fonts`, OFL, checksummed; provenance and update steps in its README). The CSS makes
+  no third-party request and the gallery smoke test fails on any. The landing page does the same (`scripts/check-landing.sh`).
+- **`Mark.asset`** is the canon's source-tree name (it appears in tokens and CSS); **`Mark.installedAsset`** is the run-time
+  lookup through Cabal `data-files`.
+- **`brand/`** is the reference snapshot the canon was derived from, left as authored; its HTML loads Google Fonts online.
+- **Compiler baseline**: required CI jobs pin GHC 9.4.7 and cabal 3.12.1.0. A GHC 9.14 job is a non-blocking canary.

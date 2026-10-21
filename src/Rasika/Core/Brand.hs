@@ -18,7 +18,7 @@
 --   line toward black (accents) or toward the body-text colour (comments), that reaches at least 4.55:1 on every
 --   backdrop the audit uses, so hue is kept and the change is as small as the standard allows.
 --
--- Extension discipline (0.2): closed sum. Adding a swatch is a compile error at every site that must learn it.
+-- Extension discipline: closed sum. Adding a swatch is a compile error at every site that must learn it.
 module Rasika.Core.Brand (Mode (..), Swatch (..), swatch, departures) where
 
 import Rasika.Core.Colour (Rgb (..))

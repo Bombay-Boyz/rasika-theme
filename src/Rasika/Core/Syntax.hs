@@ -1,6 +1,6 @@
 -- | Colours follow Haskell's grammar (PDF p.5) — not a rainbow: many classes share one meaning.
 --
--- Extension discipline (0.2): closed sum. A token class the editor lexes but this type lacks cannot be themed.
+-- Extension discipline: closed sum. A token class the editor lexes but this type lacks cannot be themed.
 module Rasika.Core.Syntax (Syntax (..), syntaxStyle) where
 
 import Rasika.Core.Meaning (Meaning (..))
