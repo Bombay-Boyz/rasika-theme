@@ -63,7 +63,7 @@ fileOf :: String -> FilePath
 fileOf d = fromMaybe "brand" (lookup d table) ++ ".json"
   where
     table = [("color", "color"), ("semantic", "semantic"), ("syntax", "syntax"), ("type", "typography"), ("space", "spacing")
-            , ("radius", "shape"), ("border", "shape"), ("elevation", "shape"), ("focus", "shape"), ("icon", "icon"), ("motion", "motion"), ("editor", "editor"), ("ansi", "terminal")]
+            , ("radius", "shape"), ("border", "shape"), ("elevation", "shape"), ("focus", "shape"), ("icon", "icon"), ("motion", "motion"), ("editor", "editor"), ("ansi", "terminal"), ("degrade", "terminal")]
 
 -- | @tokens/*.json@: one file per domain, each entry carrying its provenance.
 domainFiles :: [Entry] -> [(FilePath, String)]

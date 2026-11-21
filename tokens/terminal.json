@@ -128,5 +128,129 @@
       "$provenance": "inferred",
       "$description": "Semantic ANSI slot; see Rasika.Core.Palette16."
     }
+  },
+  "degrade": {
+    "ansi16": {
+      "action": {
+        "$value": 5,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "border": {
+        "$value": 8,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "boundary": {
+        "$value": 8,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "comment": {
+        "$value": 8,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "constructor": {
+        "$value": 5,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "current": {
+        "$value": 3,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "error": {
+        "$value": 1,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "focus": {
+        "$value": 5,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "foreground": {
+        "$value": "default",
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "function": {
+        "$value": 4,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "hole": {
+        "$value": 1,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "info": {
+        "$value": 4,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "keyword": {
+        "$value": 3,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "link": {
+        "$value": 4,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "literal": {
+        "$value": 2,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "number": {
+        "$value": 13,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "on-action": {
+        "$value": 15,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "on-current": {
+        "$value": 0,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "operator": {
+        "$value": 7,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "pragma": {
+        "$value": 13,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "subtle": {
+        "$value": 8,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "success": {
+        "$value": 2,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "type": {
+        "$value": 5,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      },
+      "warning": {
+        "$value": 3,
+        "$provenance": "inferred",
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+      }
+    }
   }
 }

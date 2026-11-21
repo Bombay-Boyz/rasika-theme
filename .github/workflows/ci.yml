@@ -81,6 +81,27 @@ jobs:
       - run: npm ci && npx playwright install --with-deps chromium
         working-directory: smoke
       - run: GALLERY_ROOT="$RUNNER_TEMP/unpacked" node smoke/gallery.mjs
+  compat:
+    # Non-blocking until each version has been seen green: support for a compiler is measured before it is claimed.
+    # Promote a version to the required `build` job (or add it to `tested-with`) once it passes here.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        ghc: ['9.6', '9.8', '9.10', '9.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with: { ghc-version: '${{ matrix.ghc }}', cabal-version: '3.12.1.0' }
+      - name: Do the declared bounds solve on this compiler?
+        run: cabal build all --dry-run
+      - name: Build and test (new warnings do not fail this job)
+        run: |
+          cabal build all --ghc-options=-Wwarn
+          cabal test all --ghc-options=-Wwarn
+      - name: Generated files do not depend on the compiler
+        run: cabal run rasika-generate -- --check
   canary:
     # Non-blocking: tells us early what a newer compiler will break. Never a gate.
     runs-on: ubuntu-latest

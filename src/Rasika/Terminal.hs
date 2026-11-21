@@ -12,13 +12,15 @@
 -- > NoColour    no colour at all; italic and underline still carry comments and holes
 module Rasika.Terminal
   ( module Rasika.Terminal.Caps, module Rasika.Terminal.Attr
-  , Resolved, resolve, detectEnv, caps, baseAttr, syntaxAttr, meaningAttr, severityAttr, uiFg, uiBg, groundColour
+  , Resolved, resolve, detectEnv, detectFor, caps, baseAttr, syntaxAttr, meaningAttr, severityAttr, uiFg, uiBg, groundColour
   , Look (..), look, swatchColour, onBg, enter, leave
+  , PaletteScope (..), enterWith, leaveWith
   ) where
 
 import Data.Array (Array, listArray, (!))
 import Numeric (showHex)
 import System.Environment (getEnvironment)
+import System.IO (Handle, hIsTerminalDevice)
 import Rasika.Core.Brand (Swatch (..))
 import Rasika.Core.Colour (Rgb (..), nearestXterm)
 import Rasika.Core.Component (Component, Fill (..), State, Visual (content, fill), visual)
@@ -26,7 +28,7 @@ import qualified Rasika.Core.Component as Visual
 import Rasika.Core.Diagnostic (Appearance (..), Severity, appearance)
 import Rasika.Core.Editor (Paint (..), UiScope (..), paintRgb, uiPaint)
 import Rasika.Core.Meaning (Ground (..), Meaning, groundSwatch, meaning)
-import Rasika.Core.Palette16 (ansi16)
+import Rasika.Core.Palette16 (ansi16, ansiSlot)
 import Rasika.Core.Style (Line (..), Slant (..), Style (..))
 import qualified Rasika.Core.Style as St
 import Rasika.Core.Syntax (Syntax, syntaxStyle)
@@ -48,6 +50,12 @@ data Look = Look { body :: Attr, border :: Colour } deriving (Eq, Show)
 -- | Edge: read the real environment (the only IO here; the decision itself is 'detect').
 detectEnv :: IO Caps
 detectEnv = detect <$> getEnvironment
+
+-- | What to do when writing to this handle: 'Nothing' means it is not a terminal and colour is not forced, so write
+-- plain text with no escape sequences; 'Just' gives the capabilities. The decision itself is the pure
+-- 'Rasika.Terminal.Caps.detectOutput'; this reads the handle and the environment.
+detectFor :: Handle -> IO (Maybe Caps)
+detectFor h = detectOutput <$> hIsTerminalDevice h <*> getEnvironment
 
 -- | A finite function tabulated once: lookup is an array index, and @memo f = f@ (property-tested), so the
 -- bounds are never exceeded: the index is @fromEnum@ of a value of the very type that sized the array.
@@ -86,14 +94,9 @@ planeColour c rgb = case depth c of
   _ -> Default
 
 -- | One distinct ANSI slot per meaning-bearing swatch; the terminal's own foreground for text and planes.
+-- The table is 'Rasika.Core.Palette16.ansiSlot', so the canon, the generated tokens and this module cannot disagree.
 ansiColour :: Swatch -> Colour
-ansiColour = \case
-  Muted -> Ansi 8; Line -> Ansi 8; LineStrong -> Ansi 8; SynComment -> Ansi 8
-  Violet -> Ansi 5; SynType -> Ansi 5; Lotus -> Ansi 13; SynNumber -> Ansi 13
-  Indigo -> Ansi 4; SynFunction -> Ansi 4; Chili -> Ansi 1
-  Saffron -> Ansi 3; SaffronInk -> Ansi 3; Cardamom -> Ansi 2; CardamomInk -> Ansi 2; SynString -> Ansi 2
-  SynOperator -> Ansi 7; OnViolet -> Ansi 15; OnSaffron -> Ansi 0
-  Text -> Default; Ink -> Default; Surface -> Default; Raised -> Default
+ansiColour = maybe Default Ansi . ansiSlot
 
 styleAttr :: Caps -> Theme -> Style -> Attr
 styleAttr c th st = Attr (colourOf c th (meaning (tone st))) Default (slant st == Italic && italics c) underline
@@ -132,21 +135,43 @@ lookOf c th v = Look (Attr (swatchOf (content v)) fillColour False NoUnder) (swa
 onBg :: Colour -> Attr -> Attr
 onBg b a = a {bg = b}
 
--- | Session start: the brand's foreground, background and cursor colours, then the sixteen ANSI slots (OSC
--- 10/11/12/4), so even programs that only know "red" print on-brand. Terminals ignore sequences they do not
--- know. Inside tmux these need passthrough. Empty when colour is off. Pair every 'enter' with 'leave'.
-enter :: Caps -> Theme -> String
-enter c th
-  | depth c == NoColour = ""
-  | otherwise = concat ([osc "10" (raw th Text), osc "11" (raw th Ink), osc "12" (uiColour th Cursor)]
-      ++ [osc ("4;" ++ show i) rgb | (i, (_, rgb)) <- zip [0 :: Int ..] (ansi16 (themeMode th))])
+-- | The parts of the terminal's own configuration that 'enterWith' may change. A program that prints into the user's
+-- scrollback (a build tool, a CLI) should change none of them: foreground colours alone are enough. A full-screen
+-- editor that owns the screen may change all of them ('enter').
+data PaletteScope = ScopeForeground | ScopeBackground | ScopeCursor | ScopeAnsi16
+  deriving (Eq, Ord, Show, Enum, Bounded)
 
--- | Session end: RESET the palette, foreground, background and cursor colour to the terminal's own configured
--- defaults (OSC 104/110/111/112). The contract is a reset, not a restore: colours that something changed dynamically
--- before 'enter' (a script, another program) are not recovered, because that would need the previous values queried
--- and saved, which not every terminal can answer. The sequences are fixed and tested.
+-- | Session start for the chosen scopes: the brand's foreground, background and cursor colours (OSC 10/11/12) and the
+-- sixteen ANSI slots (OSC 4). Always emitted in that order, whatever order or repetition the caller gives. Empty when
+-- colour is off or no scope is chosen. Terminals ignore sequences they do not know. Inside tmux these need
+-- passthrough. Pair every 'enterWith' with a 'leaveWith' of the same scopes.
+enterWith :: [PaletteScope] -> Caps -> Theme -> String
+enterWith scopes c th
+  | depth c == NoColour = ""
+  | otherwise = concat
+      ([osc "10" (raw th Text) | has ScopeForeground]
+        ++ [osc "11" (raw th Ink) | has ScopeBackground]
+        ++ [osc "12" (uiColour th Cursor) | has ScopeCursor]
+        ++ [osc ("4;" ++ show i) rgb | has ScopeAnsi16, (i, (_, rgb)) <- zip [0 :: Int ..] (ansi16 (themeMode th))])
+  where has s = s `elem` scopes
+
+-- | Session start for every scope: what a full-screen editor wants. Pair every 'enter' with 'leave'.
+enter :: Caps -> Theme -> String
+enter = enterWith everything
+
+-- | Session end for the chosen scopes: RESET each to the terminal's own configured default (OSC 104 for the palette,
+-- 110, 111, 112 for foreground, background and cursor). The contract is a reset, not a restore: colours that something
+-- changed dynamically before 'enterWith' (a script, another program) are not recovered, because that would need the
+-- previous values queried and saved, which not every terminal can answer. The sequences are fixed and tested.
+leaveWith :: [PaletteScope] -> Caps -> String
+leaveWith scopes c
+  | depth c == NoColour = ""
+  | otherwise = concat ["\ESC]" ++ n ++ "\ESC\\" | n <- [n' | (sc, n') <- resets, sc `elem` scopes]]
+  where resets = [(ScopeAnsi16, "104"), (ScopeForeground, "110"), (ScopeBackground, "111"), (ScopeCursor, "112")]
+
+-- | Session end for every scope.
 leave :: Caps -> String
-leave c = if depth c == NoColour then "" else concat ["\ESC]" ++ n ++ "\ESC\\" | n <- ["104", "110", "111", "112"]]
+leave = leaveWith everything
 
 osc :: String -> Rgb -> String
 osc n (Rgb r g b) = "\ESC]" ++ n ++ ";rgb:" ++ two r ++ "/" ++ two g ++ "/" ++ two b ++ "\ESC\\"

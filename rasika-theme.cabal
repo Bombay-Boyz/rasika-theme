@@ -18,7 +18,7 @@ bug-reports:        https://github.com/Bombay-Boyz/rasika-theme/issues
 category:           Text, Graphics, Development
 build-type:         Simple
 tested-with:        GHC ==9.4.7
-extra-doc-files:    README.md CHANGELOG.md
+extra-doc-files:    README.md CHANGELOG.md CONTRIBUTING.md docs/integration.md
 -- Resolved at run time by Rasika.Core.Mark.installedAsset (Paths_rasika_theme.getDataFileName).
 data-files:         assets/mark/rasika-mark.png
 extra-source-files:
@@ -94,6 +94,7 @@ library
     Rasika.Terminal.Present
     Rasika.Terminal.Session
     Rasika.Terminal.Scheme
+    Rasika.Adapter.Conformance
     Rasika.Adapter.Css
     Rasika.Adapter.Svg
     Rasika.Adapter.Markdown
@@ -118,6 +119,13 @@ executable rasika-generate
   main-is:          Generate.hs
   build-depends:    base, rasika-theme, directory >=1.3 && <1.4, filepath >=1.4 && <1.6
 
+-- The reference for a program that is not an editor: output detection, foreground-only colour, no palette changes.
+executable rasika-cli-demo
+  import:           warnings
+  hs-source-dirs:   examples/cli
+  main-is:          Main.hs
+  build-depends:    base, rasika-theme
+
 executable rasika-editor-demo
   import:           warnings
   hs-source-dirs:   examples/editor
@@ -129,7 +137,7 @@ test-suite rasika-theme-test
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test
   main-is:          Spec.hs
-  other-modules:    Emulator, FontSpec, Gen, HardeningSpec, InputSpec, SessionSpec
+  other-modules:    Emulator, FontSpec, Gen, HardeningSpec, InputSpec, IntegrationSpec, SessionSpec
   build-depends:    base, rasika-theme, hspec >=2.10 && <2.12, QuickCheck >=2.14 && <2.16, bytestring, text, directory >=1.3 && <1.4, filepath >=1.4 && <1.6, containers
 
 -- Stage-0 spike (ADR 0001): the real stack on a real terminal, with a measurement report.

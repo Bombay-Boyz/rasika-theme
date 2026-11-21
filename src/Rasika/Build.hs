@@ -2,6 +2,7 @@
 -- or compares; so "the checked-in files are current" is a function equality, testable without touching disk.
 module Rasika.Build (artifacts) where
 
+import Rasika.Adapter.Conformance (ansiConformance)
 import Rasika.Adapter.Css (modeSheet, stylesheet)
 import Rasika.Adapter.Html (fragments)
 import Rasika.Adapter.Json (domainFiles, themeFile)
@@ -22,4 +23,5 @@ artifacts template = concat
     , ("docs/generated/semantics.md", "# Semantic tokens\n\n" ++ semanticTable)
     , ("docs/generated/decisions.md", "# Implementation decisions\n\nEverything below is OUR decision, not the PDF's.\n\n" ++ decisionsTable decisions)
     , ("docs/generated/accessibility.md", "# Contrast audit\n\n" ++ contrastTable)
+    , ("docs/generated/ansi-conformance.md", ansiConformance)
     , ("examples/website/index.html", fragments template) ] ]

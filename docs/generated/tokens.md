@@ -157,6 +157,30 @@
 | `ansi.bright-magenta` | dark `#B096E5` / light `#583A97` | inferred |
 | `ansi.bright-cyan` | dark `#94C6CE` / light `#26586C` | inferred |
 | `ansi.bright-white` | dark `#EDE7F5` / light `#231A33` | inferred |
+| `degrade.ansi16.foreground` | `default` | inferred |
+| `degrade.ansi16.subtle` | 8 | inferred |
+| `degrade.ansi16.border` | 8 | inferred |
+| `degrade.ansi16.boundary` | 8 | inferred |
+| `degrade.ansi16.action` | 5 | inferred |
+| `degrade.ansi16.focus` | 5 | inferred |
+| `degrade.ansi16.current` | 3 | inferred |
+| `degrade.ansi16.success` | 2 | inferred |
+| `degrade.ansi16.warning` | 3 | inferred |
+| `degrade.ansi16.error` | 1 | inferred |
+| `degrade.ansi16.info` | 4 | inferred |
+| `degrade.ansi16.link` | 4 | inferred |
+| `degrade.ansi16.hole` | 1 | inferred |
+| `degrade.ansi16.on-action` | 15 | inferred |
+| `degrade.ansi16.on-current` | 0 | inferred |
+| `degrade.ansi16.type` | 5 | inferred |
+| `degrade.ansi16.constructor` | 5 | inferred |
+| `degrade.ansi16.function` | 4 | inferred |
+| `degrade.ansi16.keyword` | 3 | inferred |
+| `degrade.ansi16.literal` | 2 | inferred |
+| `degrade.ansi16.number` | 13 | inferred |
+| `degrade.ansi16.pragma` | 13 | inferred |
+| `degrade.ansi16.operator` | 7 | inferred |
+| `degrade.ansi16.comment` | 8 | inferred |
 | `type.family.fraunces` | Fraunces, Georgia, serif | specified |
 | `type.family.figtree` | Figtree, system-ui, sans-serif | specified |
 | `type.family.jet-brains-mono` | JetBrains Mono, ui-monospace, monospace | specified |

@@ -11,13 +11,13 @@ import Rasika.Core.Mark (asset, clearSpacePercent, minWidthPx, Lockup (..), word
 import Rasika.Core.Meaning (Ground (..), Meaning (..), groundSwatch, meaning)
 import Rasika.Core.Scale
 import Rasika.Core.Style (Style (..))
-import Rasika.Core.Palette16 (ansi16)
+import Rasika.Core.Palette16 (ansi16, ansiSlot)
 import Rasika.Core.Syntax (Syntax (..), syntaxStyle)
 import Rasika.Core.Token
 import Rasika.Core.Typography
 
 canonical :: [Entry]
-canonical = concat [colours, semantics, syntaxes, editor, terminal, typography, spacing, shapes, borders, icons, motion, balance, marks, densities]
+canonical = concat [colours, semantics, syntaxes, editor, terminal, degrade, typography, spacing, shapes, borders, icons, motion, balance, marks, densities]
 
 -- | Everything that is not verbatim from the PDF: the complete list of our own decisions.
 decisions :: [Entry]
@@ -75,6 +75,14 @@ editor = [Entry (name ["editor", kebab (show u)]) (VByMode (paintRgb Dark (uiPai
 -- | The sixteen ANSI slots (see Rasika.Core.Palette16); a palette for terminals that accept one.
 terminal :: [Entry]
 terminal = [inferred ["ansi", n] (VByMode d l) "Semantic ANSI slot; see Rasika.Core.Palette16." | ((n, d), (_, l)) <- zip (ansi16 Dark) (ansi16 Light)]
+
+-- | How each meaning survives a sixteen-colour terminal: the ANSI slot that carries it, or the terminal's own
+-- foreground. A non-Haskell port reads this instead of re-deriving it. It is NOT emitted as CSS.
+degrade :: [Entry]
+degrade =
+  [ inferred ["degrade", "ansi16", slug m] (maybe (VText "default") VInt (ansiSlot (meaning m)))
+      "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot."
+  | m <- everything :: [Meaning] ]
 
 typography :: [Entry]
 typography = [specified ["type", "family", slug f] (VStack (stack f)) "PDF p.6." | f <- everything]

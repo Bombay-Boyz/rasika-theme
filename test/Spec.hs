@@ -17,6 +17,7 @@ import Emulator (emulate, toySegment)
 import Gen (genCells, genFrame, genPair)
 import FontSpec (fontSpec)
 import HardeningSpec (hardeningSpec)
+import IntegrationSpec (integrationSpec)
 import InputSpec (inputSpec)
 import SessionSpec (sessionSpec)
 import Rasika.Terminal.Diff (Op (..), diffFrame, encode)
@@ -472,6 +473,7 @@ suite = do
   inputSpec
   sessionSpec
   hardeningSpec
+  integrationSpec
   fontSpec
 
   describe "xterm-256 matching" $ do

@@ -83,6 +83,30 @@ Everything below is OUR decision, not the PDF's.
 | `ansi.bright-magenta` | dark `#B096E5` / light `#583A97` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
 | `ansi.bright-cyan` | dark `#94C6CE` / light `#26586C` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
 | `ansi.bright-white` | dark `#EDE7F5` / light `#231A33` | inferred — adjustable | Semantic ANSI slot; see Rasika.Core.Palette16. |
+| `degrade.ansi16.foreground` | `default` | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.subtle` | 8 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.border` | 8 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.boundary` | 8 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.action` | 5 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.focus` | 5 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.current` | 3 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.success` | 2 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.warning` | 3 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.error` | 1 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.info` | 4 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.link` | 4 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.hole` | 1 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.on-action` | 15 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.on-current` | 0 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.type` | 5 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.constructor` | 5 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.function` | 4 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.keyword` | 3 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.literal` | 2 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.number` | 13 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.pragma` | 13 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.operator` | 7 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
+| `degrade.ansi16.comment` | 8 | inferred — adjustable | Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot. |
 | `type.label.family` | → `type.family.figtree` | inferred — adjustable | Derived conservatively from the PDF scale. |
 | `type.label.weight` | 500 | inferred — adjustable | Derived conservatively from the PDF scale. |
 | `type.label.size` | 14px | inferred — adjustable | Derived conservatively from the PDF scale. |

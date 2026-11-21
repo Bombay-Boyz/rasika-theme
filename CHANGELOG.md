@@ -5,6 +5,27 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 
 ## Unreleased
 
+All additions below are non-breaking: no existing name, type or output changes (`enter`, `leave`, `detect` and every
+existing token and stylesheet are byte-for-byte as before).
+
+- **Output detection.** `detectOutput :: Bool -> [(String, String)] -> Maybe Caps` (pure) and
+  `detectFor :: Handle -> IO (Maybe Caps)`: a pipe or file yields `Nothing`, so a program writes plain text with no
+  escape sequences. Honours `FORCE_COLOR` and `CLICOLOR_FORCE` (non-empty and not `0`), and `CLICOLOR=0`. `NO_COLOR` still wins.
+- **Palette scopes.** `PaletteScope`, `enterWith` and `leaveWith` change or reset only the chosen parts of the terminal's own
+  configuration (foreground, background, cursor, the sixteen colours). `enter` and `leave` are now `enterWith` and
+  `leaveWith` with every scope, with identical bytes. A program that prints into the user's scrollback should use none.
+- **One source for the sixteen-colour map.** `Rasika.Core.Palette16.ansiSlot` replaces the private table in
+  `Rasika.Terminal`. It is published as `degrade.ansi16.*` tokens in `tokens/terminal.json` and is not emitted as CSS.
+- **Port conformance fixture.** `Rasika.Adapter.Conformance` generates `docs/generated/ansi-conformance.md`: the exact
+  escape sequence for every meaning and syntax class, at four colour depths, in both modes. A port is conformant when it
+  matches this table.
+- **Reference program** `examples/cli` (`rasika-cli-demo`): how a command-line tool uses the theme correctly.
+- **Tests** (`test/IntegrationSpec.hs`): output detection, palette scopes, the sixteen-colour map, canon uniqueness
+  (entry names, no value-and-group clash), and the conformance fixture.
+- **Documentation.** `docs/integration.md` (how to integrate: editor, CLI, website, other languages, known limits) and
+  `CONTRIBUTING.md`.
+- **CI.** A non-blocking compatibility job builds and tests on GHC 9.6, 9.8, 9.10 and 9.12, so that support for each is
+  measured before it is claimed.
 - Documentation: README rewritten and shortened; `docs/decisions.md` restructured and brought in line with the code;
   stale version tags and cross-references removed from comments.
 

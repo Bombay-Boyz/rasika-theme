@@ -1,0 +1,51 @@
+# Contributing
+
+This repository is a reference for implementing the Rasika theme. Changes are judged by one question: does the canon stay the
+single source, and does the build still prove it?
+
+## Before you start
+
+```sh
+cabal build all
+cabal test all
+cabal run rasika-generate -- --check     # generated files must equal the canon
+```
+
+All three must pass before and after your change. `-Werror` is on in this repository and in CI (and off for consumers).
+
+## The rules
+
+1. **Colour literals live in `Rasika.Core.Brand` only.** A test fails if one appears elsewhere.
+2. **Never edit a generated file.** `css/`, `tokens/`, `themes/`, `assets/icons/` and `docs/generated/` are the output of
+   `cabal run rasika-generate`. Change the canon, regenerate, and commit both.
+3. **Keep the sums closed.** `Swatch`, `Meaning`, `Syntax`, `Component`, `State` and `Icon` are closed on purpose: a missing case
+   must be a compile error. Do not add a catch-all pattern to silence one.
+4. **Record provenance.** An entry the brand guide specifies is `Specified`. Anything you decide is `Inferred` and carries a
+   note saying why. A departure from the guide's own value goes in `Brand.departures` with the guide's value.
+5. **Do not weaken accessibility.** Text is 4.5:1 and non-text marks 3:1 on every backdrop. The audit pins
+   `failures == waivers`. A new failure fails the build, and a fixed waiver must be deleted. Never lower a threshold.
+6. **Do not add what the brand does not have.** No shadow type, no gradient, no off-grid spacing, no second accent. If it
+   cannot be expressed, it cannot be misused.
+7. **Keep the core pure.** IO belongs in `Rasika.Terminal` (`detectFor`, `detectEnv`), in `rasika-theme:port`, and in the
+   generator.
+
+## How to add things
+
+- **A new colour or meaning.** Add the constructor, then follow the compile errors: every function that must learn it
+  will fail to compile. Then run `cabal run rasika-generate`, read the diff in `docs/generated/accessibility.md`, and fix
+  any contrast failure by choosing a value, not by adding a waiver.
+- **A new output target.** A function `[Entry] -> [(FilePath, String)]` in `Rasika.Adapter.*`, one line in
+  `Rasika.Build.artifacts`, and a test. Adapters depend on the core, never the reverse.
+- **A new terminal behaviour.** Add the pure function first, with a test that fails on the old behaviour, then the IO edge.
+  A test you have not seen fail proves nothing: break the code on purpose once and confirm.
+
+## Tests
+
+`test/Spec.hs` is the entry point. `test/IntegrationSpec.hs` is the contract for programs that are not the editor (output
+detection, palette scopes, the sixteen-colour map, canon well-formedness, and the port fixture). Put a new group next to
+the thing it protects, and name the failure it prevents.
+
+## Commits
+
+One logical change per commit, with a message that says what and why ("Add detectFor: pipes get plain text"), not
+"patch" or "fix". Update `CHANGELOG.md` under *Unreleased*.

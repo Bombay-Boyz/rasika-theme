@@ -38,7 +38,7 @@ scoped :: Entry -> Bool
 scoped e = case entryVal e of VByMode _ _ -> True; VRef n -> domain n `elem` ["color", "semantic"]; _ -> False
 
 emitted :: Entry -> Bool
-emitted e = domain (entryName e) /= "syntax" && entryName e /= name ["mark", "asset"]
+emitted e = domain (entryName e) `notElem` ["syntax", "degrade"] && entryName e /= name ["mark", "asset"]
 
 vars :: Mode -> [Entry] -> [String]
 vars m es = ["  " ++ cssVar (entryName e) ++ ": " ++ val m (entryVal e) ++ ";" | e <- es]

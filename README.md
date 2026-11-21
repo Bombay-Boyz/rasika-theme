@@ -48,7 +48,8 @@ its screen; `rasika-theme-vty` adapts the same attributes to vty. See `docs/adr/
   in `Theme`, and the generated CSS is tested for shadows and gradients.
 - **No third-party requests.** Fonts are self-hosted (`assets/fonts`, OFL) and the gallery smoke test fails on any external fetch.
 
-Where the implementation departs from the brand guide, and why: `docs/decisions.md`.
+Where the implementation departs from the brand guide, and why: `docs/decisions.md`. Using the theme from a program that is
+not the editor (a CLI, another language, a website): `docs/integration.md`. Changing it: `CONTRIBUTING.md`.
 
 ## Architecture
 

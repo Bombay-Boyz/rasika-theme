@@ -54,6 +54,10 @@ The tuned tier drives syntax, warnings and text on fills; the table swatches dri
 | 16-colour slots | by meaning | violet 35, indigo 34, saffron 33, cardamom 32, chili 31, lotus 95 (`Rasika.Core.Palette16`) |
 | Underline colour | not modelled | every brand underline takes its text colour |
 | Session | OSC 10/11/12/4 in, 104/110/111/112 out | a reset to the terminal's defaults, not a restore of earlier custom colours |
+| Session scopes | `enterWith` / `leaveWith` take `PaletteScope`s; `enter` / `leave` use all | a program that prints into scrollback must not repaint the user's terminal |
+| Output detection | `detectOutput isTty env`: a pipe or file is `Nothing` (no escapes) unless `FORCE_COLOR` or `CLICOLOR_FORCE` | `Caps` cannot say "no attributes", so "not a terminal" is a separate answer |
+| `FORCE_COLOR=0` | not a force | `0` and empty mean "unset", as most tools read them |
+| Sixteen-colour map | `Palette16.ansiSlot`, published as `degrade.ansi16.*` | one source for the terminal, the tokens and ports |
 | Cells | `mkCell` rejects control characters | `controlGlyph` gives callers a safe display form (`U+2400` pictures, `U+FFFD` for C1) |
 
 ## Packaging and tooling
