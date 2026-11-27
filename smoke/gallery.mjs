@@ -8,39 +8,13 @@
 //
 //   npm ci && npx playwright install --with-deps chromium && node gallery.mjs
 //
-// CHROMIUM_PATH selects an existing browser binary instead of Playwright's own download; GALLERY_ROOT serves another tree.
+// CHROMIUM_PATH selects an existing browser binary instead of Playwright's own download; GALLERY_ROOT serves another tree;
+// BROWSER=firefox|webkit runs it in another engine. The state rules are tested separately, in states.mjs.
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import http from 'node:http';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { launchBrowser, startServer } from './server.mjs';
 
-// GALLERY_ROOT points the server at another package root, e.g. an unpacked source distribution.
-const root = path.resolve(process.env.GALLERY_ROOT ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
-const deployed = ['css', 'assets', 'examples/website'];
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json', '.js': 'text/javascript; charset=utf-8' };
-
-const server = http.createServer(async (req, res) => {
-  try {
-    // Everything that can throw is inside the try: a malformed percent-escape is a 404, never an unhandled rejection.
-    const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '');
-    const file = path.resolve(root, rel);
-    const allowed = deployed.some((d) => file.startsWith(path.resolve(root, d) + path.sep));
-    if (!allowed) throw new Error('not deployed');
-    const body = await readFile(file);
-    res.writeHead(200, { 'content-type': types[path.extname(file)] ?? 'application/octet-stream' }).end(body);
-  } catch {
-    res.writeHead(404).end('not found');
-  }
-});
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-const origin = `http://127.0.0.1:${server.address().port}`;
-
-const launch = { headless: true };
-if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
-if (process.getuid?.() === 0) launch.args = ['--no-sandbox'];       // containers run as root
-const browser = await chromium.launch(launch);
+const { origin, close } = await startServer();
+const browser = await launchBrowser();
 
 // The brand typefaces are self-hosted (assets/fonts, decision B2). Nothing may leave the origin: every external request is
 // aborted, so the run is hermetic, and the test fails if the page tried to make even one.
@@ -128,7 +102,7 @@ try {
   check('and back to dark, restoring exactly the original state', () => { assert.deepEqual(again, dark); });
 } finally {
   await browser.close();
-  server.close();
+  close();
 }
 
 if (problems.length) {

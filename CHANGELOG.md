@@ -39,7 +39,9 @@ field: construct it with `defaultConfig { … }`).
   (it matches ancestors, so a held mouse button repainted whole panels and every code-editor drag selection). Any state
   that changes the fill now also states the text colour, so two states that apply together cannot leave one's fill under
   the other's text. Before: a hovered, pressed button was raised-grey with on-violet text (about 1.2:1), and so was a pressed
-  and selected one. `test/CascadeSpec.hs` resolves the real cascade for every component under every state combination.
+  and selected one. `test/CascadeSpec.hs` resolves the real cascade for every component under every state combination, and
+  `smoke/states.mjs` checks it in a real browser with genuine mouse hover and press (the original stylesheet fails 34 of its
+  64 checks, at 1.21:1 dark and 1.19:1 light; the fixed one passes all 64).
 - **Input.** An over-long CSI or OSC is reported once and the rest of it is discarded up to its terminator, instead of
   leaking out as typed characters. An unterminated bracketed paste is abandoned by `abortPaste`; the port does so after
   `pasteIdleMicros` (default 2 s, `<= 0` disables), so a lost terminator can no longer freeze the keyboard. Kitty

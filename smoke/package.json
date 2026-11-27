@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "description": "Browser-level smoke test of the generated gallery (CI only; nothing here ships in the Haskell package).",
-  "scripts": { "test": "node gallery.mjs" },
+  "scripts": { "test": "node gallery.mjs && node states.mjs", "test:states": "node states.mjs" },
   "dependencies": { "playwright": "1.64.1" }
 }

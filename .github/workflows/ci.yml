@@ -59,6 +59,10 @@ jobs:
         working-directory: smoke
       - run: node gallery.mjs
         working-directory: smoke
+      # The state rules (hover, pressed, selected, held down), driven by real mouse input in the engine: the stylesheet's
+      # cascade is only correct if the browser RESOLVES a legible colour pair under every combination of them.
+      - run: node states.mjs
+        working-directory: smoke
   sdist:
     # The published source archive must be self-sufficient. Validate the package, create the archive, UNPACK it in a clean
     # directory and build, test and drift-check from there, so a file missing from the archive fails here and not on a
@@ -84,6 +88,7 @@ jobs:
       - run: npm ci && npx playwright install --with-deps chromium
         working-directory: smoke
       - run: GALLERY_ROOT="$RUNNER_TEMP/unpacked" node smoke/gallery.mjs
+      - run: GALLERY_ROOT="$RUNNER_TEMP/unpacked" node smoke/states.mjs
   compat:
     # Non-blocking until each version has been seen green: support for a compiler is measured before it is claimed.
     # Promote a version to the required `build` job (or add it to `tested-with`) once it passes here.
