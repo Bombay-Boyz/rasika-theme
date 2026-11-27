@@ -12,6 +12,8 @@ cabal run rasika-generate -- --check     # generated files must equal the canon
 ```
 
 All three must pass before and after your change. `-Werror` is on in this repository and in CI (and off for consumers).
+If you touch the stylesheet, the gallery or the website, also run the browser tests (`cd smoke && npm ci && npx playwright
+install chromium && node gallery.mjs && node states.mjs`; `BROWSER=firefox` runs them in another engine).
 
 ## The rules
 
@@ -28,6 +30,12 @@ All three must pass before and after your change. `-Werror` is on in this reposi
    cannot be expressed, it cannot be misused.
 7. **Keep the core pure.** IO belongs in `Rasika.Terminal` (`detectFor`, `detectEnv`), in `rasika-theme:port`, and in the
    generator.
+8. **A state that changes a fill states its text colour.** Two states can apply together (pressed and selected, hovered and
+   held down), and a rule that sets only the fill leaves it under another state's text. `test/CascadeSpec.hs` and
+   `smoke/states.mjs` enforce it; do not weaken them to make a new state pass.
+9. **Input is hostile.** Anything the terminal sends, and every size it reports, is untrusted: bounded buffers, no partial
+   functions, no unbounded allocation. Add a case to `test/RobustSpec.hs` (a property over cut-up hostile streams, not one
+   example) for any new parsing or sizing code.
 
 ## How to add things
 
@@ -42,8 +50,12 @@ All three must pass before and after your change. `-Werror` is on in this reposi
 ## Tests
 
 `test/Spec.hs` is the entry point. `test/IntegrationSpec.hs` is the contract for programs that are not the editor (output
-detection, palette scopes, the sixteen-colour map, canon well-formedness, and the port fixture). Put a new group next to
-the thing it protects, and name the failure it prevents.
+detection, palette scopes, the sixteen-colour map, canon well-formedness, and the port fixture). `test/CascadeSpec.hs` resolves
+the generated stylesheet's cascade; `test/RobustSpec.hs` holds the stress and outlier tests (hostile input, sizes, cursors,
+aliases, templates, the palette bracket); `port/test/PortSpec.hs` runs the port over a real pty; `smoke/` drives a real browser
+(`gallery.mjs` loads the page, `states.mjs` checks every state with real mouse input). Put a new group next to the thing it
+protects, and name the failure it prevents. `docs/robustness.md` lists what is verified and what is not: update its table when
+that changes.
 
 ## Commits
 

@@ -60,6 +60,21 @@ The tuned tier drives syntax, warnings and text on fills; the table swatches dri
 | Sixteen-colour map | `Palette16.ansiSlot`, published as `degrade.ansi16.*` | one source for the terminal, the tokens and ports |
 | Cells | `mkCell` rejects control characters | `controlGlyph` gives callers a safe display form (`U+2400` pictures, `U+FFFD` for C1) |
 
+## Robustness
+
+| Decision | Value | Reason |
+|---|---|---|
+| Over-long CSI / OSC | one `EUnknown`, then the tail is discarded to its terminator | the tail used to re-enter as typed characters |
+| Unterminated paste | `abortPaste` after `pasteIdleMicros`, default 2 s (`<= 0` disables) | a lost terminator froze the keyboard; generous, so a slow paste is not cut |
+| Kitty private-use codes (U+E000 to U+F8FF) | `EUnknown`, never `KChar` | they name keys without a character (keypad, media, lock) and would be inserted as text |
+| `maxDimension` | 2048 in each direction; `COLUMNS` / `LINES` at most five digits | presenting a frame costs its area; a kernel-maximum size ran for minutes, and `reads` at `Int` wraps |
+| End of input | a sticky state (`PClosed` on every later read) | a one-shot event left the next read blocked forever |
+| Key phases | the port requests press, repeat and release; consumers ignore `Release` | release events are useful to some programs; filtering is one line (`docs/robustness.md`) |
+| Palette | `withTheme` / `withThemeWith` bracket `enter` / `leave` | the pair alone reset the terminal only on the happy path |
+| Hover specificity | the hover condition sits in `:where()`; `:active` only on buttons and tabs | a bare hover outranked pressed and selected states, and `:active` matches ancestors |
+| State fills | a state that changes the fill also states the text colour | two states that apply together must not mix one's fill with the other's text |
+| Generator | template validated first, CRLF normalised, atomic per-file writes | a bad template used to truncate a tracked file, or silently leave markers unexpanded |
+
 ## Packaging and tooling
 
 - **Fonts are self-hosted** (`assets/fonts`, OFL, checksummed; provenance and update steps in its README). The CSS makes

@@ -58,6 +58,11 @@ parts:
 
 `enter` and `leave` use every scope. The reset restores the terminal's configured defaults, not the previous values.
 
+**Handle key events by phase.** The port turns on the kitty keyboard protocol, so a terminal that supports it reports every
+key as a `Press` and then a `Release` (and a `Repeat` while held). Act on `Press` and `Repeat`, and ignore `Release`, or each
+keystroke is handled twice. Treat `EPaste` bytes as untrusted text, and treat `PClosed` as final (it is sticky). The full
+event-handling skeleton, and what hostile input can and cannot do, is in `docs/robustness.md`.
+
 Prefer `withTheme` (every scope) or `withThemeWith` (the scopes you choose) to calling the pair yourself: they write the
 reset on every exit path, including an exception or SIGTERM, so a crash cannot leave the user's terminal recoloured.
 

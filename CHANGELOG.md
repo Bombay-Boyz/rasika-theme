@@ -62,7 +62,10 @@ field: construct it with `defaultConfig { … }`).
   server answers a malformed percent-escape with 404 instead of an unhandled rejection.
 - Documentation: README rewritten and shortened; `docs/decisions.md` restructured and brought in line with the code;
   stale version tags and cross-references removed from comments. Paste payloads are documented as untrusted bytes, and the
-  Ansi16 contrast limit is stated.
+  Ansi16 contrast limit is stated. New `docs/robustness.md`: how to handle key phases (every key is a `Press` then a
+  `Release` under the session's keyboard flags), what hostile input cannot do and which test proves it, and a dated
+  verification table that separates what was run from what was not. CONTRIBUTING gains two rules (state fills, hostile input)
+  and the browser-test commands.
 
 ## 0.5.0.0 - 2026-10-20
 

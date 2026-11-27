@@ -47,6 +47,11 @@ its screen; `rasika-theme-vty` adapts the same attributes to vty. See `docs/adr/
 - **Brand-safe.** Changing saffron or violet's meaning, gradients, shadows and off-grid spacing have no representation
   in `Theme`, and the generated CSS is tested for shadows and gradients.
 - **No third-party requests.** Fonts are self-hosted (`assets/fonts`, OFL) and the gallery smoke test fails on any external fetch.
+- **States stay legible.** The stylesheet's cascade is tested by computation and in a real browser with real mouse input
+  (hover, pressed, selected, held down): a fill and its text colour always come from the same pairing.
+- **Hostile input is contained.** The parser, presenter and port have bounded buffers and sizes, a paste that never ends
+  cannot freeze the keyboard, and the palette is reset on every exit path. What is guaranteed, how it is tested, and
+  what has not been exercised: `docs/robustness.md`.
 
 Where the implementation departs from the brand guide, and why: `docs/decisions.md`. Using the theme from a program that is
 not the editor (a CLI, another language, a website): `docs/integration.md`. Changing it: `CONTRIBUTING.md`.
@@ -82,8 +87,8 @@ PVP. The public surface is `Rasika`, the generated `--rasika-*` variables and `t
 ## Engineering notes
 
 `-Werror` is on in `cabal.project` and CI but off for consumers (a future GHC's new warnings must not break them).
-CI pins GHC 9.4.7 and runs hlint, the vty adapter, a browser smoke test of the gallery and a source-distribution round
-trip; a GHC 9.14 job is a non-blocking canary. The mark (`assets/mark/rasika-mark.png`) is used unmodified: minimum
+CI pins GHC 9.4.7 and runs hlint, the vty adapter, two browser tests of the gallery (that it loads, and that every state
+resolves legibly) and a source-distribution round trip; the other compilers are non-blocking jobs. The mark (`assets/mark/rasika-mark.png`) is used unmodified: minimum
 20px (lockup 24px), clear space 25% of its width; `Rasika.Core.Mark.installedAsset` locates it after installation.
 
 MIT licence. Fonts: SIL OFL 1.1 (`assets/fonts`).

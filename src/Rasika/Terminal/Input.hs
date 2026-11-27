@@ -54,6 +54,10 @@ data Mods = Mods { shift :: Bool, alt :: Bool, ctrl :: Bool, super :: Bool } der
 noMods :: Mods
 noMods = Mods False False False False
 
+-- | Under the session's kitty keyboard flags (1 and 2) a terminal that supports them reports EVERY key as a 'Press',
+-- then a 'Release', with a 'Repeat' for each auto-repeat while it is held; any other terminal reports 'Press' only. A
+-- text editor handles 'Press' and 'Repeat' and ignores 'Release', or it acts on every keystroke twice
+-- (@docs/robustness.md@).
 data Phase = Press | Repeat | Release deriving (Eq, Ord, Show, Enum, Bounded)
 
 data MouseKind = MPress | MRelease | MDrag | MMove deriving (Eq, Ord, Show, Enum, Bounded)
