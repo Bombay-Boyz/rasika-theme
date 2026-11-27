@@ -1,0 +1,15 @@
+# Line endings are part of the build: the HTML template's markers are matched line by line, and generated files are
+# compared byte for byte (`rasika-generate --check`). Keep every text file LF on every platform.
+* text=auto eol=lf
+
+# Binary assets: never normalise.
+*.woff2 binary
+*.png binary
+*.ico binary
+*.pdf binary
+*.pptx binary
+*.potx binary
+*.thmx binary
+*.otp binary
+*.otf binary
+*.zip binary

@@ -22,10 +22,11 @@ const deployed = ['css', 'assets', 'examples/website'];
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json', '.js': 'text/javascript; charset=utf-8' };
 
 const server = http.createServer(async (req, res) => {
-  const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '');
-  const file = path.resolve(root, rel);
-  const allowed = deployed.some((d) => file.startsWith(path.resolve(root, d) + path.sep));
   try {
+    // Everything that can throw is inside the try: a malformed percent-escape is a 404, never an unhandled rejection.
+    const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '');
+    const file = path.resolve(root, rel);
+    const allowed = deployed.some((d) => file.startsWith(path.resolve(root, d) + path.sep));
     if (!allowed) throw new Error('not deployed');
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': types[path.extname(file)] ?? 'application/octet-stream' }).end(body);

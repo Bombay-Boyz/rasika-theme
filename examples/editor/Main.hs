@@ -3,7 +3,7 @@
 -- > rasika-editor-demo [light] [--depth=true|256|16|none] [--curly=on|off] [--osc]
 --
 -- @--depth@ and @--curly@ preview how the theme degrades; @--osc@ also sets the terminal's own background,
--- cursor and ANSI palette for the run and restores them afterwards. Each row starts from 'plain' — the state
+-- cursor and ANSI palette for the run and resets them afterwards, however the run ends. Each row starts from 'plain' — the state
 -- after 'reset' — so the first span paints the base background too, and 'spans' emits only what changes.
 module Main (main) where
 
@@ -32,6 +32,6 @@ main = do
       th = if "light" `elem` args then light else dark
       session = "--osc" `elem` args
   print c
-  putStr (if session then enter c th else "")
-  mapM_ (\row -> putStrLn (fst (spans plain row) ++ reset)) (frame (resolve c th))
-  putStr (if session then leave c else "")
+  -- 'withTheme' resets the palette on EVERY exit path (an exception, a closed pipe, SIGTERM), not just the happy one.
+  (if session then withTheme putStr c th else id) $
+    mapM_ (\row -> putStrLn (fst (spans plain row) ++ reset)) (frame (resolve c th))

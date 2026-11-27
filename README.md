@@ -26,7 +26,7 @@ No RGB literals in application code.
 caps <- detectEnv                       -- $NO_COLOR, $COLORTERM, $TERM
 let r = resolve caps R.dark
 syntaxAttr r R.HsHole                   -- fg, bg and underline for a hole
-putStr (enter caps R.dark) >> … >> putStr (leave caps)   -- terminal palette in; reset out
+withTheme putStr caps R.dark (… your session …)   -- palette in; reset out on EVERY exit path, even a crash
 ```
 
 Colour degrades by meaning, not by nearest match: 24-bit, then xterm-256, then one ANSI slot per meaning, then none

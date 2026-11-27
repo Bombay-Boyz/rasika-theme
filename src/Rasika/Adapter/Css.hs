@@ -130,14 +130,24 @@ fontRole = \case Control -> Label; Indicator -> Caption; Editor -> Code; _ -> Bo
 
 -- | CSS hooks per state: the pseudo-class or ARIA state a consumer's markup already has, plus @data-state@
 -- for markup that cannot (and for galleries that must show a state at rest).
-hooks :: State -> [String]
-hooks s = pseudo ++ ["[data-state=\"" ++ slug s ++ "\"]"]
+--
+-- Two cascade rules keep every colour PAIR legible, because a state rule may change the fill and the text colour
+-- together (Active is violet with its @On…@ text) and the two must never come from different rules:
+--
+-- * The hover condition is wrapped in @:where()@, which contributes no specificity. Written bare it weighed more
+--   than the pressed and selected states, so a hovered, pressed button took Hover's background but Active's text
+--   colour (about 1.2:1). Now every state hook outranks hover and source order settles equals.
+-- * The @:active@ pseudo-class is only for things a pointer presses. It matches an element AND ITS ANCESTORS for
+--   as long as the button is held, so on a panel, input or editor it would repaint the whole container (and, in a
+--   code editor, every click-drag selection). Those keep the explicit @[aria-pressed]@ and @data-state@ hooks.
+hooks :: Component -> State -> [String]
+hooks c s = pseudo ++ ["[data-state=\"" ++ slug s ++ "\"]"]
   where
     pseudo = case s of
       Normal -> []
-      Hover -> [":hover:not(:disabled):not([aria-disabled=\"true\"])"]
+      Hover -> [":where(:hover:not(:disabled):not([aria-disabled=\"true\"]))"]
       Focus -> [":focus-visible"]
-      Active -> [":active", "[aria-pressed=\"true\"]"]
+      Active -> [":active" | pressedByPointer c] ++ ["[aria-pressed=\"true\"]"]
       Selected -> ["[aria-selected=\"true\"]"]
       Current -> ["[aria-current=\"true\"]", "[aria-current=\"page\"]"]
       Modified -> []
@@ -147,8 +157,12 @@ hooks s = pseudo ++ ["[data-state=\"" ++ slug s ++ "\"]"]
       Info -> []
       Disabled -> [":disabled", "[aria-disabled=\"true\"]"]
 
+-- | Components that are pressed as a whole, so the pointer's pressed state is theirs: the buttons and the tab.
+pressedByPointer :: Component -> Bool
+pressedByPointer = (`elem` [Button, PrimaryButton, IconButton, Tab])
+
 componentRules :: Component -> [String]
-componentRules c = block' sel (own ++ decls b) : [block' (intercalate ",\n" [sel ++ h | h <- hooks s]) d | s <- everything, s /= Normal, let d = diff s, not (null d)]
+componentRules c = block' sel (own ++ decls b) : [block' (intercalate ",\n" [sel ++ h | h <- hooks c s]) d | s <- everything, s /= Normal, let d = diff s, not (null d)]
   where
     sel = ".rk-" ++ slug c
     k = kind c
@@ -157,7 +171,13 @@ componentRules c = block' sel (own ++ decls b) : [block' (intercalate ",\n" [sel
           , "border-radius: var(--rasika-radius-" ++ kebab (drop 1 (show (radius c))) ++ ");", "padding: " ++ padding k ++ ";" ]
           ++ typeDecls (fontRole k)
           ++ ["transition: background-color var(--rasika-motion-fast) var(--rasika-motion-easing), border-color var(--rasika-motion-fast) var(--rasika-motion-easing);"]
-    diff s = let v = visual c s in [x | (x, y) <- zip (decls v) (decls b), x /= y]
+    -- A state's rule lists what differs from the base, with one exception that is the point of this function: when
+    -- the FILL differs (@decls@ is background, text, edge), the text colour is stated too, even if it equals the
+    -- base's. A fill and the text drawn on it must always come from the same rule; otherwise two states that apply
+    -- together (pressed and selected) leave one state's fill under another's text colour.
+    diff s = let v = visual c s
+                 fillChanged = fill v /= fill b
+             in [x | (i, (x, y)) <- zip [0 :: Int ..] (zip (decls v) (decls b)), x /= y || (fillChanged && i == 1)]
     block' sl ds = sl ++ " {\n" ++ unlines (map ("  " ++) ds) ++ "}"
 
 styleDecls :: Style -> [String]

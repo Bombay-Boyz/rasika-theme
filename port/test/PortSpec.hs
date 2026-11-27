@@ -28,7 +28,7 @@ import Emulator (emulateFull, toySegment)
 import Gen (genPair)
 import Rasika.Terminal.Attr (plain)
 import Rasika.Terminal.Clipboard (osc52)
-import Rasika.Terminal.Frame (Frame, frameCols, frameHeight, mkCell, mkFrame, mkRow)
+import Rasika.Terminal.Frame (Frame, frameCols, frameHeight, maxDimension, mkCell, mkFrame, mkRow)
 import Rasika.Terminal.Input
 import Rasika.Terminal.Model (garbledScreen, render)
 import Rasika.Terminal.Port
@@ -184,6 +184,58 @@ main = hspec $ describe "the port on a pseudo-terminal" $ do
       killThread (drainer pty)          -- a reader blocked in hGetSome holds the handle lock that hClose needs
       hClose (toMaster pty)
       next port `shouldReturn` Just PClosed
+
+  it "PClosed is sticky: every later read answers it again instead of blocking forever" $ withPty 80 24 $ \pty ->
+    withPortFds quick (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      killThread (drainer pty)
+      hClose (toMaster pty)
+      rs <- mapM (const (next port)) [1 .. 4 :: Int]
+      rs `shouldBe` replicate 4 (Just PClosed)
+
+  it "input that arrived before the hang-up is delivered first, then PClosed" $ withPty 80 24 $ \pty ->
+    withPortFds quick (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      send pty "ab"
+      threadDelay 100000
+      killThread (drainer pty)
+      hClose (toMaster pty)
+      rs <- mapM (const (next port)) [1 .. 3 :: Int]
+      rs `shouldBe` [Just (press (KChar 'a')), Just (press (KChar 'b')), Just PClosed]
+
+  it "a paste whose terminator never arrives is delivered after the idle timeout, and the keyboard works again" $ withPty 80 24 $ \pty ->
+    withPortFds quick {pasteIdleMicros = 100000} (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      send pty "\ESC[200~partial"
+      a <- next port
+      send pty "q"
+      b <- next port
+      (a, b) `shouldBe` (Just (PInput (EPaste "partial")), Just (press (KChar 'q')))
+
+  it "a slow paste is NOT cut: bytes arriving within the idle timeout keep it open until its terminator" $ withPty 80 24 $ \pty ->
+    withPortFds quick {pasteIdleMicros = 400000} (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      send pty "\ESC[200~one"
+      threadDelay 150000 >> send pty " two"
+      threadDelay 150000 >> send pty " three\ESC[201~"
+      next port `shouldReturn` Just (PInput (EPaste "one two three"))
+
+  it "a terminal that reports an absurd size is clamped, never trusted" $ withPty 60000 50000 $ \pty ->
+    withPortFds defaultConfig (slave pty) (slave pty) portSize `shouldReturn` (maxDimension, maxDimension)
+
+  it "survives a flood of over-long hostile sequences and still delivers the next key promptly" $ withPty 80 24 $ \pty ->
+    withPortFds quick (slave pty) (slave pty) $ \port -> do
+      _ <- waitFor pty (BS.isPrefixOf (enterBytes defaultModes))
+      let unit = "\ESC[" <> BS.replicate 1000 0x39 <> "m"
+      _ <- forkIO (replicateM_ 200 (send pty unit) >> send pty "q")
+      let loop n = do
+            e <- timeout 10000000 (portNextEvent port)
+            case e of
+              Just (PInput (EKey (KChar 'q') _ _)) -> pure (Just n)
+              Just _ -> loop (n + 1 :: Int)
+              Nothing -> pure Nothing
+      r <- loop 0
+      r `shouldBe` Just 200
 
   it "what the port writes, fed to an independent emulator, shows each presented frame (20 random frame pairs)" $
     replicateM_ 20 $ do

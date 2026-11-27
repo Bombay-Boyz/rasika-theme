@@ -6,7 +6,7 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 ## Unreleased
 
 All additions below are non-breaking: no existing name, type or output changes (`enter`, `leave`, `detect` and every
-existing token and stylesheet are byte-for-byte as before).
+existing token is byte-for-byte as before; the stylesheet changed only as listed under 0.5.1.0 below).
 
 - **Output detection.** `detectOutput :: Bool -> [(String, String)] -> Maybe Caps` (pure) and
   `detectFor :: Handle -> IO (Maybe Caps)`: a pipe or file yields `Nothing`, so a program writes plain text with no
@@ -26,8 +26,41 @@ existing token and stylesheet are byte-for-byte as before).
   `CONTRIBUTING.md`.
 - **CI.** A non-blocking compatibility job builds and tests on GHC 9.6, 9.8, 9.10 and 9.12, so that support for each is
   measured before it is claimed.
+
+## 0.5.1.0 - 2026-11-26
+
+Fixes from a read-only forensic audit. New exports: `Rasika.Terminal.withTheme`, `Rasika.Terminal.Input.isPasting` and
+`abortPaste`, `Rasika.Terminal.Frame.maxDimension` / `clampDimension` / `parseDimension`, `Rasika.Adapter.Json.aliasProblems`,
+`Rasika.Adapter.Html.markerNames` / `templateProblems`, `Rasika.Build.problems`; `Config` gains `pasteIdleMicros` (a record
+field: construct it with `defaultConfig { … }`).
+
+- **Generated CSS (the important one).** The hover condition is now wrapped in `:where()`, so it can never outrank a state
+  hook, and `:active` is emitted only for things a pointer presses (buttons, tabs), not for containers, inputs and editors
+  (it matches ancestors, so a held mouse button repainted whole panels and every code-editor drag selection). Any state
+  that changes the fill now also states the text colour, so two states that apply together cannot leave one's fill under
+  the other's text. Before: a hovered, pressed button was raised-grey with on-violet text (about 1.2:1), and so was a pressed
+  and selected one. `test/CascadeSpec.hs` resolves the real cascade for every component under every state combination.
+- **Input.** An over-long CSI or OSC is reported once and the rest of it is discarded up to its terminator, instead of
+  leaking out as typed characters. An unterminated bracketed paste is abandoned by `abortPaste`; the port does so after
+  `pasteIdleMicros` (default 2 s, `<= 0` disables), so a lost terminator can no longer freeze the keyboard. Kitty
+  private-use key codes (keypad, media, lock keys) are `EUnknown`, never `KChar`.
+- **Port.** End of input is a sticky state: every later `portNextEvent` returns `PClosed` (it used to block forever after
+  the first), and the reader marks the input closed however it ends, including a non-I/O exception. Reported sizes are
+  clamped to `maxDimension` (2048), and `COLUMNS` / `LINES` are parsed without `Int` overflow (a 20-digit value used to wrap to 1).
+- **Frames.** `mkFrame` clamps both sizes to `maxDimension`; presenting a kernel-maximum 65535 x 65535 frame used to run for
+  minutes. A cursor outside the frame is clamped (it used to emit `ESC[-4;4H`), and hidden for an empty frame.
+- **Palette.** `withTheme` resets the terminal palette on every exit path (normal return, exception, SIGTERM); the documented
+  `enter` ... `leave` pair did so only on the happy path. The editor demo and README use it.
+- **Generator.** The template is validated before anything is written (missing, duplicated, misspelt or inline markers), line
+  endings are normalised (a CRLF template used to leave every marker unexpanded and still report success), and every file is
+  written to a temporary name and renamed into place (an invalid-UTF-8 template used to truncate `examples/website/index.html`
+  and blame the write). `themeFile` is total: an alias cycle used to diverge. `aliasProblems` reports dangling and cyclic aliases.
+- Build and CI: the POSIX-only `port` library, spike and port tests are `buildable: False` on Windows; `permissions:
+  contents: read` in CI; Dependabot for actions and the smoke test's npm lockfile; `.gitattributes` pins LF; the smoke
+  server answers a malformed percent-escape with 404 instead of an unhandled rejection.
 - Documentation: README rewritten and shortened; `docs/decisions.md` restructured and brought in line with the code;
-  stale version tags and cross-references removed from comments.
+  stale version tags and cross-references removed from comments. Paste payloads are documented as untrusted bytes, and the
+  Ansi16 contrast limit is stated.
 
 ## 0.5.0.0 - 2026-10-20
 

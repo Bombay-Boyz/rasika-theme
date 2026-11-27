@@ -5,14 +5,19 @@
 --
 -- Guarantees: the terminal is restored (attributes, modes, cursor) on normal exit, on exceptions and on SIGTERM /
 -- SIGHUP; the event queue is bounded, so a stalled editor stops reading instead of growing memory; resize is a
--- flag, so a burst of SIGWINCH is one event carrying the latest size.
+-- flag, so a burst of SIGWINCH is one event carrying the latest size; end of input is a STATE, not an event, so
+-- every later 'portNextEvent' answers 'PClosed' again instead of blocking forever; an unterminated bracketed paste
+-- is abandoned after 'pasteIdleMicros'; sizes are clamped to 'maxDimension'.
+--
+-- Not covered here: the terminal PALETTE. Wrap the session in 'Rasika.Terminal.withTheme' (with 'portWrite') to
+-- have colours reset on every exit path as well.
 module Rasika.Terminal.Port
   ( Config (..), defaultConfig, PortEvent (..), Port (..), withPort, withPortFds
   ) where
 
 import Control.Concurrent (forkIO, killThread, myThreadId, throwTo)
 import Control.Concurrent.STM
-import Control.Exception (IOException, bracket, bracket_, catch, onException)
+import Control.Exception (IOException, bracket, bracket_, catch, finally, onException)
 import Control.Monad (unless, void)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as BS
@@ -27,7 +32,7 @@ import System.Posix.Types (Fd)
 import System.Timeout (timeout)
 import Rasika.Terminal.Caps (Caps, detect)
 import Rasika.Terminal.Clipboard (osc52)
-import Rasika.Terminal.Frame (Frame)
+import Rasika.Terminal.Frame (Frame, clampDimension, parseDimension)
 import Rasika.Terminal.Input
 import Rasika.Terminal.Posix.Raw (withRawMode)
 import Rasika.Terminal.Posix.Winsize (getWinsize, sigWINCH)
@@ -40,12 +45,18 @@ import Rasika.Terminal.Session (Modes, defaultModes, enterBytes, leaveBytes)
 -- mean \"wait forever\" to 'timeout', and a lone Escape would never be delivered.
 --
 -- 'inputLimits' are normalised by the parser (every limit is at least 1); see 'Limits'.
-data Config = Config { sessionModes :: Modes, escapeMicros :: Int, inputLimits :: Limits, capsOverride :: Maybe Caps }
+--
+-- @pasteIdleMicros@: how long an OPEN bracketed paste may sit silent before it is abandoned and delivered as it
+-- stands, so a lost terminator cannot freeze the keyboard. Generous by design (a paste over a slow link must not
+-- be cut); @<= 0@ disables it (a paste then lasts until its terminator).
+data Config = Config
+  { sessionModes :: Modes, escapeMicros :: Int, inputLimits :: Limits, capsOverride :: Maybe Caps, pasteIdleMicros :: Int }
 
 defaultConfig :: Config
-defaultConfig = Config defaultModes 50000 defaultLimits Nothing
+defaultConfig = Config defaultModes 50000 defaultLimits Nothing 2000000
 
--- | 'PClosed': the input ended (EOF or a hung-up terminal); the editor should save and exit.
+-- | 'PClosed': the input ended (EOF or a hung-up terminal); the editor should save and exit. It is STICKY: once the
+-- queued input is drained, every further 'portNextEvent' returns it again.
 data PortEvent = PInput Event | PResize Int Int | PClosed deriving (Eq, Show)
 
 data Port = Port
@@ -68,11 +79,13 @@ withPortFds cfg fin fout body = withRawMode fin $ bracket (open fin) closeQuietl
     env <- getEnvironment
     queue <- newTBQueueIO 1024
     resizeFlag <- newTVarIO False
+    closedVar <- newTVarIO False
     presenter <- newIORef initialPresenter
     written <- newIORef (0 :: Int)
     mainThread <- myThreadId
     let write b = modifyIORef' written (+ BS.length b) >> BS.hPut hout b >> hFlush hout
-        size = fromMaybe (envSize env) <$> (maybe (getWinsize fin) (pure . Just) =<< getWinsize fout)
+        size = bounded . fromMaybe (envSize env) <$> (maybe (getWinsize fin) (pure . Just) =<< getWinsize fout)
+        bounded (c, rw) = (clampDimension c, clampDimension rw)
         caps' = fromMaybe (detect env) (capsOverride cfg)
         port = Port
           { portCaps = caps', portSize = size, portWrite = write, portClipboard = write . osc52
@@ -86,7 +99,9 @@ withPortFds cfg fin fout body = withRawMode fin $ bracket (open fin) closeQuietl
               unless (BS.null bytes) (write bytes `onException` modifyIORef' presenter invalidate)
               writeIORef presenter p'
           , portNextEvent = do
-              r <- atomically ((Left <$> (readTVar resizeFlag >>= check >> writeTVar resizeFlag False)) `orElse` (Right <$> readTBQueue queue))
+              -- Priority: a resize, then queued input, and only when both are drained, the (sticky) end of input.
+              r <- atomically (((Left <$> (readTVar resizeFlag >>= check >> writeTVar resizeFlag False)) `orElse` (Right <$> readTBQueue queue))
+                               `orElse` (Right PClosed <$ (readTVar closedVar >>= check)))
               case r of
                 Left () -> do
                   modifyIORef' presenter invalidate
@@ -102,14 +117,14 @@ withPortFds cfg fin fout body = withRawMode fin $ bracket (open fin) closeQuietl
     withHandler sigWINCH (Catch (atomically (writeTVar resizeFlag True))) $
       withHandler sigTERM (Catch (throwTo mainThread (ExitFailure 143))) $
         withHandler sigHUP (Catch (throwTo mainThread (ExitFailure 129))) $
-          bracket (forkIO (pump cfg hin queue)) killThread $ \_ ->
+          bracket (forkIO (pump cfg hin queue closedVar)) killThread $ \_ ->
             withSession write modes (body port)
   where
     -- Raw mode is entered FIRST, so the saved attributes are pristine: GHC's hSetBuffering NoBuffering on a terminal
     -- handle itself clears ICANON, which would poison the "original" if it ran before. We never use it; writes flush.
     open fd = dup fd >>= fdToHandle >>= \h -> hSetBinaryMode h True >> pure h
-    envSize env = (num "COLUMNS" 80 env, num "LINES" 24 env)
-    num k d env = fromMaybe d (lookup k env >>= \v -> case reads v of [(n, "")] | n > 0 -> Just n; _ -> Nothing)
+    envSize env = (dim "COLUMNS" 80 env, dim "LINES" 24 env)
+    dim k d env = fromMaybe d (lookup k env >>= parseDimension)
 
 -- | Install a handler for the duration of the action and put the previous one back afterwards, however it ends.
 withHandler :: Signal -> Handler -> IO a -> IO a
@@ -129,15 +144,23 @@ ignoreIO _ = pure ()
 closeQuietly :: Handle -> IO ()
 closeQuietly h = hClose h `catch` ignoreIO
 
--- | The reader: bytes to the pure parser; a bounded wait only while an escape sequence is incomplete.
-pump :: Config -> Handle -> TBQueue PortEvent -> IO ()
-pump cfg h q = loop (parser (inputLimits cfg)) `catch` \e -> ignoreIO e >> closed
+-- | The reader: bytes to the pure parser; a bounded wait only while an escape sequence is incomplete (short) or a
+-- paste is open (long). However the reader ends (EOF, a hung-up terminal, or ANY exception) it marks the input
+-- closed, so the editor is told instead of waiting forever for an event that can no longer come. An I/O error is the
+-- expected way a terminal goes away and is swallowed; any other exception is re-raised after that.
+pump :: Config -> Handle -> TBQueue PortEvent -> TVar Bool -> IO ()
+pump cfg h q closedVar = (loop (parser (inputLimits cfg)) `catch` ignoreIO) `finally` atomically (writeTVar closedVar True)
   where
     loop p = do
-      r <- if awaitingTimeout p then timeout (max 0 (escapeMicros cfg)) (BS.hGetSome h 4096) else Just <$> BS.hGetSome h 4096
+      r <- wait p
       case r of
-        Nothing -> let (es, p') = flush p in emit es >> loop p'
-        Just bs | BS.null bs -> closed
+        Nothing | isPasting p -> let (es, p') = abortPaste p in emit es >> loop p'
+                | otherwise -> let (es, p') = flush p in emit es >> loop p'
+        Just bs | BS.null bs -> pure ()
                 | otherwise -> let (es, p') = feed p bs in emit es >> loop p'
+    wait p
+      | awaitingTimeout p = timeout (max 0 (escapeMicros cfg)) fetch
+      | isPasting p && pasteIdleMicros cfg > 0 = timeout (pasteIdleMicros cfg) fetch
+      | otherwise = Just <$> fetch
+    fetch = BS.hGetSome h 4096
     emit = mapM_ (atomically . writeTBQueue q . PInput)
-    closed = void (atomically (writeTBQueue q PClosed))

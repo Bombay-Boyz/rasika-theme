@@ -513,9 +513,10 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-button:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-button:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-button[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-button:focus-visible,
 .rk-button[data-state="focus"] {
@@ -531,6 +532,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-button[aria-selected="true"],
 .rk-button[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-button[aria-current="true"],
@@ -621,9 +623,10 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-icon-button:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-icon-button:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-icon-button[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-icon-button:focus-visible,
 .rk-icon-button[data-state="focus"] {
@@ -639,6 +642,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-icon-button[aria-selected="true"],
 .rk-icon-button[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-icon-button[aria-current="true"],
@@ -682,15 +686,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-boundary);
 }
-.rk-input:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-input:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-input[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-input:focus-visible,
 .rk-input[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-input:active,
 .rk-input[aria-pressed="true"],
 .rk-input[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -700,6 +704,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-input[aria-selected="true"],
 .rk-input[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-input[aria-current="true"],
@@ -744,15 +749,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-boundary);
 }
-.rk-select:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-select:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-select[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-select:focus-visible,
 .rk-select[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-select:active,
 .rk-select[aria-pressed="true"],
 .rk-select[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -762,6 +767,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-select[aria-selected="true"],
 .rk-select[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-select[aria-current="true"],
@@ -806,15 +812,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-boundary);
 }
-.rk-checkbox:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-checkbox:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-checkbox[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-checkbox:focus-visible,
 .rk-checkbox[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-checkbox:active,
 .rk-checkbox[aria-pressed="true"],
 .rk-checkbox[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -824,6 +830,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-checkbox[aria-selected="true"],
 .rk-checkbox[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-checkbox[aria-current="true"],
@@ -868,15 +875,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-boundary);
 }
-.rk-radio:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-radio:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-radio[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-radio:focus-visible,
 .rk-radio[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-radio:active,
 .rk-radio[aria-pressed="true"],
 .rk-radio[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -886,6 +893,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-radio[aria-selected="true"],
 .rk-radio[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-radio[aria-current="true"],
@@ -930,15 +938,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-tabs:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-tabs:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-tabs[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-tabs:focus-visible,
 .rk-tabs[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-tabs:active,
 .rk-tabs[aria-pressed="true"],
 .rk-tabs[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -948,6 +956,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-tabs[aria-selected="true"],
 .rk-tabs[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-tabs[aria-current="true"],
@@ -991,9 +1000,10 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-tab:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-tab:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-tab[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-tab:focus-visible,
 .rk-tab[data-state="focus"] {
@@ -1009,6 +1019,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-tab[aria-selected="true"],
 .rk-tab[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-tab[aria-current="true"],
@@ -1052,15 +1063,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-panel:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-panel:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-panel[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-panel:focus-visible,
 .rk-panel[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-panel:active,
 .rk-panel[aria-pressed="true"],
 .rk-panel[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1070,6 +1081,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-panel[aria-selected="true"],
 .rk-panel[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-panel[aria-current="true"],
@@ -1113,15 +1125,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-card:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-card:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-card[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-card:focus-visible,
 .rk-card[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-card:active,
 .rk-card[aria-pressed="true"],
 .rk-card[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1131,6 +1143,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-card[aria-selected="true"],
 .rk-card[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-card[aria-current="true"],
@@ -1178,7 +1191,6 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-dialog[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-dialog:active,
 .rk-dialog[aria-pressed="true"],
 .rk-dialog[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1230,15 +1242,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-tooltip:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-tooltip:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-tooltip[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-tooltip:focus-visible,
 .rk-tooltip[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-tooltip:active,
 .rk-tooltip[aria-pressed="true"],
 .rk-tooltip[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1248,6 +1260,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-tooltip[aria-selected="true"],
 .rk-tooltip[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-tooltip[aria-current="true"],
@@ -1295,7 +1308,6 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-menu[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-menu:active,
 .rk-menu[aria-pressed="true"],
 .rk-menu[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1351,7 +1363,6 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-context-menu[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-context-menu:active,
 .rk-context-menu[aria-pressed="true"],
 .rk-context-menu[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1450,15 +1461,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-status-chip:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-status-chip:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-status-chip[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-status-chip:focus-visible,
 .rk-status-chip[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-status-chip:active,
 .rk-status-chip[aria-pressed="true"],
 .rk-status-chip[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1468,6 +1479,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-status-chip[aria-selected="true"],
 .rk-status-chip[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-status-chip[aria-current="true"],
@@ -1516,15 +1528,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-badge:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-badge:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-badge[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-badge:focus-visible,
 .rk-badge[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-badge:active,
 .rk-badge[aria-pressed="true"],
 .rk-badge[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1534,6 +1546,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-badge[aria-selected="true"],
 .rk-badge[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-badge[aria-current="true"],
@@ -1582,15 +1595,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-toast:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-toast:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-toast[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-toast:focus-visible,
 .rk-toast[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-toast:active,
 .rk-toast[aria-pressed="true"],
 .rk-toast[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1600,6 +1613,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-toast[aria-selected="true"],
 .rk-toast[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-toast[aria-current="true"],
@@ -1643,15 +1657,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-notification:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-notification:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-notification[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-notification:focus-visible,
 .rk-notification[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-notification:active,
 .rk-notification[aria-pressed="true"],
 .rk-notification[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1661,6 +1675,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-notification[aria-selected="true"],
 .rk-notification[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-notification[aria-current="true"],
@@ -1704,15 +1719,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-sidebar:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-sidebar:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-sidebar[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-sidebar:focus-visible,
 .rk-sidebar[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-sidebar:active,
 .rk-sidebar[aria-pressed="true"],
 .rk-sidebar[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1722,6 +1737,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-sidebar[aria-selected="true"],
 .rk-sidebar[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-sidebar[aria-current="true"],
@@ -1765,15 +1781,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-toolbar:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-toolbar:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-toolbar[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-toolbar:focus-visible,
 .rk-toolbar[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-toolbar:active,
 .rk-toolbar[aria-pressed="true"],
 .rk-toolbar[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1783,6 +1799,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-toolbar[aria-selected="true"],
 .rk-toolbar[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-toolbar[aria-current="true"],
@@ -1830,7 +1847,6 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-command-palette[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-command-palette:active,
 .rk-command-palette[aria-pressed="true"],
 .rk-command-palette[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1882,15 +1898,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-tree:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-tree:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-tree[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-tree:focus-visible,
 .rk-tree[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-tree:active,
 .rk-tree[aria-pressed="true"],
 .rk-tree[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1900,6 +1916,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-tree[aria-selected="true"],
 .rk-tree[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-tree[aria-current="true"],
@@ -1943,15 +1960,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-list:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-list:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-list[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-list:focus-visible,
 .rk-list[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-list:active,
 .rk-list[aria-pressed="true"],
 .rk-list[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -1961,6 +1978,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-list[aria-selected="true"],
 .rk-list[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-list[aria-current="true"],
@@ -2004,15 +2022,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-table:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-table:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-table[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-table:focus-visible,
 .rk-table[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-table:active,
 .rk-table[aria-pressed="true"],
 .rk-table[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -2022,6 +2040,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-table[aria-selected="true"],
 .rk-table[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-table[aria-current="true"],
@@ -2065,15 +2084,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-code-block:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-code-block:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-code-block[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-code-block:focus-visible,
 .rk-code-block[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-code-block:active,
 .rk-code-block[aria-pressed="true"],
 .rk-code-block[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -2083,6 +2102,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-code-block[aria-selected="true"],
 .rk-code-block[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-code-block[aria-current="true"],
@@ -2126,15 +2146,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-code-editor:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-code-editor:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-code-editor[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-code-editor:focus-visible,
 .rk-code-editor[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-code-editor:active,
 .rk-code-editor[aria-pressed="true"],
 .rk-code-editor[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -2144,6 +2164,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-code-editor[aria-selected="true"],
 .rk-code-editor[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-code-editor[aria-current="true"],
@@ -2187,15 +2208,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-terminal:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-terminal:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-terminal[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-terminal:focus-visible,
 .rk-terminal[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-terminal:active,
 .rk-terminal[aria-pressed="true"],
 .rk-terminal[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -2205,6 +2226,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-terminal[aria-selected="true"],
 .rk-terminal[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-terminal[aria-current="true"],
@@ -2248,15 +2270,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-diff:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-diff:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-diff[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-diff:focus-visible,
 .rk-diff[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-diff:active,
 .rk-diff[aria-pressed="true"],
 .rk-diff[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -2266,6 +2288,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-diff[aria-selected="true"],
 .rk-diff[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-diff[aria-current="true"],
@@ -2309,15 +2332,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-diagnostic:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-diagnostic:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-diagnostic[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-diagnostic:focus-visible,
 .rk-diagnostic[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-diagnostic:active,
 .rk-diagnostic[aria-pressed="true"],
 .rk-diagnostic[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -2327,6 +2350,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-diagnostic[aria-selected="true"],
 .rk-diagnostic[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-diagnostic[aria-current="true"],
@@ -2370,15 +2394,15 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
   color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-border);
 }
-.rk-type-tooltip:hover:not(:disabled):not([aria-disabled="true"]),
+.rk-type-tooltip:where(:hover:not(:disabled):not([aria-disabled="true"])),
 .rk-type-tooltip[data-state="hover"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
 }
 .rk-type-tooltip:focus-visible,
 .rk-type-tooltip[data-state="focus"] {
   border-color: var(--rasika-semantic-focus);
 }
-.rk-type-tooltip:active,
 .rk-type-tooltip[aria-pressed="true"],
 .rk-type-tooltip[data-state="active"] {
   background: var(--rasika-semantic-action);
@@ -2388,6 +2412,7 @@ code, pre, kbd { font-family: var(--rasika-type-code-family); font-size: var(--r
 .rk-type-tooltip[aria-selected="true"],
 .rk-type-tooltip[data-state="selected"] {
   background: var(--rasika-semantic-raised);
+  color: var(--rasika-semantic-foreground);
   border-color: var(--rasika-semantic-action);
 }
 .rk-type-tooltip[aria-current="true"],

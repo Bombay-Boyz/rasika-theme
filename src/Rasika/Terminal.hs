@@ -10,13 +10,20 @@
 -- > Xterm256    nearest cube/grey entry
 -- > Ansi16      one distinct slot per MEANING; backgrounds are left to the terminal
 -- > NoColour    no colour at all; italic and underline still carry comments and holes
+--
+-- The WCAG contrast audit ('Rasika.Core.Contrast') covers the 24-bit palette. At 'Ansi16' the colours are the USER's
+-- terminal palette, which no library can audit (bright black, ANSI 8, is invisible in some popular schemes); the
+-- grammar survives, the ratio is not guaranteed. 'enter' / 'withTheme' replace the sixteen slots with the brand's
+-- own where the terminal honours OSC 4, which restores the audited colours; where it does not, test the terminal.
 module Rasika.Terminal
   ( module Rasika.Terminal.Caps, module Rasika.Terminal.Attr
   , Resolved, resolve, detectEnv, detectFor, caps, baseAttr, syntaxAttr, meaningAttr, severityAttr, uiFg, uiBg, groundColour
-  , Look (..), look, swatchColour, onBg, enter, leave
+  , Look (..), look, swatchColour, onBg, enter, leave, withTheme, withThemeWith
   , PaletteScope (..), enterWith, leaveWith
   ) where
 
+import Control.Exception (IOException, bracket_, onException, try)
+import Control.Monad (unless, void)
 import Data.Array (Array, listArray, (!))
 import Numeric (showHex)
 import System.Environment (getEnvironment)
@@ -172,6 +179,22 @@ leaveWith scopes c
 -- | Session end for every scope.
 leave :: Caps -> String
 leave = leaveWith everything
+
+-- | Run an action with the theme's colours applied, and ALWAYS reset them afterwards: on a normal return, on an
+-- exception, and when the process is told to stop (an asynchronous exception unwinds through here), so a crash
+-- cannot leave the user's terminal recoloured. @write@ is how bytes reach the terminal (e.g. 'Rasika.Terminal.Port.portWrite',
+-- or @putStr@). The reset is best effort: if the terminal is already gone (a closed pipe) the failure to write it is
+-- swallowed, so it can never replace the exception that is actually unwinding. Every scope: what a full-screen editor
+-- wants; a program that prints into the user's scrollback should use 'withThemeWith' with fewer.
+withTheme :: (String -> IO ()) -> Caps -> Theme -> IO a -> IO a
+withTheme = withThemeWith everything
+
+-- | 'withTheme' for the chosen scopes only: 'enterWith' on the way in, the matching 'leaveWith' on EVERY way out.
+withThemeWith :: [PaletteScope] -> (String -> IO ()) -> Caps -> Theme -> IO a -> IO a
+withThemeWith scopes write c th = bracket_ (put (enterWith scopes c th) `onException` restore) restore
+  where
+    put s = unless (null s) (write s)
+    restore = void (try (put (leaveWith scopes c)) :: IO (Either IOException ()))
 
 osc :: String -> Rgb -> String
 osc n (Rgb r g b) = "\ESC]" ++ n ++ ";rgb:" ++ two r ++ "/" ++ two g ++ "/" ++ two b ++ "\ESC\\"

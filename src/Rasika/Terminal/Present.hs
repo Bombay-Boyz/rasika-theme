@@ -14,7 +14,7 @@ import Data.ByteString (ByteString)
 import Data.Maybe (fromMaybe)
 import Rasika.Terminal.Attr (Attr, plain)
 import Rasika.Terminal.Diff (diffFrame, encode)
-import Rasika.Terminal.Frame (Frame, blankFrame)
+import Rasika.Terminal.Frame (Frame, blankFrame, frameCols, frameHeight)
 import Rasika.Terminal.Input.Encode (encodeUtf8)
 
 data Presenter = Presenter { lastFrame :: Maybe Frame, pen :: Attr, lastCursor :: Maybe (Maybe (Int, Int)) }
@@ -26,10 +26,13 @@ initialPresenter = Presenter Nothing plain Nothing
 invalidate :: Presenter -> Presenter
 invalidate p = p {lastFrame = Nothing, lastCursor = Nothing}
 
--- | @present p frame cursor@: bytes to write, and the new state. @cursor@ is 0-based (row, column) or hidden.
+-- | @present p frame cursor@: bytes to write, and the new state. @cursor@ is 0-based (row, column) or hidden. A
+-- cursor outside the frame is clamped into it (it can never produce a malformed sequence), and with an empty frame
+-- there is nowhere to put it, so it is hidden.
 present :: Presenter -> Frame -> Maybe (Int, Int) -> (ByteString, Presenter)
-present p f cur = (bytes, p {lastFrame = Just f, pen = pen', lastCursor = Just cur})
+present p f requested = (bytes, p {lastFrame = Just f, pen = pen', lastCursor = Just cur})
   where
+    cur = clampCursor f requested
     ops = diffFrame (fromMaybe (blankFrame plain 0 0) (lastFrame p)) f
     (body, pen') = encode (pen p) ops
     unchanged = null ops && lastCursor p == Just cur
@@ -37,5 +40,9 @@ present p f cur = (bytes, p {lastFrame = Just f, pen = pen', lastCursor = Just c
       | unchanged = ""
       | null ops = encodeUtf8 (place cur)
       | otherwise = encodeUtf8 ("\ESC[?2026h\ESC[?25l" ++ body ++ place cur ++ "\ESC[?2026l")
+    clampCursor fr = \case
+      Just (r, c) | frameHeight fr > 0 && frameCols fr > 0 ->
+        Just (max 0 (min (frameHeight fr - 1) r), max 0 (min (frameCols fr - 1) c))
+      _ -> Nothing
     place Nothing = "\ESC[?25l"
     place (Just (r, c)) = "\ESC[" ++ show (r + 1) ++ ";" ++ show (c + 1) ++ "H\ESC[?25h"

@@ -58,6 +58,9 @@ parts:
 
 `enter` and `leave` use every scope. The reset restores the terminal's configured defaults, not the previous values.
 
+Prefer `withTheme` (every scope) or `withThemeWith` (the scopes you choose) to calling the pair yourself: they write the
+reset on every exit path, including an exception or SIGTERM, so a crash cannot leave the user's terminal recoloured.
+
 ## A website
 
 Link `css/rasika.css`, set `data-theme="dark|light|auto"` (and optionally `data-density="compact"`), and use

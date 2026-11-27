@@ -18,6 +18,14 @@
 -- (The round-trip law found one real ambiguity while it was being written: modified F3 as @CSI 1;m R@ collides
 -- with a cursor report, so the canonical form is @CSI 13;m ~@, which kitty also recommends.)
 --
+-- Hostile or broken input is contained, never interpreted: an over-long CSI or OSC is reported once as
+-- 'EUnknown' and the REST of that sequence is discarded up to its terminator (so a long run of digits can never
+-- leak out as typed characters); an unterminated bracketed paste is abandoned by 'abortPaste' (the reader calls
+-- it after a long idle period) so a lost terminator cannot freeze the keyboard; and kitty private-use key codes
+-- (keypad, media and lock keys) are 'EUnknown', never typed text. 'EPaste' payloads are raw bytes: a pasted
+-- @ESC[201~@ ends the paste early (inherent to the protocol), so an editor must treat the payload as untrusted
+-- text and strip control characters before inserting it.
+--
 -- Ambiguities that remain in legacy (non-kitty) input, resolved and documented: @CSI 1;m R@ is read as a cursor
 -- report, never as modified F3; @ESC ESC@ is Escape followed by whatever comes next; @Alt+[@, @Alt+O@ and
 -- @Alt+]@ cannot be distinguished from sequence introducers (they arrive correctly under the kitty protocol).
@@ -25,6 +33,7 @@
 module Rasika.Terminal.Input
   ( Event (..), Key (..), Mods (..), noMods, Phase (..), MouseKind (..), MouseButton (..)
   , Limits (..), defaultLimits, Parser, parser, feed, flush, parseAll, pendingBytes, awaitingTimeout
+  , isPasting, abortPaste
   ) where
 
 import Data.Bits (shiftL, (.&.), (.|.))
@@ -81,7 +90,10 @@ defaultLimits = Limits 256 4096 (4 * 1024 * 1024)
 -- | Reversed payload chunks, their total length, and the few trailing bytes that might still become the terminator.
 data PasteState = PasteState [ByteString] Int ByteString
 
-data Mode = Normal | Paste PasteState
+-- | Which kind of over-long sequence is being discarded.
+data Tail = CsiTail | OscTail
+
+data Mode = Normal | Paste PasteState | Discard Tail
 
 data Parser = Parser { limits :: Limits, mode :: Mode, pending :: ByteString }
 
@@ -93,13 +105,29 @@ pendingBytes :: Parser -> Int
 pendingBytes p = BS.length (pending p) + case mode p of
   Normal -> 0
   Paste (PasteState _ n c) -> n + BS.length c
+  Discard _ -> 0
 
--- | Is an escape timeout meaningful right now? True when an incomplete sequence is buffered (and we are not
--- inside a paste, which never times out). The reader waits with a timeout exactly then, and calls 'flush' on expiry.
+-- | Is an escape timeout meaningful right now? True when an incomplete sequence is buffered, or the tail of an
+-- over-long one is being discarded (the timeout then ends the discard). False inside a paste, which has its own
+-- much longer timeout ('isPasting' / 'abortPaste'). The reader waits with a timeout exactly when this is True,
+-- and calls 'flush' on expiry.
 awaitingTimeout :: Parser -> Bool
-awaitingTimeout p = case mode p of Normal -> not (BS.null (pending p)); Paste _ -> False
+awaitingTimeout p = case mode p of Normal -> not (BS.null (pending p)); Paste _ -> False; Discard _ -> True
 
-data Result = Emit Event ByteString | Begin ByteString | Wait
+-- | Is a bracketed paste open (its terminator not yet seen)?
+isPasting :: Parser -> Bool
+isPasting p = case mode p of Paste _ -> True; _ -> False
+
+-- | Abandon an open paste whose terminator never arrived: emit what has accumulated as one 'EPaste' and return to
+-- normal mode. The reader calls this after a long idle period, so a lost terminator cannot leave the keyboard
+-- swallowed forever. Does nothing outside a paste.
+abortPaste :: Parser -> ([Event], Parser)
+abortPaste p = case mode p of
+  Paste (PasteState acc _ held') -> ([EPaste (BS.concat (reverse acc) <> held')], parser (limits p))
+  _ -> ([], p)
+
+-- | 'Cut' reports an over-long sequence and says which kind of tail to discard from the remaining bytes.
+data Result = Emit Event ByteString | Cut Event Tail ByteString | Begin ByteString | Wait
 
 pasteEnd :: ByteString
 pasteEnd = "\ESC[201~"
@@ -112,6 +140,7 @@ feed :: Parser -> ByteString -> ([Event], Parser)
 feed p new = case mode p of
   Normal -> normal (limits p) (pending p <> new)
   Paste ps -> inPaste (limits p) ps new
+  Discard t -> discard (limits p) t (pending p <> new)
 
 normal :: Limits -> ByteString -> ([Event], Parser)
 normal lim = go []
@@ -121,7 +150,29 @@ normal lim = go []
       | otherwise = case parseOne lim s of
           Wait -> (reverse evs, (parser lim) {pending = s})
           Emit e rest -> go (e : evs) rest
+          Cut e t rest -> let (more, p') = discard lim t rest in (reverse (e : evs) ++ more, p')
           Begin rest -> let (more, p') = inPaste lim (PasteState [] 0 BS.empty) rest in (reverse evs ++ more, p')
+
+-- | Throw away the rest of an over-long sequence, then carry on in normal mode. A CSI tail is the parameter and
+-- intermediate bytes plus its final byte; an OSC tail runs to BEL or ST. Only the bytes decide where it ends, so
+-- chunking cannot change the result; a split ST keeps its ESC in 'pending'.
+discard :: Limits -> Tail -> ByteString -> ([Event], Parser)
+discard lim t s = case t of
+  CsiTail ->
+    let rest = BS.dropWhile (\b -> b >= 0x20 && b <= 0x3F) s
+    in case BS.uncons rest of
+         Nothing -> ([], (parser lim) {mode = Discard CsiTail})
+         Just (f, r) | f >= 0x40 && f <= 0x7E -> normal lim r
+                     | otherwise -> normal lim rest
+  OscTail ->
+    let after = BS.dropWhile (\b -> b /= 0x07 && b /= 0x1B) s
+    in case BS.uncons after of
+         Nothing -> ([], (parser lim) {mode = Discard OscTail})
+         Just (0x07, r) -> normal lim r
+         Just (_, r) -> case BS.uncons r of
+           Nothing -> ([], (parser lim) {mode = Discard OscTail, pending = after})
+           Just (0x5C, r') -> normal lim r'
+           Just _ -> normal lim after
 
 -- | Accumulate a paste as a reversed chunk list (no quadratic copying), emitting 'maxPaste'-sized events whenever
 -- that much has arrived. The final remainder (possibly empty) is emitted at the terminator. The emitted sequence
@@ -160,10 +211,11 @@ drain lim acc n
 -- > a cut-off UTF-8 sequence      U+FFFD
 -- > any other incomplete protocol (a CSI or OSC with parameters or payload, …)  EUnknown carrying the original bytes
 --
--- Mid-paste there is nothing to flush: a paste never times out.
+-- Mid-paste there is nothing to flush (see 'abortPaste'); a discard in progress simply ends.
 flush :: Parser -> ([Event], Parser)
 flush p = case (mode p, BS.unpack (pending p)) of
   (Paste _, _) -> ([], p)
+  (Discard _, _) -> ([], parser (limits p))
   (Normal, []) -> ([], p)
   (Normal, [0x1B]) -> ([key KEscape noMods], parser (limits p))
   (Normal, [0x1B, b]) | b >= 0x20 && b < 0x7F -> ([key (KChar (chr (fromIntegral b))) noMods {alt = True}], parser (limits p))
@@ -250,7 +302,7 @@ ss3Key = \case
 -- arrived, so the decision depends on the bytes and never on how they were split into reads (chunk law).
 osc :: Limits -> ByteString -> Result
 osc lim r
-  | BS.length body >= maxOsc lim = Emit (EUnknown ("\ESC]" <> BS.take (maxOsc lim) body)) (BS.drop (maxOsc lim) r)
+  | BS.length body >= maxOsc lim = Cut (EUnknown ("\ESC]" <> BS.take (maxOsc lim) body)) OscTail (BS.drop (maxOsc lim) r)
   | otherwise = case BS.uncons after of
       Nothing -> Wait
       Just (0x07, r') -> Emit (reply body) r'
@@ -266,7 +318,7 @@ osc lim r
 
 csi :: Limits -> ByteString -> Result
 csi lim r
-  | BS.length body >= maxSequence lim = Emit (EUnknown ("\ESC[" <> BS.take (maxSequence lim) body)) (BS.drop (maxSequence lim) r)
+  | BS.length body >= maxSequence lim = Cut (EUnknown ("\ESC[" <> BS.take (maxSequence lim) body)) CsiTail (BS.drop (maxSequence lim) r)
   | otherwise = case BS.uncons rest of
       Nothing -> Wait
       Just (f, r')
@@ -354,7 +406,9 @@ kittyKey = \case
   27 -> Just KEscape
   127 -> Just KBackspace
   8 -> Just KBackspace
-  c | c >= 0x20 && c <= 0x10FFFF && not (c >= 0xD800 && c <= 0xDFFF) -> Just (KChar (chr c))
+  -- Private-use code points are the kitty protocol's names for keys that have no character (keypad, media,
+  -- lock and modifier keys): they are not text and must never be delivered as typed characters.
+  c | c >= 0x20 && c <= 0x10FFFF && not (c >= 0xD800 && c <= 0xDFFF) && not (c >= 0xE000 && c <= 0xF8FF) -> Just (KChar (chr c))
   _ -> Nothing
 
 tildeKey :: Int -> Maybe Key

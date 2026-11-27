@@ -1,0 +1,11 @@
+# Keep CI actions and the smoke test's npm lockfile current, so pinned versions do not silently age.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /smoke
+    schedule:
+      interval: weekly

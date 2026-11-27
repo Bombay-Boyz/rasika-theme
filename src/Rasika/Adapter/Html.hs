@@ -1,9 +1,9 @@
 -- | HTML fragments for the gallery, rendered from the canon. They use ONLY generated classes and variables:
 -- the gallery proves the tokens are expressive enough, it does not restyle anything by hand.
-module Rasika.Adapter.Html (fragments) where
+module Rasika.Adapter.Html (fragments, markerNames, templateProblems) where
 
 import Data.Char (isSpace)
-import Data.List (intercalate)
+import Data.List (dropWhileEnd, intercalate, isInfixOf, nub)
 import Rasika.Adapter.Svg (iconSvg, sprite)
 import Rasika.Core.Brand (Mode (..), Swatch, swatch)
 import Rasika.Core.Colour (hex)
@@ -71,10 +71,33 @@ editorTable = table ["Scope", "Colour"] [[el "code" [] ("editor." ++ kebab (show
 chipVar :: String -> String
 chipVar v = el "span" [("class", "chip"), ("title", v), ("style", "background: var(--rasika-" ++ v ++ ")")] ""
 
--- | Marker name → fragment. The template places each with a line holding @<!--@name-->@.
+-- | Marker name → fragment. The template places each with a line holding only @<!--@name-->@. Line endings are
+-- normalised (a CRLF template renders exactly like an LF one) and surrounding whitespace on a marker line is
+-- ignored, so an invisible difference in the template can no longer leave a marker silently unexpanded.
 fragments :: String -> String
-fragments = unlines . concatMap expand . lines
-  where
-    expand l = maybe [l] (: []) (lookup (dropWhile isSpace l) table')
-    table' = [ ("<!--@colours-->", colourTable), ("<!--@semantics-->", semanticTable), ("<!--@icons-->", iconGrid), ("<!--@components-->", componentMatrix)
-             , ("<!--@syntax-->", syntaxBlock), ("<!--@diagnostics-->", diagnostics), ("<!--@editor-->", editorTable), ("<!--@contrast-->", contrastHtml), ("<!--@types-->", typeSpecimens), ("<!--@sprite-->", sprite) ]
+fragments = unlines . concatMap expand . templateLines
+  where expand l = maybe [l] (: []) (lookup (trim l) markerTable)
+
+-- | The template's lines with any carriage return removed.
+templateLines :: String -> [String]
+templateLines = map (dropWhileEnd (== '\r')) . lines
+
+trim :: String -> String
+trim = dropWhileEnd isSpace . dropWhile isSpace
+
+-- | Every marker the template must contain.
+markerNames :: [String]
+markerNames = map fst markerTable
+
+-- | What is wrong with a template, if anything: a marker that is missing (a whole section would silently vanish),
+-- used twice (duplicate content and ids), unknown or misspelt, or not alone on its line. Empty means usable.
+templateProblems :: String -> [String]
+templateProblems t =
+  ["marker missing from the template: " ++ m | m <- markerNames, m `notElem` onOwnLine]
+    ++ ["marker used more than once: " ++ m | m <- nub onOwnLine, length (filter (== m) onOwnLine) > 1]
+    ++ ["unknown marker or marker not alone on its line: " ++ trim l | l <- templateLines t, "<!--@" `isInfixOf` l, trim l `notElem` markerNames]
+  where onOwnLine = [trim l | l <- templateLines t, trim l `elem` markerNames]
+
+markerTable :: [(String, String)]
+markerTable = [ ("<!--@colours-->", colourTable), ("<!--@semantics-->", semanticTable), ("<!--@icons-->", iconGrid), ("<!--@components-->", componentMatrix)
+      , ("<!--@syntax-->", syntaxBlock), ("<!--@diagnostics-->", diagnostics), ("<!--@editor-->", editorTable), ("<!--@contrast-->", contrastHtml), ("<!--@types-->", typeSpecimens), ("<!--@sprite-->", sprite) ]

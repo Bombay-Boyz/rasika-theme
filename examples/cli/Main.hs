@@ -32,7 +32,7 @@ main = do
   env <- getEnvironment
   out <- detectFor stdout
   let theme = themeOf (chooseMode env Nothing)
-      resolved = fmap (\c -> resolve c theme) out
+      resolved = fmap (`resolve` theme) out
       sev s = paint resolved (`severityAttr` s)
       dim = paint resolved (`meaningAttr` Subtle)
   putStrLn (sev DError "error" ++ ": could not compile `ledger-parse`")

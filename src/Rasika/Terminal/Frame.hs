@@ -4,6 +4,7 @@
 --
 -- > every Row covers exactly `frameCols` columns        (mkRow pads, truncates, never splits a wide cell)
 -- > every Frame has exactly `frameHeight` rows           (mkFrame pads and truncates)
+-- > every Frame is at most 'maxDimension' in each direction  (a hostile or broken size cannot exhaust memory)
 --
 -- Width is NOT decided here. Segmenting text into clusters and measuring them is the job of one shared width
 -- authority (ADR 0002); callers inject it by producing cells with 'mkCell'.
@@ -16,9 +17,10 @@ module Rasika.Terminal.Frame
   ( Cell, cluster, cwidth, cattr, mkCell, controlGlyph, blank
   , Row, rowCells, mkRow
   , Frame, frameCols, frameHeight, frameRows, mkFrame, blankFrame
+  , maxDimension, clampDimension, parseDimension
   ) where
 
-import Data.Char (chr, isControl, ord)
+import Data.Char (chr, isControl, isDigit, ord)
 import Rasika.Terminal.Attr (Attr)
 
 data Cell = Cell { cluster :: String, cwidth :: Int, cattr :: Attr } deriving (Eq, Show)
@@ -69,12 +71,32 @@ mkRow pad n = Row . fit n
 
 data Frame = Frame { frameCols :: Int, frameHeight :: Int, frameRows :: [Row] } deriving (Eq, Show)
 
--- | Rows are re-fitted to the width, and the list is padded or cut to the height.
+-- | The largest frame in either direction. A terminal can report any 16-bit size and an environment variable can
+-- say anything, yet presenting a frame costs time and memory proportional to its area; 2048 x 2048 is far beyond
+-- any real window (a 4K screen at a tiny font is a few hundred columns) and presents in a fraction of a second.
+maxDimension :: Int
+maxDimension = 2048
+
+-- | Force a size into @[0, 'maxDimension']@.
+clampDimension :: Int -> Int
+clampDimension = max 0 . min maxDimension
+
+-- | A terminal size taken from TEXT (the COLUMNS / LINES environment variables): decimal digits only, at most
+-- five of them, so it can neither be negative nor overflow (@reads@ at 'Int' silently wraps), and zero means
+-- "unknown". A value above 'maxDimension' is clamped to it.
+parseDimension :: String -> Maybe Int
+parseDimension s
+  | not (null s), length s <= 5, all isDigit s, n > 0 = Just (clampDimension n)
+  | otherwise = Nothing
+  where n = read s :: Int
+
+-- | Rows are re-fitted to the width, and the list is padded or cut to the height. Both sizes are clamped to
+-- @[0, 'maxDimension']@.
 mkFrame :: Attr -> Int -> Int -> [Row] -> Frame
 mkFrame pad c r rs = Frame c' r' (take r' (map (mkRow pad c' . rowCells) rs ++ repeat (mkRow pad c' [])))
   where
-    c' = max 0 c
-    r' = max 0 r
+    c' = clampDimension c
+    r' = clampDimension r
 
 blankFrame :: Attr -> Int -> Int -> Frame
 blankFrame pad c r = mkFrame pad c r []

@@ -85,10 +85,10 @@ integrationSpec = do
 
   describe "the canon is well-formed (a duplicate name would silently corrupt every adapter)" $ do
     it "has unique entry names" $ do
-      let names = map (segs) canonical
+      let names = map segs canonical
       length (nub names) `shouldBe` length names
     it "has no empty path and no empty segment" $
-      mapM_ (\e -> segs e `shouldSatisfy` (\p -> not (null p) && all (not . null) p)) canonical
+      mapM_ (\e -> segs e `shouldSatisfy` (\p -> not (null p) && not (any null p))) canonical
     it "never lets a name be both a value and a group (JSON would merge them)" $ do
       let names = map segs canonical
           prefixes = [take n p | p <- names, n <- [1 .. length p - 1]]
@@ -102,7 +102,7 @@ integrationSpec = do
       ansiConformance `shouldSatisfy` isInfixOf "## Light"
       ansiConformance `shouldSatisfy` isInfixOf "| Meaning | 24-bit | 256 | 16 | none |"
     it "is plain text: the ESC byte is written as \\e, never embedded" $
-      ansiConformance `shouldSatisfy` (not . elem '\ESC')
+      ansiConformance `shouldSatisfy` notElem '\ESC'
     it "differs between modes (it would be useless if it ignored the theme)" $
       resolveMode Dark `shouldNotBe` resolveMode Light
   where
