@@ -6,7 +6,7 @@
 -- miss fails the build and a fixed one forces the entry's removal. The palette is adjusted to pass only where
 -- decision D3 says so ('Rasika.Core.Brand.departures'); thresholds are never weakened.
 module Rasika.Core.Contrast
-  ( Usage (..), Backdrop (..), Row (..), required, usageOf, backdropRgb, audit, passes, failures, waivers
+  ( Usage (..), Backdrop (..), Row (..), required, usageOf, backdropRgb, audit, passes, failures, waivers, waivedMeanings, waiverCue
   ) where
 
 import qualified Data.Map.Strict as M
@@ -62,3 +62,13 @@ failures = [(rMode r, rFg r, rBg r) | r <- audit, not (passes r)]
 -- they were adjusted ('Rasika.Core.Brand.departures').
 waivers :: [(Mode, Swatch, Backdrop)]
 waivers = [(Light, Saffron, bg) | bg <- OnSelection : map OnGround everything]
+
+-- | The ONLY meanings a waiver may cover. Text is never waived (there are no text waivers), and neither is any
+-- essential control edge: the waiver is confined to the saffron "you are here" mark, and a test fails if it spreads.
+waivedMeanings :: [Meaning]
+waivedMeanings = [Current]
+
+-- | What carries the same information when the saffron mark is below 3:1. The generated report prints it next to the
+-- waivers, so a reader can judge the exception without reading the source. None of these depends on the saffron mark.
+waiverCue :: String
+waiverCue = "Position is also carried by the current-line plane, the active tab's raised surface and its text weight (shape, surface and weight, not colour alone)."

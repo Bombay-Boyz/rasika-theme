@@ -17,7 +17,10 @@ import Emulator (emulate, toySegment)
 import Gen (genCells, genFrame, genPair)
 import CascadeSpec (cascadeSpec)
 import FontSpec (fontSpec)
+import DtcgSpec (dtcgSpec)
+import GenerateSpec (generateSpec)
 import HardeningSpec (hardeningSpec)
+import HtmlSpec (htmlSpec)
 import IntegrationSpec (integrationSpec)
 import InputSpec (inputSpec)
 import RobustSpec (robustSpec)
@@ -246,6 +249,16 @@ suite = do
     it "the single remaining exception is the raw-saffron mark in light: glyph use only, never below 1.5:1; no text is waived" $ do
       [m | (m, _, _) <- waivers, m /= Light] `shouldBe` []
       [fg | (_, fg, _) <- waivers, fg /= Saffron] `shouldBe` []
+    it "a waiver can only ever cover the saffron 'current' mark: never text, never a control's edge or focus ring (A11Y-01)" $ do
+      let waivedRows = [r | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers]
+      (nub (concatMap rMeanings waivedRows), [rUse r | r <- waivedRows, rUse r /= GlyphUse]) `shouldBe` (waivedMeanings, [])
+      waivedMeanings `shouldBe` [Mn.Current]
+      -- none of the non-waivable meanings has any row that fails
+      [rMeanings r | r <- audit, not (passes r), any (`notElem` waivedMeanings) (rMeanings r)] `shouldBe` []
+    it "the waiver's compensating cue is recorded, and the generated report prints the waivers and the cue" $ do
+      waiverCue `shouldSatisfy` ("current-line plane" `isInfixOf`)
+      let report = fromMaybe "" (lookup "docs/generated/accessibility.md" (artifacts ""))
+      ("## Waivers" `isInfixOf` report, waiverCue `isInfixOf` report, (show (length waivers) ++ " rows are waived") `isInfixOf` report) `shouldBe` (True, True, True)
       [rUse r | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers, rUse r /= GlyphUse] `shouldBe` []
       minimum [contrast (swatch m Saffron) (backdropRgb m bg) | (m, Saffron, bg) <- waivers] `shouldSatisfy` (>= 1.5)
     it "comments are text like any other: AA (4.5:1) on every backdrop in both modes, and there is no quieter tier" $ do
@@ -475,6 +488,9 @@ suite = do
   inputSpec
   sessionSpec
   hardeningSpec
+  htmlSpec
+  generateSpec
+  dtcgSpec
   integrationSpec
   fontSpec
   cascadeSpec

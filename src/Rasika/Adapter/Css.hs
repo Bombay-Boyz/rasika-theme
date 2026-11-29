@@ -28,6 +28,7 @@ val m v = case forMode m v of
   VMs n -> show n ++ "ms"
   VHundredths n -> hundredths n
   VInt n -> show n
+  VWeight n -> show n
   VStack ss -> intercalate ", " (map quote ss)
   VText t -> t
   VByMode _ _ -> ""
@@ -62,7 +63,7 @@ stylesheet = concat
   , block ":root, [data-theme=\"dark\"]" themeDark, "\n"
   , "@media (prefers-color-scheme: light) {\n" ++ block "  :root[data-theme=\"auto\"]" themeLight ++ "}\n\n"
   , block "[data-theme=\"light\"]" themeLight, "\n"
-  , block "[data-density=\"compact\"]" compact, "\n", reducedMotion, "\n", baseRules, "\n"
+  , block "[data-density=\"compact\"]" compact, "\n", reducedMotion, "\n", forcedColors, "\n", baseRules, "\n"
   , unlines (concatMap typeClass everything), unlines (concatMap componentRules everything)
   , unlines (map syntaxRule everything), unlines (map diagnosticRule everything) ]
   where
@@ -89,6 +90,22 @@ fonts = unlines (map face fontFiles)
 
 reducedMotion :: String
 reducedMotion = "@media (prefers-reduced-motion: reduce) {\n  :root {\n" ++ unlines ["    --rasika-motion-" ++ slug x ++ ": 0ms;" | x <- (everything :: [Motion])] ++ "  }\n}\n"
+
+-- | Windows High Contrast and other forced-colour modes replace every author colour with the user's system colours and
+-- drop backgrounds, so a state carried by FILL alone disappears. This block states each such cue a second way, with
+-- outlines (which take no space, so nothing moves) and border styles, using only system colours. It changes nothing
+-- outside forced-colour mode.
+forcedColors :: String
+forcedColors = unlines
+  [ "@media (forced-colors: active) {"
+  , "  :where([class^=\"rk-\"], [class*=\" rk-\"]):focus-visible,"
+  , "  [data-state=\"focus\"] { outline: 2px solid Highlight; outline-offset: 2px; }"
+  , "  [data-state=\"selected\"], [data-state=\"current\"], [aria-selected=\"true\"], [aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }"
+  , "  [data-state=\"modified\"] { border-style: dashed; }"
+  , "  [data-state=\"error\"], [aria-invalid=\"true\"] { border-style: double; border-width: 3px; }"
+  , "  [data-state=\"warning\"] { border-style: dashed; border-width: 2px; }"
+  , "  [data-state=\"disabled\"], :where([class^=\"rk-\"], [class*=\" rk-\"]):disabled, [aria-disabled=\"true\"] { color: GrayText; border-color: GrayText; border-style: dotted; }"
+  , "}" ]
 
 sem :: String -> String
 sem s = "var(--rasika-semantic-" ++ s ++ ")"

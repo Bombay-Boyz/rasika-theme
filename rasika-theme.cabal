@@ -1,6 +1,6 @@
 cabal-version:      3.0
 name:               rasika-theme
-version:            0.5.1.0
+version:            0.6.0.0
 synopsis:           Rasika design system: a typed canon with ANSI, CSS and JSON adapters
 description:
   The visual identity of the Rasika Haskell editor and website as a typed, total, platform-independent
@@ -24,6 +24,7 @@ data-files:         assets/mark/rasika-mark.png
 extra-source-files:
   tokens/*.json
   themes/*.json
+  dtcg/*.json
   css/*.css
   assets/icons/*.svg
   assets/mark/*.png
@@ -82,6 +83,8 @@ library
     Rasika.Core.Canon
     Rasika.Core.Contrast
     Rasika.Adapter.Json
+    Rasika.Adapter.JsonValue
+    Rasika.Adapter.Dtcg
     Rasika.Terminal
     Rasika.Terminal.Attr
     Rasika.Terminal.Clipboard
@@ -116,11 +119,19 @@ library port
   if os(windows)
     buildable: False
 
+-- The filesystem half of the generator (staging, commit with rollback, locking). Internal: it exists so that its failure
+-- paths can be tested by injecting failures, and is not part of the package's API.
+library generate
+  import:           warnings
+  hs-source-dirs:   gen
+  exposed-modules:  Rasika.Generate
+  build-depends:    base >=4.17 && <5, directory >=1.3 && <1.4, filepath >=1.4 && <1.6
+
 executable rasika-generate
   import:           warnings
   hs-source-dirs:   app
   main-is:          Generate.hs
-  build-depends:    base, rasika-theme, directory >=1.3 && <1.4, filepath >=1.4 && <1.6
+  build-depends:    base, rasika-theme, rasika-theme:generate, directory >=1.3 && <1.4
 
 -- The reference for a program that is not an editor: output detection, foreground-only colour, no palette changes.
 executable rasika-cli-demo
@@ -140,8 +151,8 @@ test-suite rasika-theme-test
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test
   main-is:          Spec.hs
-  other-modules:    CascadeSpec, Emulator, FontSpec, Gen, HardeningSpec, InputSpec, IntegrationSpec, RobustSpec, SessionSpec
-  build-depends:    base, rasika-theme, hspec >=2.10 && <2.12, QuickCheck >=2.14 && <2.16, bytestring, text, directory >=1.3 && <1.4, filepath >=1.4 && <1.6, containers
+  other-modules:    CascadeSpec, DtcgSpec, Emulator, FontSpec, Gen, GenerateSpec, HardeningSpec, HtmlSpec, InputSpec, IntegrationSpec, RobustSpec, SessionSpec
+  build-depends:    base, rasika-theme, rasika-theme:generate, hspec >=2.10 && <2.12, QuickCheck >=2.14 && <2.16, bytestring, text, directory >=1.3 && <1.4, filepath >=1.4 && <1.6, containers
 
 -- Stage-0 spike (ADR 0001): the real stack on a real terminal, with a measurement report.
 executable rasika-spike

@@ -448,6 +448,16 @@
   }
 }
 
+@media (forced-colors: active) {
+  :where([class^="rk-"], [class*=" rk-"]):focus-visible,
+  [data-state="focus"] { outline: 2px solid Highlight; outline-offset: 2px; }
+  [data-state="selected"], [data-state="current"], [aria-selected="true"], [aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+  [data-state="modified"] { border-style: dashed; }
+  [data-state="error"], [aria-invalid="true"] { border-style: double; border-width: 3px; }
+  [data-state="warning"] { border-style: dashed; border-width: 2px; }
+  [data-state="disabled"], :where([class^="rk-"], [class*=" rk-"]):disabled, [aria-disabled="true"] { color: GrayText; border-color: GrayText; border-style: dotted; }
+}
+
 html { background: var(--rasika-semantic-canvas); color: var(--rasika-semantic-foreground); font-family: var(--rasika-type-body-family); font-size: var(--rasika-type-body-size); font-weight: var(--rasika-type-body-weight); line-height: var(--rasika-type-body-leading); }
 a { color: var(--rasika-semantic-link); }
 :focus-visible { outline: var(--rasika-focus-ring-width) solid var(--rasika-semantic-focus); outline-offset: var(--rasika-focus-ring-offset); }

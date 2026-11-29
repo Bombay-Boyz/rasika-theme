@@ -25,9 +25,9 @@ source-repository head
   subdir:   rasika-theme-vty
 
 flag vty6
-  description: Build against vty >= 6 (needs vty-crossplatform for mkVty). The solver turns this off to use vty 5.x
-  default:     True
-  manual:      False
+  description: Build against vty >= 6 (needs vty-crossplatform for mkVty). OFF by default and manual: the configuration CI builds and the README verifies is vty 5.38; vty 6 is opt-in (-f vty6) until it has been compiled and tested.
+  default:     False
+  manual:      True
 
 flag werror
   description: Treat warnings as errors (development and CI)
@@ -48,7 +48,7 @@ library
   import:           warnings
   hs-source-dirs:   src
   exposed-modules:  Rasika.Terminal.Vty
-  build-depends:    base >=4.17 && <5, rasika-theme >=0.3.1 && <0.6
+  build-depends:    base >=4.17 && <5, rasika-theme >=0.6 && <0.7
   if flag(vty6)
     build-depends:  vty >=6 && <7
   else

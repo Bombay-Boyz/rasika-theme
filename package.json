@@ -1,0 +1,34 @@
+{
+  "name": "@bombay-boyz/rasika-theme",
+  "version": "0.6.0",
+  "description": "The Rasika design system as plain files: CSS custom properties, strict DTCG 2025.10 tokens, Rasika JSON, fonts and icons. Generated from one typed canon; no JavaScript.",
+  "keywords": ["design-tokens", "dtcg", "css-custom-properties", "theme", "dark-mode", "rasika"],
+  "license": "MIT",
+  "homepage": "https://github.com/Bombay-Boyz/rasika-theme#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/Bombay-Boyz/rasika-theme.git" },
+  "bugs": { "url": "https://github.com/Bombay-Boyz/rasika-theme/issues" },
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "files": [
+    "css/",
+    "tokens/",
+    "themes/",
+    "dtcg/",
+    "assets/fonts/*.woff2",
+    "assets/fonts/OFL-*.txt",
+    "assets/fonts/README.md",
+    "assets/icons/",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    "./css/*": "./css/*",
+    "./tokens/*": "./tokens/*",
+    "./themes/*": "./themes/*",
+    "./dtcg/*": "./dtcg/*",
+    "./assets/fonts/*": "./assets/fonts/*",
+    "./assets/icons/*": "./assets/icons/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": { "access": "public" }
+}

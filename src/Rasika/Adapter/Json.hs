@@ -2,47 +2,13 @@
 -- Generated from 'canonical', never edited.
 module Rasika.Adapter.Json (domainFiles, themeFile, aliasProblems) where
 
-import Data.Char (isControl, ord)
 import Data.List (intercalate, nub)
 import qualified Data.Map.Strict as M
 import Data.Maybe (fromMaybe)
-import Numeric (showHex)
+import Rasika.Adapter.JsonValue (J (..), nest, render)
 import Rasika.Core.Brand (Mode (..))
 import Rasika.Core.Colour (hex)
 import Rasika.Core.Token
-
-data J = JObj [(String, J)] | JArr [J] | JStr String | JInt Int
-
-render :: Int -> J -> String
-render ind = \case
-  JStr s -> show' s
-  JInt n -> show n
-  JArr xs -> "[" ++ intercalate ", " (map (render ind) xs) ++ "]"
-  JObj [] -> "{}"
-  JObj kvs -> "{\n" ++ intercalate ",\n" [pad (ind + 2) ++ show' k ++ ": " ++ render (ind + 2) v | (k, v) <- kvs] ++ "\n" ++ pad ind ++ "}"
-  where
-    pad n = replicate n ' '
-    show' s = "\"" ++ concatMap esc s ++ "\""
-    -- RFC 8259 section 7: quote, backslash and U+0000..U+001F MUST be escaped. Nothing is ever replaced: decoding the
-    -- output gives back exactly the input. DEL and the C1 controls are escaped too (legal, and safe to paste into a terminal).
-    esc c = case c of
-      '"' -> "\\\""
-      '\\' -> "\\\\"
-      '\n' -> "\\n"
-      '\r' -> "\\r"
-      '\t' -> "\\t"
-      '\b' -> "\\b"
-      '\f' -> "\\f"
-      _ | isControl c -> "\\u" ++ hex4 (ord c)
-        | otherwise -> [c]
-    hex4 n = let h = showHex n "" in replicate (4 - length h) '0' ++ h
-
--- | Group @(path, value)@ by leading segment; a path that ends here is a leaf.
-nest :: [([String], J)] -> J
-nest xs = case ([v | ([], v) <- xs], M.toList kids) of
-  ([only], []) -> only
-  (leaves, ks) -> JObj ([("$value", l) | l <- leaves] ++ [(k, nest v) | (k, v) <- ks])
-  where kids = M.fromListWith (flip (++)) [(k, [(ks, v)]) | (k : ks, v) <- xs]
 
 val :: Val -> J
 val = \case
@@ -53,6 +19,7 @@ val = \case
   VMs n -> JStr (show n ++ "ms")
   VHundredths n -> JStr (hundredths n)
   VInt n -> JInt n
+  VWeight n -> JInt n
   VStack ss -> JArr (map JStr ss)
   VText t -> JStr t
 

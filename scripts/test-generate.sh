@@ -20,7 +20,7 @@ failures=0
 
 fresh() {
   rm -rf "$tmp/t" && mkdir "$tmp/t"
-  (cd "$root" && cp -R tokens themes css assets docs examples "$tmp/t"/)
+  (cd "$root" && cp -R tokens themes dtcg css assets docs examples "$tmp/t"/)
 }
 
 # expect NAME WANT_STATUS (0|nonzero) MESSAGE_REGEX
@@ -62,7 +62,7 @@ expect_write() {
   if ! diff -rq "$root/css" "$tmp/t/css" >/dev/null || ! cmp -s "$root/examples/website/index.html" "$tmp/t/examples/website/index.html" || ! diff -rq "$root/tokens" "$tmp/t/tokens" >/dev/null; then
     echo "FAIL  $name: a generated file differs from the pristine tree (truncated or half written?)"; failures=$((failures + 1)); return
   fi
-  if [ -n "$(find "$tmp/t" -name '*.rasika-tmp')" ]; then echo "FAIL  $name: a temporary file was left behind"; failures=$((failures + 1)); return; fi
+  if [ -n "$(find "$tmp/t" -name '.rasika-gen.*')" ]; then echo "FAIL  $name: a temporary file was left behind"; failures=$((failures + 1)); return; fi
   echo "ok    $name"
 }
 
@@ -73,5 +73,35 @@ fresh; sed -i 's/$/\r/' "$tmp/t/$tpl";                                   expect 
 fresh; sed -i '0,/<!--@colours-->/s///' "$tmp/t/$tpl";                   expect_write "write: a missing marker is refused" nz 'marker missing from the template'
 fresh; sed -i '0,/<!--@colours-->/s//<!--@colors-->/' "$tmp/t/$tpl";    expect "check: a misspelt marker is refused" nz 'unknown marker'
 fresh;                                                                   expect_write "write: a pristine tree regenerates identically" 0 '^generated$'
+
+
+# --- obsolete generated files (an icon removed from the canon, say) -----------------------------------------------------
+fresh; echo '<svg/>' > "$tmp/t/assets/icons/removed-from-canon.svg";            expect "check: an obsolete generated file is reported" nz '^generated files are out of date .*obsolete generated files .*assets/icons/removed-from-canon\.svg'
+fresh; echo '<svg/>' > "$tmp/t/assets/icons/removed-from-canon.svg"; echo '# mine' > "$tmp/t/assets/icons/NOTES.md"
+(cd "$tmp/t" && "$gen" >/dev/null 2>&1)
+if [ -e "$tmp/t/assets/icons/removed-from-canon.svg" ]; then echo "FAIL  write: the obsolete generated file was not removed"; failures=$((failures + 1)); else echo "ok    write: the obsolete generated file is removed"; fi
+if [ -e "$tmp/t/assets/icons/NOTES.md" ]; then echo "ok    write: a hand-written file with another suffix is left alone"; else echo "FAIL  write: a hand-written file was deleted"; failures=$((failures + 1)); fi
+
+# --- permissions survive a rewrite ---------------------------------------------------------------------------------------
+fresh; echo drift >> "$tmp/t/css/rasika.css"; chmod 640 "$tmp/t/css/rasika.css"
+(cd "$tmp/t" && "$gen" >/dev/null 2>&1)
+mode=$(stat -c %a "$tmp/t/css/rasika.css" 2>/dev/null || stat -f %Lp "$tmp/t/css/rasika.css")
+[ "$mode" = 640 ] && echo "ok    write: a rewritten file keeps its permissions" || { echo "FAIL  write: mode became $mode, wanted 640"; failures=$((failures + 1)); }
+
+# --- unchanged files are not rewritten ------------------------------------------------------------------------------------
+fresh; touch -d '2001-01-01 00:00:00' "$tmp/t/css/rasika.css"
+(cd "$tmp/t" && "$gen" >/dev/null 2>&1)
+[ "$(stat -c %Y "$tmp/t/css/rasika.css" 2>/dev/null)" = 978307200 ] && echo "ok    write: an unchanged file keeps its modification time" || { echo "FAIL  write: an unchanged file was rewritten"; failures=$((failures + 1)); }
+
+# --- concurrency: several generators at once against a damaged tree ---------------------------------------------------------
+fresh; echo drift >> "$tmp/t/css/rasika.css"; echo drift >> "$tmp/t/tokens/color.json"; rm "$tmp/t/themes/dark.json"
+pids=""
+for i in 1 2 3 4 5 6 7 8; do (cd "$tmp/t" && "$gen" >"$tmp/out.$i" 2>&1) & pids="$pids $!"; done
+bad=0; for p in $pids; do wait "$p" || bad=$((bad + 1)); done
+if [ "$bad" -ne 0 ]; then echo "FAIL  concurrent: $bad of 8 generators failed: $(cat "$tmp"/out.* | head -3)"; failures=$((failures + 1)); else echo "ok    concurrent: 8 simultaneous generators all succeed"; fi
+if ! diff -rq "$root/css" "$tmp/t/css" >/dev/null || ! diff -rq "$root/tokens" "$tmp/t/tokens" >/dev/null || ! diff -rq "$root/themes" "$tmp/t/themes" >/dev/null || ! diff -rq "$root/dtcg" "$tmp/t/dtcg" >/dev/null; then
+  echo "FAIL  concurrent: the tree is not byte-identical to the pristine tree afterwards"; failures=$((failures + 1))
+else echo "ok    concurrent: the tree is byte-identical to the pristine tree afterwards"; fi
+if [ -n "$(find "$tmp/t" -name '.rasika-gen.*')" ]; then echo "FAIL  concurrent: a temporary file was left behind"; failures=$((failures + 1)); else echo "ok    concurrent: no temporary file was left behind"; fi
 
 [ "$failures" -eq 0 ] && echo "all generator failure paths behave" || { echo "$failures failure(s)"; exit 1; }

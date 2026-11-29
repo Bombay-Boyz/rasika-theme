@@ -31,7 +31,7 @@ import System.Posix.Signals (Handler (Catch), Signal, installHandler, sigHUP, si
 import System.Posix.Types (Fd)
 import System.Timeout (timeout)
 import Rasika.Terminal.Caps (Caps, detect)
-import Rasika.Terminal.Clipboard (osc52)
+import Rasika.Terminal.Clipboard (ClipboardError, defaultClipboardLimit, osc52With)
 import Rasika.Terminal.Frame (Frame, clampDimension, parseDimension)
 import Rasika.Terminal.Input
 import Rasika.Terminal.Posix.Raw (withRawMode)
@@ -49,11 +49,16 @@ import Rasika.Terminal.Session (Modes, defaultModes, enterBytes, leaveBytes)
 -- @pasteIdleMicros@: how long an OPEN bracketed paste may sit silent before it is abandoned and delivered as it
 -- stands, so a lost terminator cannot freeze the keyboard. Generous by design (a paste over a slow link must not
 -- be cut); @<= 0@ disables it (a paste then lasts until its terminator).
+--
+-- @clipboardLimit@: the most RAW bytes 'portClipboard' will send in one OSC 52 request; a larger payload is refused
+-- with a 'ClipboardError' and nothing is written. A negative value is treated as @0@. See
+-- 'Rasika.Terminal.Clipboard.defaultClipboardLimit' for what the default means (a policy, not a guarantee).
 data Config = Config
-  { sessionModes :: Modes, escapeMicros :: Int, inputLimits :: Limits, capsOverride :: Maybe Caps, pasteIdleMicros :: Int }
+  { sessionModes :: Modes, escapeMicros :: Int, inputLimits :: Limits, capsOverride :: Maybe Caps, pasteIdleMicros :: Int
+  , clipboardLimit :: Int }
 
 defaultConfig :: Config
-defaultConfig = Config defaultModes 50000 defaultLimits Nothing 2000000
+defaultConfig = Config defaultModes 50000 defaultLimits Nothing 2000000 defaultClipboardLimit
 
 -- | 'PClosed': the input ended (EOF or a hung-up terminal); the editor should save and exit. It is STICKY: once the
 -- queued input is drained, every further 'portNextEvent' returns it again.
@@ -64,7 +69,7 @@ data Port = Port
   , portSize :: IO (Int, Int)                              -- ^ (columns, rows), from the kernel
   , portPresent :: Frame -> Maybe (Int, Int) -> IO ()      -- ^ the minimal bytes to show a frame and place the cursor
   , portNextEvent :: IO PortEvent                          -- ^ blocks; resize arrives as 'PResize' with the new size
-  , portClipboard :: ByteString -> IO ()                   -- ^ OSC 52
+  , portClipboard :: ByteString -> IO (Either ClipboardError ())  -- ^ OSC 52, bounded by 'clipboardLimit'; 'Left' means nothing was written. 'Right' means SENT, not copied: the terminal decides
   , portWrite :: ByteString -> IO ()                       -- ^ raw bytes (probes, OSC 8 links, …); call 'portInvalidate' after drawing outside the presenter
   , portInvalidate :: IO ()                                -- ^ the screen is no longer what the presenter thinks: repaint on the next present
   , portBytes :: IO Int                                    -- ^ total bytes written so far (for measurement)
@@ -88,7 +93,7 @@ withPortFds cfg fin fout body = withRawMode fin $ bracket (open fin) closeQuietl
         bounded (c, rw) = (clampDimension c, clampDimension rw)
         caps' = fromMaybe (detect env) (capsOverride cfg)
         port = Port
-          { portCaps = caps', portSize = size, portWrite = write, portClipboard = write . osc52
+          { portCaps = caps', portSize = size, portWrite = write, portClipboard = clipboard
           , portInvalidate = modifyIORef' presenter invalidate, portBytes = readIORef written
           , portPresent = \f cur -> do
               p <- readIORef presenter
@@ -109,6 +114,7 @@ withPortFds cfg fin fout body = withRawMode fin $ bracket (open fin) closeQuietl
                   pure (PResize c rw)
                 Right e -> pure e }
         modes = sessionModes cfg
+        clipboard payload = either (pure . Left) (fmap Right . write) (osc52With (clipboardLimit cfg) payload)
     -- Every resource is released by its own bracket the moment it is acquired, so a failure at ANY point of the
     -- acquisition sequence (thread creation, the first write to a dead terminal, a signal arriving mid-setup)
     -- unwinds exactly what has been set up so far. Release order is the reverse of acquisition: session leave bytes,

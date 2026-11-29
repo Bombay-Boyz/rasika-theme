@@ -1,3 +1,5 @@
 dist-newstyle/
 .ghc.environment.*
 node_modules/
+.rasika-generate.lock
+.rasika-gen.*

@@ -1,10 +1,21 @@
 -- | HTML fragments for the gallery, rendered from the canon. They use ONLY generated classes and variables:
 -- the gallery proves the tokens are expressive enough, it does not restyle anything by hand.
-module Rasika.Adapter.Html (fragments, markerNames, templateProblems) where
+--
+-- __Markup is built, never concatenated.__ Every fragment is an 'Html' value. 'text' escapes its argument for a text
+-- context and 'el' escapes every attribute value for a double-quoted attribute context, so the only way raw markup
+-- enters the output is 'trusted', which is private to this module and used for exactly one thing: the SVG that
+-- "Rasika.Adapter.Svg" builds from the canon's own constants. Tag and attribute NAMES are validated by 'isSafeName'
+-- (a name is a code-level constant here, never data; an unsafe one is dropped, or replaced by @span@, so a mistake can
+-- never become an injection). No current call site passes a value that is not a constant or derived from a closed
+-- enumeration; the escaping is there so that a future one cannot become a vulnerability.
+module Rasika.Adapter.Html
+  ( fragments, markerNames, templateProblems
+  , Html, renderHtml, text, el, isSafeName, escapeText, escapeAttribute
+  ) where
 
-import Data.Char (isSpace)
-import Data.List (dropWhileEnd, intercalate, isInfixOf, nub)
-import Rasika.Adapter.Svg (iconSvg, sprite)
+import Data.Char (GeneralCategory (Surrogate), generalCategory, isAsciiLower, isControl, isDigit, isSpace)
+import Data.List (dropWhileEnd, intersperse, isInfixOf, isPrefixOf, nub)
+import Rasika.Adapter.Svg (iconSvgDecorative, sprite)
 import Rasika.Core.Brand (Mode (..), Swatch, swatch)
 import Rasika.Core.Colour (hex)
 import Rasika.Core.Component (Component, State)
@@ -19,57 +30,125 @@ import Rasika.Core.Typography (Role)
 import Rasika.Showcase (sampleSource)
 import Rasika.Core.Syntax (Syntax)
 
-escape :: String -> String
-escape = concatMap (\c -> case c of '<' -> "&lt;"; '>' -> "&gt;"; '&' -> "&amp;"; _ -> [c])
+-- | A fragment of markup that is already safe to place in a document.
+newtype Html = Html String
 
-el :: String -> [(String, String)] -> String -> String
-el tag as body = "<" ++ tag ++ concat [" " ++ k ++ "=\"" ++ v ++ "\"" | (k, v) <- as] ++ ">" ++ body ++ "</" ++ tag ++ ">"
+instance Semigroup Html where Html a <> Html b = Html (a ++ b)
+instance Monoid Html where mempty = Html ""
 
-table :: [String] -> [[String]] -> String
-table hs rs = el "table" [("class", "rk-table")] (el "tr" [] (concatMap (el "th" []) hs) ++ concatMap (el "tr" [] . concatMap (el "td" [])) rs)
+renderHtml :: Html -> String
+renderHtml (Html s) = s
 
-chip :: Mode -> Swatch -> String
-chip m s = el "span" [("class", "chip"), ("data-theme", if m == Dark then "dark" else "light"), ("style", "background: var(--rasika-color-" ++ slug s ++ ")")] "" ++ " " ++ el "code" [] (hex (swatch m s))
+-- | Text content: @&@, @<@ and @>@ are escaped, and characters HTML cannot carry (see 'clean') are replaced.
+text :: String -> Html
+text = Html . escapeText
 
-colourTable :: String
-colourTable = table ["Token", "Dark", "Light", "Semantic roles"]
-  [ [el "code" [] ("color." ++ slug s), chip Dark s, chip Light s, unwords [slug m | m <- everything :: [Meaning], meaning m == s]] | s <- everything ]
+-- | Markup that is NOT escaped. Private: the argument must come from this package's own generators, never from data.
+trusted :: String -> Html
+trusted = Html
 
-semanticTable :: String
-semanticTable = table ["Semantic token", "Colour"] [[el "code" [] ("semantic." ++ slug m), el "span" [("style", "color: var(--rasika-semantic-" ++ slug m ++ ")")] (slug (meaning m))] | m <- everything :: [Meaning]]
+-- | A character that can be written into an HTML document, or U+FFFD in its place. NUL, the C0 and C1 controls (other
+-- than tab, line feed and carriage return), DEL and lone surrogates are parse errors in HTML or are not encodable as
+-- UTF-8; replacing them keeps the output valid and the damage visible, and nothing is dropped silently.
+clean :: Char -> Char
+clean c
+  | c `elem` ("\t\n\r" :: String) = c
+  | isControl c || generalCategory c == Surrogate = '\xFFFD'
+  | otherwise = c
 
-iconGrid :: String
-iconGrid = el "div" [("class", "grid")] (concat [el "figure" [("style", "color: var(--rasika-color-" ++ slug (catalogueHue i) ++ ")")] (iconSvg i ++ el "figcaption" [("class", "rk-type-caption")] (slug i)) | i <- everything])
+-- | For a text context: @&@, @<@, @>@.
+escapeText :: String -> String
+escapeText = concatMap (\c -> case clean c of '<' -> "&lt;"; '>' -> "&gt;"; '&' -> "&amp;"; x -> [x])
 
-componentMatrix :: String
-componentMatrix = el "div" [("class", "scroll")] (table ("Component" : map slug states) [slug c : [el "div" [("class", "rk-" ++ slug c), ("data-state", slug s)] "Aa" | s <- states] | c <- everything :: [Component]])
+-- | For a quoted attribute value: @&@, @\"@, @'@, @<@, @>@. Escaping both quote characters makes the result safe in a
+-- double-quoted AND a single-quoted attribute, so the context can change without the escaping being revisited.
+escapeAttribute :: String -> String
+escapeAttribute = concatMap (\c -> case clean c of
+  '<' -> "&lt;"; '>' -> "&gt;"; '&' -> "&amp;"; '"' -> "&quot;"; '\'' -> "&#39;"; x -> [x])
+
+-- | A name this module will emit: lower-case ASCII letters, digits and hyphens, starting with a letter (so
+-- @data-state@ and @aria-label@ pass, and nothing that could close a tag or open an attribute can). Event handlers
+-- (@on…@) are never emitted.
+isSafeName :: String -> Bool
+isSafeName n = case n of
+  c : cs -> isAsciiLower c && all (\x -> isAsciiLower x || isDigit x || x == '-') cs && not ("on" `isPrefixOf` n)
+  [] -> False
+
+-- | A tag name this module will emit: a safe name that is not one of the tags that execute or embed content. (The
+-- deny-list is for TAGS only: @style@ is a perfectly good attribute.)
+isSafeTag :: String -> Bool
+isSafeTag t = isSafeName t && t `notElem` ["script", "style", "iframe", "object", "embed", "base", "link", "meta"]
+
+-- | An element. Attribute values are escaped; the body is already 'Html'. An unsafe attribute name is dropped and an
+-- unsafe tag name becomes @span@ (see 'isSafeName', 'isSafeTag').
+el :: String -> [(String, String)] -> [Html] -> Html
+el tag as body = Html ("<" ++ t ++ concat [" " ++ k ++ "=\"" ++ escapeAttribute v ++ "\"" | (k, v) <- as, isSafeName k] ++ ">" ++ concatMap renderHtml body ++ "</" ++ t ++ ">")
+  where t = if isSafeTag tag then tag else "span"
+
+-- | A data table with its own accessible name (a caption), explicit header and body sections, and column headers that
+-- say what they head (@scope="col"@). With @rowHeads@ the first cell of each row heads that row (@scope="row"@).
+table :: String -> Bool -> [String] -> [[Html]] -> Html
+table caption rowHeads hs rs = el "table" [("class", "rk-table")]
+  [ el "caption" [("class", "rk-type-caption")] [text caption]
+  , el "thead" [] [el "tr" [] [el "th" [("scope", "col")] [text h] | h <- hs]]
+  , el "tbody" [] [el "tr" [] (zipWith cell [0 :: Int ..] r) | r <- rs] ]
+  where cell i c | rowHeads && i == 0 = el "th" [("scope", "row")] [c]
+                 | otherwise = el "td" [] [c]
+
+-- | A region that scrolls sideways must be reachable and nameable from the keyboard (WCAG 2.1.1, 4.1.2).
+scrollRegion :: String -> [Html] -> Html
+scrollRegion label = el "div" [("class", "scroll"), ("role", "region"), ("aria-label", label), ("tabindex", "0")]
+
+chip :: Mode -> Swatch -> Html
+chip m s = el "span" [("class", "chip"), ("data-theme", if m == Dark then "dark" else "light"), ("style", "background: var(--rasika-color-" ++ slug s ++ ")")] []
+  <> text " " <> el "code" [] [text (hex (swatch m s))]
+
+colourTable :: Html
+colourTable = table "Colour tokens" True ["Token", "Dark", "Light", "Semantic roles"]
+  [ [el "code" [] [text ("color." ++ slug s)], chip Dark s, chip Light s, text (unwords [slug m | m <- everything :: [Meaning], meaning m == s])] | s <- everything ]
+
+semanticTable :: Html
+semanticTable = table "Semantic tokens" True ["Semantic token", "Colour"]
+  [[el "code" [] [text ("semantic." ++ slug m)], el "span" [("style", "color: var(--rasika-semantic-" ++ slug m ++ ")")] [text (slug (meaning m))]] | m <- everything :: [Meaning]]
+
+-- | Each icon is named by its own caption, so the glyph itself is decorative (see 'iconSvgDecorative').
+iconGrid :: Html
+iconGrid = el "div" [("class", "grid")]
+  [el "figure" [("style", "color: var(--rasika-color-" ++ slug (catalogueHue i) ++ ")")] [trusted (iconSvgDecorative i), el "figcaption" [("class", "rk-type-caption")] [text (slug i)]] | i <- everything]
+
+componentMatrix :: Html
+componentMatrix = scrollRegion "Every component in every state"
+  [table "Component states" True ("Component" : map slug states) [text (slug c) : [el "div" [("class", "rk-" ++ slug c), ("data-state", slug s)] [text "Aa"] | s <- states] | c <- everything :: [Component]]]
   where states = everything :: [State]
 
-syntaxBlock :: String
-syntaxBlock = el "pre" [("class", "rk-code-block")] (el "code" [] (intercalate "\n" (map (concatMap tok) sampleSource)))
-  where tok (Nothing, x) = escape x
-        tok (Just s, x) = el "span" [("class", "hs-" ++ kebab (drop 2 (show (s :: Syntax))))] (escape x)
+syntaxBlock :: Html
+syntaxBlock = el "pre" [("class", "rk-code-block"), ("role", "region"), ("aria-label", "Haskell syntax sample"), ("tabindex", "0")]
+  [el "code" [] [mconcat (intersperse (text "\n") (map (foldMap tok) sampleSource))]]
+  where tok (Nothing, x) = text x
+        tok (Just s, x) = el "span" [("class", "hs-" ++ kebab (drop 2 (show (s :: Syntax))))] [text x]
 
-diagnostics :: String
-diagnostics = concat [el "p" [("class", "rk-diagnostic"), ("data-state", st s)] (iconSvg (aIcon a) ++ " " ++ el "span" [("class", "diag-" ++ slug s)] (aLabel a)) | s <- everything :: [Severity], let a = appearance s]
+-- | The glyph sits beside the severity's own word, so it is decorative.
+diagnostics :: Html
+diagnostics = mconcat [el "p" [("class", "rk-diagnostic"), ("data-state", st s)] [trusted (iconSvgDecorative (aIcon a)), text " ", el "span" [("class", "diag-" ++ slug s)] [text (aLabel a)]] | s <- everything :: [Severity], let a = appearance s]
   where st s = case s of DError -> "error"; DWarning -> "warning"; DHole -> "error"; DInfo -> "info"; DSuccess -> "success"
 
-contrastHtml :: String
-contrastHtml = table ["Mode", "Foreground", "Background", "Use", "Ratio", "Required", "Result"]
-  [ [show (rMode r), slug (rFg r), backdrop (rBg r), slug (rUse r), show (fromIntegral (round (rRatio r * 100) :: Int) / 100 :: Double), show (required (rUse r)), if passes r then "PASS" else "FAIL (waived)"] | r <- audit ]
+contrastHtml :: Html
+contrastHtml = table "Contrast audit" False ["Mode", "Foreground", "Background", "Use", "Ratio", "Required", "Result"]
+  [ map text [show (rMode r), slug (rFg r), backdrop (rBg r), slug (rUse r), show (fromIntegral (round (rRatio r * 100) :: Int) / 100 :: Double), show (required (rUse r)), if passes r then "PASS" else "FAIL (waived)"] | r <- audit ]
 
 backdrop :: Backdrop -> String
 backdrop = \case OnGround g -> slug g; OnSelection -> "selection"; OnFill sw -> "fill:" ++ slug sw
 
-typeSpecimens :: String
-typeSpecimens = concat [el "p" [("class", "rk-type-" ++ slug r)] (slug r) | r <- everything :: [Role]]
+typeSpecimens :: Html
+typeSpecimens = mconcat [el "p" [("class", "rk-type-" ++ slug r)] [text (slug r)] | r <- everything :: [Role]]
 
-editorTable :: String
-editorTable = table ["Scope", "Colour"] [[el "code" [] ("editor." ++ kebab (show u)), chipVar ("editor-" ++ kebab (show u))] | u <- everything :: [UiScope]]
-  ++ el "div" [("class", "row")] (concat [chipVar ("ansi-" ++ p ++ kebab (show sl)) | p <- ["", "bright-"], sl <- everything :: [Slot]])
+editorTable :: Html
+editorTable = table "Editor surfaces" True ["Scope", "Colour"] [[el "code" [] [text ("editor." ++ kebab (show u))], chipVar ("editor-" ++ kebab (show u))] | u <- everything :: [UiScope]]
+  <> el "div" [("class", "row"), ("role", "group"), ("aria-label", "The sixteen terminal palette colours")] [chipVar ("ansi-" ++ p ++ kebab (show sl)) | p <- ["", "bright-"], sl <- everything :: [Slot]]
 
-chipVar :: String -> String
-chipVar v = el "span" [("class", "chip"), ("title", v), ("style", "background: var(--rasika-" ++ v ++ ")")] ""
+-- | A swatch with no text of its own: it is an image of a colour, named by the token it shows.
+chipVar :: String -> Html
+chipVar v = el "span" [("class", "chip"), ("role", "img"), ("aria-label", v), ("title", v), ("style", "background: var(--rasika-" ++ v ++ ")")] []
 
 -- | Marker name → fragment. The template places each with a line holding only @<!--@name-->@. Line endings are
 -- normalised (a CRLF template renders exactly like an LF one) and surrounding whitespace on a marker line is
@@ -99,5 +178,7 @@ templateProblems t =
   where onOwnLine = [trim l | l <- templateLines t, trim l `elem` markerNames]
 
 markerTable :: [(String, String)]
-markerTable = [ ("<!--@colours-->", colourTable), ("<!--@semantics-->", semanticTable), ("<!--@icons-->", iconGrid), ("<!--@components-->", componentMatrix)
-      , ("<!--@syntax-->", syntaxBlock), ("<!--@diagnostics-->", diagnostics), ("<!--@editor-->", editorTable), ("<!--@contrast-->", contrastHtml), ("<!--@types-->", typeSpecimens), ("<!--@sprite-->", sprite) ]
+markerTable = map (fmap renderHtml)
+  [ ("<!--@colours-->", colourTable), ("<!--@semantics-->", semanticTable), ("<!--@icons-->", iconGrid), ("<!--@components-->", componentMatrix)
+  , ("<!--@syntax-->", syntaxBlock), ("<!--@diagnostics-->", diagnostics), ("<!--@editor-->", editorTable), ("<!--@contrast-->", contrastHtml)
+  , ("<!--@types-->", typeSpecimens), ("<!--@sprite-->", trusted sprite) ]

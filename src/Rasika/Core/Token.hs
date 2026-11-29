@@ -48,6 +48,7 @@ data Val
   | VRgb Rgb
   | VRef Name             -- ^ alias: resolves to another entry
   | VPx Int | VMs Int | VHundredths Int | VInt Int
+  | VWeight Int           -- ^ a font weight (1-1000): a number that means something specific to typography tools
   | VStack [String] | VText String
   deriving (Eq, Show)
 

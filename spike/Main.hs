@@ -17,6 +17,7 @@ import Rasika (Mode (..), Rgb, themeOf)
 import Rasika.Core.Component (Component (StatusBar), State (Normal))
 import Rasika.Core.Syntax (Syntax (HsKeyword))
 import Rasika.Terminal
+import Rasika.Terminal.Clipboard (describeClipboardError)
 import Rasika.Terminal.Frame
 import Rasika.Terminal.Input
 import Rasika.Terminal.Input.Encode (encodeUtf8)
@@ -72,7 +73,7 @@ loop port st = do
     PInput e -> case e of
       EKey (KChar 'q') m Press | ctrl m -> pure st
       EKey (KChar 'c') m Press | ctrl m -> pure st
-      EKey (KChar 'y') m Press | ctrl m -> portClipboard port "Rasika spike clipboard test" >> loop port (note st "copied via OSC 52 (check your clipboard)")
+      EKey (KChar 'y') m Press | ctrl m -> portClipboard port "Rasika spike clipboard test" >>= \r -> loop port (note st (either describeClipboardError (const "sent via OSC 52 (check your clipboard)") r))
       EKey (KChar 't') m Press | ctrl m -> loop port st {sMode = if sMode st == Dark then Light else Dark}
       EKey (KChar 'w') m Press | ctrl m -> measureWidths port >>= \ws -> loop port st {sWidths = ws}
       EKey (KChar 'b') m Press | ctrl m -> benchmark port >>= \bs -> loop port st {sBench = bs}

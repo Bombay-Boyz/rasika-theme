@@ -1,0 +1,1118 @@
+-- GHC 9.4.7
+
+-- module Rasika
+type Appearance :: *
+data Appearance
+  = Appearance {aTone :: Meaning,
+                aLine :: Line,
+                aIcon :: Rasika.Core.Icon.Icon,
+                aLabel :: String}
+type Density :: *
+data Density = Compact | Cozy
+type Ground :: *
+data Ground = Floor | Plane | Lift
+type Line :: *
+data Line = NoLine | Underline | Wavy
+type Meaning :: *
+data Meaning
+  = Foreground
+  | Subtle
+  | Border
+  | Boundary
+  | Action
+  | Focus
+  | Current
+  | Success
+  | Warning
+  | Error
+  | Info
+  | Link
+  | Hole
+  | OnAction
+  | OnCurrent
+  | Type
+  | Constructor
+  | Function
+  | Keyword
+  | Literal
+  | Number
+  | Pragma
+  | Operator
+  | Comment
+type Mode :: *
+data Mode = Dark | Light
+type Rgb :: *
+data Rgb = Rgb GHC.Word.Word8 GHC.Word.Word8 GHC.Word.Word8
+type Severity :: *
+data Severity = DError | DWarning | DHole | DInfo | DSuccess
+type Slant :: *
+data Slant = Upright | Italic
+type Style :: *
+data Style = Style {tone :: Meaning, slant :: Slant, line :: Line}
+type Swatch :: *
+data Swatch
+  = Ink
+  | Surface
+  | Raised
+  | Line
+  | LineStrong
+  | Text
+  | Muted
+  | Violet
+  | Saffron
+  | Cardamom
+  | Chili
+  | Indigo
+  | Lotus
+  | SaffronInk
+  | CardamomInk
+  | OnViolet
+  | OnSaffron
+  | SynType
+  | SynFunction
+  | SynString
+  | SynNumber
+  | SynOperator
+  | SynComment
+type Syntax :: *
+data Syntax
+  = HsKeyword
+  | HsType
+  | HsTypeVariable
+  | HsConstructor
+  | HsFunction
+  | HsVariable
+  | HsParameter
+  | HsPattern
+  | HsOperator
+  | HsTypeOperator
+  | HsPunctuation
+  | HsString
+  | HsChar
+  | HsNumber
+  | HsBoolean
+  | HsComment
+  | HsPragma
+  | HsPragmaDelimiter
+  | HsModule
+  | HsImport
+  | HsQualified
+  | HsAnnotation
+  | HsHole
+  | HsError
+type Theme :: *
+data Theme
+  = Rasika.Core.Theme.Theme {themeMode :: Mode,
+                             themeDensity :: Density}
+type UiScope :: *
+data UiScope
+  = Selection
+  | CurrentLine
+  | LineNumber
+  | ActiveLineNumber
+  | Cursor
+  | ActiveTabMarker
+  | DiffAdded
+  | DiffRemoved
+  | DiffChanged
+  | StatusPassed
+  | StatusBuilding
+  | StatusHole
+  | StatusFailed
+  | GhciPrompt
+  | GhciOutput
+  | GhciError
+appearance :: Severity -> Appearance
+colour :: Theme -> Meaning -> Rgb
+dark :: Theme
+groundRgb :: Theme -> Ground -> Rgb
+hex :: Rgb -> String
+light :: Theme
+raw :: Theme -> Swatch -> Rgb
+syntaxRgb :: Theme -> Syntax -> Rgb
+syntaxStyle :: Syntax -> Style
+themeOf :: Mode -> Theme
+uiColour :: Theme -> UiScope -> Rgb
+withDensity :: Density -> Theme -> Theme
+
+-- module Rasika.Core.Colour
+type Rgb :: *
+data Rgb = Rgb GHC.Word.Word8 GHC.Word.Word8 GHC.Word.Word8
+hex :: Rgb -> String
+Rasika.Core.Colour.luminance :: Rgb -> Double
+Rasika.Core.Colour.contrast :: Rgb -> Rgb -> Double
+Rasika.Core.Colour.mix :: Int -> Rgb -> Rgb -> Rgb
+Rasika.Core.Colour.nearestXterm :: Rgb -> GHC.Word.Word8
+
+-- module Rasika.Core.Brand
+type Mode :: *
+data Mode = Dark | Light
+type Swatch :: *
+data Swatch
+  = Ink
+  | Surface
+  | Raised
+  | Line
+  | LineStrong
+  | Text
+  | Muted
+  | Violet
+  | Saffron
+  | Cardamom
+  | Chili
+  | Indigo
+  | Lotus
+  | SaffronInk
+  | CardamomInk
+  | OnViolet
+  | OnSaffron
+  | SynType
+  | SynFunction
+  | SynString
+  | SynNumber
+  | SynOperator
+  | SynComment
+Rasika.Core.Brand.swatch :: Mode -> Swatch -> Rgb
+Rasika.Core.Brand.departures :: [(Swatch, Mode, Rgb)]
+
+-- module Rasika.Core.Meaning
+type Meaning :: *
+data Meaning
+  = Foreground
+  | Subtle
+  | Border
+  | Boundary
+  | Action
+  | Focus
+  | Current
+  | Success
+  | Warning
+  | Error
+  | Info
+  | Link
+  | Hole
+  | OnAction
+  | OnCurrent
+  | Type
+  | Constructor
+  | Function
+  | Keyword
+  | Literal
+  | Number
+  | Pragma
+  | Operator
+  | Comment
+Rasika.Core.Meaning.meaning :: Meaning -> Swatch
+type Ground :: *
+data Ground = Floor | Plane | Lift
+Rasika.Core.Meaning.groundSwatch :: Ground -> Swatch
+
+-- module Rasika.Core.Scale
+type Rasika.Core.Scale.Step :: *
+data Rasika.Core.Scale.Step
+  = Rasika.Core.Scale.S1
+  | Rasika.Core.Scale.S2
+  | Rasika.Core.Scale.S3
+  | Rasika.Core.Scale.S4
+  | Rasika.Core.Scale.S5
+  | Rasika.Core.Scale.S6
+  | Rasika.Core.Scale.S8
+  | Rasika.Core.Scale.S10
+  | Rasika.Core.Scale.S12
+  | Rasika.Core.Scale.S16
+Rasika.Core.Scale.units :: Rasika.Core.Scale.Step -> Int
+Rasika.Core.Scale.px :: Rasika.Core.Scale.Step -> Int
+type Rasika.Core.Scale.Radius :: *
+data Rasika.Core.Scale.Radius
+  = Rasika.Core.Scale.RFlush
+  | Rasika.Core.Scale.RSmall
+  | Rasika.Core.Scale.RControl
+  | Rasika.Core.Scale.RPanel
+  | Rasika.Core.Scale.RDialog
+  | Rasika.Core.Scale.RPill
+Rasika.Core.Scale.radiusPx :: Rasika.Core.Scale.Radius -> Int
+Rasika.Core.Scale.borderPx :: Int
+Rasika.Core.Scale.ringPx :: Int
+type Rasika.Core.Scale.Motion :: *
+data Rasika.Core.Scale.Motion
+  = Rasika.Core.Scale.Fast
+  | Rasika.Core.Scale.Normal
+  | Rasika.Core.Scale.Slow
+Rasika.Core.Scale.ms :: Rasika.Core.Scale.Motion -> Int
+type Density :: *
+data Density = Compact | Cozy
+Rasika.Core.Scale.padY :: Density -> Rasika.Core.Scale.Step
+Rasika.Core.Scale.padX :: Density -> Rasika.Core.Scale.Step
+Rasika.Core.Scale.surfacesShare :: Int
+Rasika.Core.Scale.textShare :: Int
+Rasika.Core.Scale.violetShare :: Int
+
+-- module Rasika.Core.Typography
+type Rasika.Core.Typography.Family :: *
+data Rasika.Core.Typography.Family
+  = Rasika.Core.Typography.Fraunces
+  | Rasika.Core.Typography.Figtree
+  | Rasika.Core.Typography.JetBrainsMono
+type Rasika.Core.Typography.Weight :: *
+data Rasika.Core.Typography.Weight
+  = Rasika.Core.Typography.W400
+  | Rasika.Core.Typography.W500
+  | Rasika.Core.Typography.W600
+Rasika.Core.Typography.weightValue ::
+  Rasika.Core.Typography.Weight -> Int
+Rasika.Core.Typography.allowed ::
+  Rasika.Core.Typography.Family -> [Rasika.Core.Typography.Weight]
+Rasika.Core.Typography.familyName ::
+  Rasika.Core.Typography.Family -> String
+Rasika.Core.Typography.stack ::
+  Rasika.Core.Typography.Family -> [String]
+type Rasika.Core.Typography.Subset :: *
+data Rasika.Core.Typography.Subset
+  = Rasika.Core.Typography.Latin | Rasika.Core.Typography.LatinExt
+type Rasika.Core.Typography.FontFile :: *
+data Rasika.Core.Typography.FontFile
+  = Rasika.Core.Typography.FontFile {Rasika.Core.Typography.fontFamily :: Rasika.Core.Typography.Family,
+                                     Rasika.Core.Typography.fontWeight :: Rasika.Core.Typography.Weight,
+                                     Rasika.Core.Typography.fontSubset :: Rasika.Core.Typography.Subset}
+Rasika.Core.Typography.fontFiles ::
+  [Rasika.Core.Typography.FontFile]
+Rasika.Core.Typography.fontPath ::
+  Rasika.Core.Typography.FontFile -> FilePath
+Rasika.Core.Typography.licencePath ::
+  Rasika.Core.Typography.Family -> FilePath
+Rasika.Core.Typography.unicodeRange ::
+  Rasika.Core.Typography.Subset -> String
+type Rasika.Core.Typography.Spec :: *
+data Rasika.Core.Typography.Spec
+  = Rasika.Core.Typography.Spec {Rasika.Core.Typography.family :: Rasika.Core.Typography.Family,
+                                 Rasika.Core.Typography.weight :: Rasika.Core.Typography.Weight,
+                                 Rasika.Core.Typography.sizePx :: Int,
+                                 Rasika.Core.Typography.leading :: Int}
+type Rasika.Core.Typography.Role :: *
+data Rasika.Core.Typography.Role
+  = Rasika.Core.Typography.Display
+  | Rasika.Core.Typography.Heading
+  | Rasika.Core.Typography.Title
+  | Rasika.Core.Typography.Body
+  | Rasika.Core.Typography.Label
+  | Rasika.Core.Typography.Caption
+  | Rasika.Core.Typography.Code
+Rasika.Core.Typography.spec ::
+  Rasika.Core.Typography.Role -> Rasika.Core.Typography.Spec
+
+-- module Rasika.Core.Style
+type Slant :: *
+data Slant = Upright | Italic
+type Line :: *
+data Line = NoLine | Underline | Wavy
+type Style :: *
+data Style = Style {tone :: Meaning, slant :: Slant, line :: Line}
+Rasika.Core.Style.plain :: Meaning -> Style
+
+-- module Rasika.Core.Syntax
+type Syntax :: *
+data Syntax
+  = HsKeyword
+  | HsType
+  | HsTypeVariable
+  | HsConstructor
+  | HsFunction
+  | HsVariable
+  | HsParameter
+  | HsPattern
+  | HsOperator
+  | HsTypeOperator
+  | HsPunctuation
+  | HsString
+  | HsChar
+  | HsNumber
+  | HsBoolean
+  | HsComment
+  | HsPragma
+  | HsPragmaDelimiter
+  | HsModule
+  | HsImport
+  | HsQualified
+  | HsAnnotation
+  | HsHole
+  | HsError
+syntaxStyle :: Syntax -> Style
+
+-- module Rasika.Core.Diagnostic
+type Severity :: *
+data Severity = DError | DWarning | DHole | DInfo | DSuccess
+type Appearance :: *
+data Appearance
+  = Appearance {aTone :: Meaning,
+                aLine :: Line,
+                aIcon :: Rasika.Core.Icon.Icon,
+                aLabel :: String}
+appearance :: Severity -> Appearance
+
+-- module Rasika.Core.Component
+type Rasika.Core.Component.Component :: *
+data Rasika.Core.Component.Component
+  = Rasika.Core.Component.Button
+  | Rasika.Core.Component.PrimaryButton
+  | Rasika.Core.Component.IconButton
+  | Rasika.Core.Component.Input
+  | Rasika.Core.Component.Select
+  | Rasika.Core.Component.Checkbox
+  | Rasika.Core.Component.Radio
+  | Rasika.Core.Component.Tabs
+  | Rasika.Core.Component.Tab
+  | Rasika.Core.Component.Panel
+  | Rasika.Core.Component.Card
+  | Rasika.Core.Component.Dialog
+  | Rasika.Core.Component.Tooltip
+  | Rasika.Core.Component.Menu
+  | Rasika.Core.Component.ContextMenu
+  | Rasika.Core.Component.StatusBar
+  | Rasika.Core.Component.StatusChip
+  | Rasika.Core.Component.Badge
+  | Rasika.Core.Component.Toast
+  | Rasika.Core.Component.Notification
+  | Rasika.Core.Component.Sidebar
+  | Rasika.Core.Component.Toolbar
+  | Rasika.Core.Component.CommandPalette
+  | Rasika.Core.Component.Tree
+  | Rasika.Core.Component.List
+  | Rasika.Core.Component.Table
+  | Rasika.Core.Component.CodeBlock
+  | Rasika.Core.Component.CodeEditor
+  | Rasika.Core.Component.Terminal
+  | Rasika.Core.Component.Diff
+  | Rasika.Core.Component.Diagnostic
+  | Rasika.Core.Component.TypeTooltip
+type Rasika.Core.Component.State :: *
+data Rasika.Core.Component.State
+  = Rasika.Core.Component.Normal
+  | Rasika.Core.Component.Hover
+  | Rasika.Core.Component.Focus
+  | Rasika.Core.Component.Active
+  | Rasika.Core.Component.Selected
+  | Rasika.Core.Component.Current
+  | Rasika.Core.Component.Modified
+  | Rasika.Core.Component.Error
+  | Rasika.Core.Component.Warning
+  | Rasika.Core.Component.Success
+  | Rasika.Core.Component.Info
+  | Rasika.Core.Component.Disabled
+type Rasika.Core.Component.Kind :: *
+data Rasika.Core.Component.Kind
+  = Rasika.Core.Component.Control
+  | Rasika.Core.Component.Container
+  | Rasika.Core.Component.Overlay
+  | Rasika.Core.Component.Indicator
+  | Rasika.Core.Component.Editor
+type Rasika.Core.Component.Fill :: *
+data Rasika.Core.Component.Fill
+  = Rasika.Core.Component.Flat Ground
+  | Rasika.Core.Component.Solid Meaning
+type Rasika.Core.Component.Visual :: *
+data Rasika.Core.Component.Visual
+  = Rasika.Core.Component.Visual {Rasika.Core.Component.fill :: Rasika.Core.Component.Fill,
+                                  Rasika.Core.Component.content :: Meaning,
+                                  Rasika.Core.Component.edge :: Meaning}
+Rasika.Core.Component.kind ::
+  Rasika.Core.Component.Component -> Rasika.Core.Component.Kind
+Rasika.Core.Component.essentialBoundary ::
+  Rasika.Core.Component.Component -> Bool
+Rasika.Core.Component.radius ::
+  Rasika.Core.Component.Component -> Rasika.Core.Scale.Radius
+Rasika.Core.Component.base ::
+  Rasika.Core.Component.Component -> Rasika.Core.Component.Visual
+Rasika.Core.Component.inState ::
+  Rasika.Core.Component.Kind
+  -> Rasika.Core.Component.State
+  -> Rasika.Core.Component.Visual
+  -> Rasika.Core.Component.Visual
+Rasika.Core.Component.visual ::
+  Rasika.Core.Component.Component
+  -> Rasika.Core.Component.State -> Rasika.Core.Component.Visual
+
+-- module Rasika.Core.Editor
+type Rasika.Core.Editor.Paint :: *
+data Rasika.Core.Editor.Paint
+  = Rasika.Core.Editor.Pure Swatch
+  | Rasika.Core.Editor.Tint Int Swatch Swatch
+type UiScope :: *
+data UiScope
+  = Selection
+  | CurrentLine
+  | LineNumber
+  | ActiveLineNumber
+  | Cursor
+  | ActiveTabMarker
+  | DiffAdded
+  | DiffRemoved
+  | DiffChanged
+  | StatusPassed
+  | StatusBuilding
+  | StatusHole
+  | StatusFailed
+  | GhciPrompt
+  | GhciOutput
+  | GhciError
+Rasika.Core.Editor.selectionPercent :: Mode -> Int
+Rasika.Core.Editor.uiPaint ::
+  Mode -> UiScope -> Rasika.Core.Editor.Paint
+Rasika.Core.Editor.paintRgb ::
+  Mode -> Rasika.Core.Editor.Paint -> Rgb
+Rasika.Core.Editor.selectionRgb :: Mode -> Rgb
+
+-- module Rasika.Core.Palette16
+type Rasika.Core.Palette16.Slot :: *
+data Rasika.Core.Palette16.Slot
+  = Rasika.Core.Palette16.Black
+  | Rasika.Core.Palette16.Red
+  | Rasika.Core.Palette16.Green
+  | Rasika.Core.Palette16.Yellow
+  | Rasika.Core.Palette16.Blue
+  | Rasika.Core.Palette16.Magenta
+  | Rasika.Core.Palette16.Cyan
+  | Rasika.Core.Palette16.White
+Rasika.Core.Palette16.slotRgb ::
+  Mode -> Rasika.Core.Palette16.Slot -> Rgb
+Rasika.Core.Palette16.brightRgb ::
+  Mode -> Rasika.Core.Palette16.Slot -> Rgb
+Rasika.Core.Palette16.ansiSlot :: Swatch -> Maybe Int
+Rasika.Core.Palette16.ansi16 :: Mode -> [(String, Rgb)]
+
+-- module Rasika.Core.Icon
+type Rasika.Core.Icon.Icon :: *
+data Rasika.Core.Icon.Icon
+  = Rasika.Core.Icon.Files
+  | Rasika.Core.Icon.Search
+  | Rasika.Core.Icon.Module
+  | Rasika.Core.Icon.GHCi
+  | Rasika.Core.Icon.Packages
+  | Rasika.Core.Icon.Build
+  | Rasika.Core.Icon.Run
+  | Rasika.Core.Icon.Tests
+  | Rasika.Core.Icon.TypeInfo
+  | Rasika.Core.Icon.TypeHole
+  | Rasika.Core.Icon.Docs
+  | Rasika.Core.Icon.Problems
+  | Rasika.Core.Icon.Refactor
+  | Rasika.Core.Icon.Format
+  | Rasika.Core.Icon.Git
+  | Rasika.Core.Icon.Settings
+type Rasika.Core.Icon.Cap :: *
+data Rasika.Core.Icon.Cap = Rasika.Core.Icon.RoundCap
+type Rasika.Core.Icon.Join :: *
+data Rasika.Core.Icon.Join = Rasika.Core.Icon.RoundJoin
+Rasika.Core.Icon.gridPx :: Int
+Rasika.Core.Icon.strokeHundredths :: Int
+type Rasika.Core.Icon.Prim :: *
+data Rasika.Core.Icon.Prim
+  = Rasika.Core.Icon.Path String
+  | Rasika.Core.Icon.Dashed String
+  | Rasika.Core.Icon.Circle Double Double Double
+Rasika.Core.Icon.glyph ::
+  Rasika.Core.Icon.Icon -> [Rasika.Core.Icon.Prim]
+Rasika.Core.Icon.catalogueHue :: Rasika.Core.Icon.Icon -> Swatch
+
+-- module Rasika.Core.Mark
+type Rasika.Core.Mark.Lockup :: *
+data Rasika.Core.Mark.Lockup
+  = Rasika.Core.Mark.MarkOnly | Rasika.Core.Mark.WithWordmark
+Rasika.Core.Mark.minWidthPx :: Rasika.Core.Mark.Lockup -> Int
+Rasika.Core.Mark.clearSpacePercent :: Int
+Rasika.Core.Mark.clearSpacePx :: Int -> Int
+Rasika.Core.Mark.asset :: FilePath
+Rasika.Core.Mark.installedAsset :: IO FilePath
+Rasika.Core.Mark.wordmarkTracking ::
+  (Rasika.Core.Typography.Family, Rasika.Core.Typography.Weight,
+   String)
+
+-- module Rasika.Core.Theme
+type Theme :: *
+data Theme
+  = Rasika.Core.Theme.Theme {themeMode :: Mode,
+                             themeDensity :: Density}
+dark :: Theme
+light :: Theme
+themeOf :: Mode -> Theme
+withDensity :: Density -> Theme -> Theme
+colour :: Theme -> Meaning -> Rgb
+raw :: Theme -> Swatch -> Rgb
+groundRgb :: Theme -> Ground -> Rgb
+syntaxRgb :: Theme -> Syntax -> Rgb
+uiColour :: Theme -> UiScope -> Rgb
+
+-- module Rasika.Core.Token
+type Rasika.Core.Token.Name :: *
+newtype Rasika.Core.Token.Name = Rasika.Core.Token.Name [String]
+Rasika.Core.Token.name :: [String] -> Rasika.Core.Token.Name
+Rasika.Core.Token.domain :: Rasika.Core.Token.Name -> String
+Rasika.Core.Token.segments :: Rasika.Core.Token.Name -> [String]
+Rasika.Core.Token.dotted :: Rasika.Core.Token.Name -> String
+Rasika.Core.Token.cssVar :: Rasika.Core.Token.Name -> String
+Rasika.Core.Token.kebab :: String -> String
+Rasika.Core.Token.slug :: Show a => a -> String
+Rasika.Core.Token.everything :: (Enum a, Bounded a) => [a]
+Rasika.Core.Token.hundredths :: Int -> String
+type Rasika.Core.Token.Provenance :: *
+data Rasika.Core.Token.Provenance
+  = Rasika.Core.Token.Specified | Rasika.Core.Token.Inferred
+type Rasika.Core.Token.Val :: *
+data Rasika.Core.Token.Val
+  = Rasika.Core.Token.VByMode Rgb Rgb
+  | Rasika.Core.Token.VRgb Rgb
+  | Rasika.Core.Token.VRef Rasika.Core.Token.Name
+  | Rasika.Core.Token.VPx Int
+  | Rasika.Core.Token.VMs Int
+  | Rasika.Core.Token.VHundredths Int
+  | Rasika.Core.Token.VInt Int
+  | Rasika.Core.Token.VWeight Int
+  | Rasika.Core.Token.VStack [String]
+  | Rasika.Core.Token.VText String
+type Rasika.Core.Token.Entry :: *
+data Rasika.Core.Token.Entry
+  = Rasika.Core.Token.Entry {Rasika.Core.Token.entryName :: Rasika.Core.Token.Name,
+                             Rasika.Core.Token.entryVal :: Rasika.Core.Token.Val,
+                             Rasika.Core.Token.entryProv :: Rasika.Core.Token.Provenance,
+                             Rasika.Core.Token.entryNote :: String}
+Rasika.Core.Token.forMode ::
+  Mode -> Rasika.Core.Token.Val -> Rasika.Core.Token.Val
+
+-- module Rasika.Core.Canon
+Rasika.Core.Canon.canonical :: [Rasika.Core.Token.Entry]
+Rasika.Core.Canon.decisions :: [Rasika.Core.Token.Entry]
+
+-- module Rasika.Core.Contrast
+type Rasika.Core.Contrast.Usage :: *
+data Rasika.Core.Contrast.Usage
+  = Rasika.Core.Contrast.TextUse | Rasika.Core.Contrast.GlyphUse
+Rasika.Core.Contrast.required ::
+  Rasika.Core.Contrast.Usage -> Double
+Rasika.Core.Contrast.usageOf ::
+  Meaning -> Rasika.Core.Contrast.Usage
+type Rasika.Core.Contrast.Backdrop :: *
+data Rasika.Core.Contrast.Backdrop
+  = Rasika.Core.Contrast.OnGround Ground
+  | Rasika.Core.Contrast.OnSelection
+  | Rasika.Core.Contrast.OnFill Swatch
+Rasika.Core.Contrast.backdropRgb ::
+  Mode -> Rasika.Core.Contrast.Backdrop -> Rgb
+type Rasika.Core.Contrast.Row :: *
+data Rasika.Core.Contrast.Row
+  = Rasika.Core.Contrast.Row {Rasika.Core.Contrast.rMode :: Mode,
+                              Rasika.Core.Contrast.rFg :: Swatch,
+                              Rasika.Core.Contrast.rBg :: Rasika.Core.Contrast.Backdrop,
+                              Rasika.Core.Contrast.rUse :: Rasika.Core.Contrast.Usage,
+                              Rasika.Core.Contrast.rMeanings :: [Meaning],
+                              Rasika.Core.Contrast.rRatio :: Double}
+Rasika.Core.Contrast.passes :: Rasika.Core.Contrast.Row -> Bool
+Rasika.Core.Contrast.audit :: [Rasika.Core.Contrast.Row]
+Rasika.Core.Contrast.failures ::
+  [(Mode, Swatch, Rasika.Core.Contrast.Backdrop)]
+Rasika.Core.Contrast.waivers ::
+  [(Mode, Swatch, Rasika.Core.Contrast.Backdrop)]
+Rasika.Core.Contrast.waivedMeanings :: [Meaning]
+Rasika.Core.Contrast.waiverCue :: String
+
+-- module Rasika.Adapter.Json
+Rasika.Adapter.Json.domainFiles ::
+  [Rasika.Core.Token.Entry] -> [(FilePath, String)]
+Rasika.Adapter.Json.aliasProblems ::
+  [Rasika.Core.Token.Entry] -> [String]
+Rasika.Adapter.Json.themeFile ::
+  Mode -> [Rasika.Core.Token.Entry] -> String
+
+-- module Rasika.Adapter.JsonValue
+type Rasika.Adapter.JsonValue.J :: *
+data Rasika.Adapter.JsonValue.J
+  = Rasika.Adapter.JsonValue.JObj [(String,
+                                    Rasika.Adapter.JsonValue.J)]
+  | Rasika.Adapter.JsonValue.JArr [Rasika.Adapter.JsonValue.J]
+  | Rasika.Adapter.JsonValue.JStr String
+  | Rasika.Adapter.JsonValue.JInt Int
+  | Rasika.Adapter.JsonValue.JNum String
+Rasika.Adapter.JsonValue.render ::
+  Int -> Rasika.Adapter.JsonValue.J -> String
+Rasika.Adapter.JsonValue.nest ::
+  [([String], Rasika.Adapter.JsonValue.J)]
+  -> Rasika.Adapter.JsonValue.J
+
+-- module Rasika.Adapter.Dtcg
+Rasika.Adapter.Dtcg.dtcgVersion :: String
+Rasika.Adapter.Dtcg.dtcgOmitted ::
+  Mode -> [Rasika.Core.Token.Entry] -> [(String, String)]
+Rasika.Adapter.Dtcg.dtcgFiles ::
+  [Rasika.Core.Token.Entry] -> [(FilePath, String)]
+
+-- module Rasika.Terminal
+type Rasika.Terminal.Resolved :: *
+data Rasika.Terminal.Resolved
+  = Rasika.Terminal.Resolved {Rasika.Terminal.caps :: Rasika.Terminal.Caps.Caps,
+                              Rasika.Terminal.rTheme :: Theme,
+                              Rasika.Terminal.baseAttr :: Rasika.Terminal.Attr.Attr,
+                              Rasika.Terminal.syntaxAttr :: Syntax -> Rasika.Terminal.Attr.Attr,
+                              Rasika.Terminal.meaningAttr :: Meaning
+                                                             -> Rasika.Terminal.Attr.Attr,
+                              Rasika.Terminal.severityAttr :: Severity
+                                                              -> Rasika.Terminal.Attr.Attr,
+                              Rasika.Terminal.uiFg :: UiScope -> Rasika.Terminal.Attr.Colour,
+                              Rasika.Terminal.uiBg :: UiScope -> Rasika.Terminal.Attr.Colour,
+                              Rasika.Terminal.groundColour :: Ground
+                                                              -> Rasika.Terminal.Attr.Colour,
+                              Rasika.Terminal.look :: Rasika.Core.Component.Component
+                                                      -> Rasika.Core.Component.State
+                                                      -> Rasika.Terminal.Look}
+type Rasika.Terminal.Look :: *
+data Rasika.Terminal.Look
+  = Rasika.Terminal.Look {Rasika.Terminal.body :: Rasika.Terminal.Attr.Attr,
+                          Rasika.Terminal.border :: Rasika.Terminal.Attr.Colour}
+Rasika.Terminal.detectEnv :: IO Rasika.Terminal.Caps.Caps
+Rasika.Terminal.detectFor ::
+  GHC.IO.Handle.Types.Handle -> IO (Maybe Rasika.Terminal.Caps.Caps)
+Rasika.Terminal.swatchColour ::
+  Rasika.Terminal.Resolved -> Swatch -> Rasika.Terminal.Attr.Colour
+Rasika.Terminal.resolve ::
+  Rasika.Terminal.Caps.Caps -> Theme -> Rasika.Terminal.Resolved
+Rasika.Terminal.onBg ::
+  Rasika.Terminal.Attr.Colour
+  -> Rasika.Terminal.Attr.Attr -> Rasika.Terminal.Attr.Attr
+type Rasika.Terminal.PaletteScope :: *
+data Rasika.Terminal.PaletteScope
+  = Rasika.Terminal.ScopeForeground
+  | Rasika.Terminal.ScopeBackground
+  | Rasika.Terminal.ScopeCursor
+  | Rasika.Terminal.ScopeAnsi16
+Rasika.Terminal.enterWith ::
+  [Rasika.Terminal.PaletteScope]
+  -> Rasika.Terminal.Caps.Caps -> Theme -> String
+Rasika.Terminal.enter ::
+  Rasika.Terminal.Caps.Caps -> Theme -> String
+Rasika.Terminal.leaveWith ::
+  [Rasika.Terminal.PaletteScope]
+  -> Rasika.Terminal.Caps.Caps -> String
+Rasika.Terminal.leave :: Rasika.Terminal.Caps.Caps -> String
+Rasika.Terminal.withTheme ::
+  (String -> IO ())
+  -> Rasika.Terminal.Caps.Caps -> Theme -> IO a -> IO a
+Rasika.Terminal.withThemeWith ::
+  [Rasika.Terminal.PaletteScope]
+  -> (String -> IO ())
+  -> Rasika.Terminal.Caps.Caps
+  -> Theme
+  -> IO a
+  -> IO a
+type Rasika.Terminal.Attr.Attr :: *
+data Rasika.Terminal.Attr.Attr
+  = Rasika.Terminal.Attr.Attr {Rasika.Terminal.Attr.fg :: Rasika.Terminal.Attr.Colour,
+                               Rasika.Terminal.Attr.bg :: Rasika.Terminal.Attr.Colour,
+                               Rasika.Terminal.Attr.italic :: Bool,
+                               Rasika.Terminal.Attr.under :: Rasika.Terminal.Attr.Under}
+type Rasika.Terminal.Caps.Caps :: *
+data Rasika.Terminal.Caps.Caps
+  = Rasika.Terminal.Caps.Caps {Rasika.Terminal.Caps.depth :: Rasika.Terminal.Caps.Depth,
+                               Rasika.Terminal.Caps.curly :: Bool,
+                               Rasika.Terminal.Caps.italics :: Bool}
+type Rasika.Terminal.Attr.Colour :: *
+data Rasika.Terminal.Attr.Colour
+  = Rasika.Terminal.Attr.Default
+  | Rasika.Terminal.Attr.Ansi Int
+  | Rasika.Terminal.Attr.Cube Int
+  | Rasika.Terminal.Attr.Direct Rgb
+type Rasika.Terminal.Caps.Depth :: *
+data Rasika.Terminal.Caps.Depth
+  = Rasika.Terminal.Caps.NoColour
+  | Rasika.Terminal.Caps.Ansi16
+  | Rasika.Terminal.Caps.Xterm256
+  | Rasika.Terminal.Caps.TrueColour
+type Rasika.Terminal.Attr.Sgr :: *
+data Rasika.Terminal.Attr.Sgr
+  = Rasika.Terminal.Attr.SetFg Rasika.Terminal.Attr.Colour
+  | Rasika.Terminal.Attr.SetBg Rasika.Terminal.Attr.Colour
+  | Rasika.Terminal.Attr.SetItalic Bool
+  | Rasika.Terminal.Attr.SetUnder Rasika.Terminal.Attr.Under
+type Rasika.Terminal.Attr.Under :: *
+data Rasika.Terminal.Attr.Under
+  = Rasika.Terminal.Attr.NoUnder
+  | Rasika.Terminal.Attr.Straight
+  | Rasika.Terminal.Attr.Curly
+Rasika.Terminal.Attr.apply ::
+  Rasika.Terminal.Attr.Sgr
+  -> Rasika.Terminal.Attr.Attr -> Rasika.Terminal.Attr.Attr
+Rasika.Terminal.Caps.detect ::
+  [(String, String)] -> Rasika.Terminal.Caps.Caps
+Rasika.Terminal.Caps.detectOutput ::
+  Bool -> [(String, String)] -> Maybe Rasika.Terminal.Caps.Caps
+Rasika.Terminal.Attr.diff ::
+  Rasika.Terminal.Attr.Attr
+  -> Rasika.Terminal.Attr.Attr -> [Rasika.Terminal.Attr.Sgr]
+Rasika.Terminal.Attr.plain :: Rasika.Terminal.Attr.Attr
+Rasika.Terminal.Attr.reset :: String
+Rasika.Terminal.Attr.sgr :: [Rasika.Terminal.Attr.Sgr] -> String
+Rasika.Terminal.Attr.spans ::
+  Rasika.Terminal.Attr.Attr
+  -> [(Rasika.Terminal.Attr.Attr, String)]
+  -> (String, Rasika.Terminal.Attr.Attr)
+
+-- module Rasika.Terminal.Attr
+type Rasika.Terminal.Attr.Colour :: *
+data Rasika.Terminal.Attr.Colour
+  = Rasika.Terminal.Attr.Default
+  | Rasika.Terminal.Attr.Ansi Int
+  | Rasika.Terminal.Attr.Cube Int
+  | Rasika.Terminal.Attr.Direct Rgb
+type Rasika.Terminal.Attr.Under :: *
+data Rasika.Terminal.Attr.Under
+  = Rasika.Terminal.Attr.NoUnder
+  | Rasika.Terminal.Attr.Straight
+  | Rasika.Terminal.Attr.Curly
+type Rasika.Terminal.Attr.Attr :: *
+data Rasika.Terminal.Attr.Attr
+  = Rasika.Terminal.Attr.Attr {Rasika.Terminal.Attr.fg :: Rasika.Terminal.Attr.Colour,
+                               Rasika.Terminal.Attr.bg :: Rasika.Terminal.Attr.Colour,
+                               Rasika.Terminal.Attr.italic :: Bool,
+                               Rasika.Terminal.Attr.under :: Rasika.Terminal.Attr.Under}
+Rasika.Terminal.Attr.plain :: Rasika.Terminal.Attr.Attr
+type Rasika.Terminal.Attr.Sgr :: *
+data Rasika.Terminal.Attr.Sgr
+  = Rasika.Terminal.Attr.SetFg Rasika.Terminal.Attr.Colour
+  | Rasika.Terminal.Attr.SetBg Rasika.Terminal.Attr.Colour
+  | Rasika.Terminal.Attr.SetItalic Bool
+  | Rasika.Terminal.Attr.SetUnder Rasika.Terminal.Attr.Under
+Rasika.Terminal.Attr.apply ::
+  Rasika.Terminal.Attr.Sgr
+  -> Rasika.Terminal.Attr.Attr -> Rasika.Terminal.Attr.Attr
+Rasika.Terminal.Attr.diff ::
+  Rasika.Terminal.Attr.Attr
+  -> Rasika.Terminal.Attr.Attr -> [Rasika.Terminal.Attr.Sgr]
+Rasika.Terminal.Attr.sgr :: [Rasika.Terminal.Attr.Sgr] -> String
+Rasika.Terminal.Attr.reset :: String
+Rasika.Terminal.Attr.spans ::
+  Rasika.Terminal.Attr.Attr
+  -> [(Rasika.Terminal.Attr.Attr, String)]
+  -> (String, Rasika.Terminal.Attr.Attr)
+
+-- module Rasika.Terminal.Clipboard
+type Rasika.Terminal.Clipboard.ClipboardError :: *
+data Rasika.Terminal.Clipboard.ClipboardError
+  = Rasika.Terminal.Clipboard.PayloadTooLarge {Rasika.Terminal.Clipboard.actualBytes :: Int,
+                                               Rasika.Terminal.Clipboard.maximumBytes :: Int}
+Rasika.Terminal.Clipboard.describeClipboardError ::
+  Rasika.Terminal.Clipboard.ClipboardError -> String
+Rasika.Terminal.Clipboard.defaultClipboardLimit :: Int
+Rasika.Terminal.Clipboard.osc52 ::
+  Data.ByteString.Internal.Type.ByteString
+  -> Either
+       Rasika.Terminal.Clipboard.ClipboardError
+       Data.ByteString.Internal.Type.ByteString
+Rasika.Terminal.Clipboard.osc52With ::
+  Int
+  -> Data.ByteString.Internal.Type.ByteString
+  -> Either
+       Rasika.Terminal.Clipboard.ClipboardError
+       Data.ByteString.Internal.Type.ByteString
+Rasika.Terminal.Clipboard.base64 ::
+  Data.ByteString.Internal.Type.ByteString
+  -> Data.ByteString.Internal.Type.ByteString
+
+-- module Rasika.Terminal.Caps
+Rasika.Terminal.Caps.detectOutput ::
+  Bool -> [(String, String)] -> Maybe Rasika.Terminal.Caps.Caps
+type Rasika.Terminal.Caps.Depth :: *
+data Rasika.Terminal.Caps.Depth
+  = Rasika.Terminal.Caps.NoColour
+  | Rasika.Terminal.Caps.Ansi16
+  | Rasika.Terminal.Caps.Xterm256
+  | Rasika.Terminal.Caps.TrueColour
+type Rasika.Terminal.Caps.Caps :: *
+data Rasika.Terminal.Caps.Caps
+  = Rasika.Terminal.Caps.Caps {Rasika.Terminal.Caps.depth :: Rasika.Terminal.Caps.Depth,
+                               Rasika.Terminal.Caps.curly :: Bool,
+                               Rasika.Terminal.Caps.italics :: Bool}
+Rasika.Terminal.Caps.detect ::
+  [(String, String)] -> Rasika.Terminal.Caps.Caps
+
+-- module Rasika.Terminal.Diff
+type Rasika.Terminal.Diff.Op :: *
+data Rasika.Terminal.Diff.Op
+  = Rasika.Terminal.Diff.ClearAll
+  | Rasika.Terminal.Diff.Goto Int Int
+  | Rasika.Terminal.Diff.Put [Rasika.Terminal.Frame.Cell]
+Rasika.Terminal.Diff.diffFrame ::
+  Rasika.Terminal.Frame.Frame
+  -> Rasika.Terminal.Frame.Frame -> [Rasika.Terminal.Diff.Op]
+Rasika.Terminal.Diff.encode ::
+  Rasika.Terminal.Attr.Attr
+  -> [Rasika.Terminal.Diff.Op] -> (String, Rasika.Terminal.Attr.Attr)
+
+-- module Rasika.Terminal.Frame
+type Rasika.Terminal.Frame.Cell :: *
+data Rasika.Terminal.Frame.Cell
+  = Rasika.Terminal.Frame.Cell {Rasika.Terminal.Frame.cluster :: String,
+                                Rasika.Terminal.Frame.cwidth :: Int,
+                                Rasika.Terminal.Frame.cattr :: Rasika.Terminal.Attr.Attr}
+Rasika.Terminal.Frame.mkCell ::
+  String
+  -> Int
+  -> Rasika.Terminal.Attr.Attr
+  -> Maybe Rasika.Terminal.Frame.Cell
+Rasika.Terminal.Frame.controlGlyph :: Char -> Char
+Rasika.Terminal.Frame.blank ::
+  Rasika.Terminal.Attr.Attr -> Rasika.Terminal.Frame.Cell
+type Rasika.Terminal.Frame.Row :: *
+newtype Rasika.Terminal.Frame.Row
+  = Rasika.Terminal.Frame.Row [Rasika.Terminal.Frame.Cell]
+Rasika.Terminal.Frame.rowCells ::
+  Rasika.Terminal.Frame.Row -> [Rasika.Terminal.Frame.Cell]
+Rasika.Terminal.Frame.mkRow ::
+  Rasika.Terminal.Attr.Attr
+  -> Int -> [Rasika.Terminal.Frame.Cell] -> Rasika.Terminal.Frame.Row
+type Rasika.Terminal.Frame.Frame :: *
+data Rasika.Terminal.Frame.Frame
+  = Rasika.Terminal.Frame.Frame {Rasika.Terminal.Frame.frameCols :: Int,
+                                 Rasika.Terminal.Frame.frameHeight :: Int,
+                                 Rasika.Terminal.Frame.frameRows :: [Rasika.Terminal.Frame.Row]}
+Rasika.Terminal.Frame.maxDimension :: Int
+Rasika.Terminal.Frame.clampDimension :: Int -> Int
+Rasika.Terminal.Frame.parseDimension :: String -> Maybe Int
+Rasika.Terminal.Frame.mkFrame ::
+  Rasika.Terminal.Attr.Attr
+  -> Int
+  -> Int
+  -> [Rasika.Terminal.Frame.Row]
+  -> Rasika.Terminal.Frame.Frame
+Rasika.Terminal.Frame.blankFrame ::
+  Rasika.Terminal.Attr.Attr
+  -> Int -> Int -> Rasika.Terminal.Frame.Frame
+
+-- module Rasika.Terminal.Input
+type Rasika.Terminal.Input.Key :: *
+data Rasika.Terminal.Input.Key
+  = Rasika.Terminal.Input.KChar Char
+  | Rasika.Terminal.Input.KEnter
+  | Rasika.Terminal.Input.KTab
+  | Rasika.Terminal.Input.KBackspace
+  | Rasika.Terminal.Input.KEscape
+  | Rasika.Terminal.Input.KUp
+  | Rasika.Terminal.Input.KDown
+  | Rasika.Terminal.Input.KLeft
+  | Rasika.Terminal.Input.KRight
+  | Rasika.Terminal.Input.KHome
+  | Rasika.Terminal.Input.KEnd
+  | Rasika.Terminal.Input.KInsert
+  | Rasika.Terminal.Input.KDelete
+  | Rasika.Terminal.Input.KPageUp
+  | Rasika.Terminal.Input.KPageDown
+  | Rasika.Terminal.Input.KF Int
+type Rasika.Terminal.Input.Mods :: *
+data Rasika.Terminal.Input.Mods
+  = Rasika.Terminal.Input.Mods {Rasika.Terminal.Input.shift :: Bool,
+                                Rasika.Terminal.Input.alt :: Bool,
+                                Rasika.Terminal.Input.ctrl :: Bool,
+                                Rasika.Terminal.Input.super :: Bool}
+Rasika.Terminal.Input.noMods :: Rasika.Terminal.Input.Mods
+type Rasika.Terminal.Input.Phase :: *
+data Rasika.Terminal.Input.Phase
+  = Rasika.Terminal.Input.Press
+  | Rasika.Terminal.Input.Repeat
+  | Rasika.Terminal.Input.Release
+type Rasika.Terminal.Input.MouseKind :: *
+data Rasika.Terminal.Input.MouseKind
+  = Rasika.Terminal.Input.MPress
+  | Rasika.Terminal.Input.MRelease
+  | Rasika.Terminal.Input.MDrag
+  | Rasika.Terminal.Input.MMove
+type Rasika.Terminal.Input.MouseButton :: *
+data Rasika.Terminal.Input.MouseButton
+  = Rasika.Terminal.Input.BLeft
+  | Rasika.Terminal.Input.BMiddle
+  | Rasika.Terminal.Input.BRight
+  | Rasika.Terminal.Input.BNone
+  | Rasika.Terminal.Input.BWheelUp
+  | Rasika.Terminal.Input.BWheelDown
+  | Rasika.Terminal.Input.BWheelLeft
+  | Rasika.Terminal.Input.BWheelRight
+type Rasika.Terminal.Input.Event :: *
+data Rasika.Terminal.Input.Event
+  = Rasika.Terminal.Input.EKey Rasika.Terminal.Input.Key
+                               Rasika.Terminal.Input.Mods
+                               Rasika.Terminal.Input.Phase
+  | Rasika.Terminal.Input.EMouse Rasika.Terminal.Input.MouseKind
+                                 Rasika.Terminal.Input.MouseButton
+                                 Rasika.Terminal.Input.Mods
+                                 Int
+                                 Int
+  | Rasika.Terminal.Input.EPaste Data.ByteString.Internal.Type.ByteString
+  | Rasika.Terminal.Input.EFocus Bool
+  | Rasika.Terminal.Input.ECursor Int Int
+  | Rasika.Terminal.Input.EOsc Int
+                               Data.ByteString.Internal.Type.ByteString
+  | Rasika.Terminal.Input.EDeviceAttrs [Int]
+  | Rasika.Terminal.Input.EUnknown Data.ByteString.Internal.Type.ByteString
+type Rasika.Terminal.Input.Limits :: *
+data Rasika.Terminal.Input.Limits
+  = Rasika.Terminal.Input.Limits {Rasika.Terminal.Input.maxSequence :: Int,
+                                  Rasika.Terminal.Input.maxOsc :: Int,
+                                  Rasika.Terminal.Input.maxPaste :: Int}
+Rasika.Terminal.Input.defaultLimits :: Rasika.Terminal.Input.Limits
+type Rasika.Terminal.Input.Parser :: *
+data Rasika.Terminal.Input.Parser
+  = Rasika.Terminal.Input.Parser {Rasika.Terminal.Input.limits :: Rasika.Terminal.Input.Limits,
+                                  Rasika.Terminal.Input.mode :: Rasika.Terminal.Input.Mode,
+                                  Rasika.Terminal.Input.pending :: Data.ByteString.Internal.Type.ByteString}
+Rasika.Terminal.Input.parser ::
+  Rasika.Terminal.Input.Limits -> Rasika.Terminal.Input.Parser
+Rasika.Terminal.Input.pendingBytes ::
+  Rasika.Terminal.Input.Parser -> Int
+Rasika.Terminal.Input.awaitingTimeout ::
+  Rasika.Terminal.Input.Parser -> Bool
+Rasika.Terminal.Input.isPasting ::
+  Rasika.Terminal.Input.Parser -> Bool
+Rasika.Terminal.Input.abortPaste ::
+  Rasika.Terminal.Input.Parser
+  -> ([Rasika.Terminal.Input.Event], Rasika.Terminal.Input.Parser)
+Rasika.Terminal.Input.parseAll ::
+  Rasika.Terminal.Input.Limits
+  -> Data.ByteString.Internal.Type.ByteString
+  -> [Rasika.Terminal.Input.Event]
+Rasika.Terminal.Input.feed ::
+  Rasika.Terminal.Input.Parser
+  -> Data.ByteString.Internal.Type.ByteString
+  -> ([Rasika.Terminal.Input.Event], Rasika.Terminal.Input.Parser)
+Rasika.Terminal.Input.flush ::
+  Rasika.Terminal.Input.Parser
+  -> ([Rasika.Terminal.Input.Event], Rasika.Terminal.Input.Parser)
+
+-- module Rasika.Terminal.Input.Encode
+Rasika.Terminal.Input.Encode.encodeEvent ::
+  Rasika.Terminal.Input.Event
+  -> Data.ByteString.Internal.Type.ByteString
+Rasika.Terminal.Input.Encode.encodeUtf8 ::
+  String
+  -> Data.ByteString.Internal.Type.ByteString
+
+-- module Rasika.Terminal.Model
+type Rasika.Terminal.Model.Col :: *
+data Rasika.Terminal.Model.Col
+  = Rasika.Terminal.Model.Start String Int Rasika.Terminal.Attr.Attr
+  | Rasika.Terminal.Model.Trail
+  | Rasika.Terminal.Model.Garbled
+type Rasika.Terminal.Model.Screen :: *
+newtype Rasika.Terminal.Model.Screen
+  = Rasika.Terminal.Model.Screen [[Rasika.Terminal.Model.Col]]
+Rasika.Terminal.Model.render ::
+  Rasika.Terminal.Frame.Frame -> Rasika.Terminal.Model.Screen
+Rasika.Terminal.Model.screenRows ::
+  Rasika.Terminal.Model.Screen -> [[Rasika.Terminal.Model.Col]]
+Rasika.Terminal.Model.screenSize ::
+  Rasika.Terminal.Model.Screen -> (Int, Int)
+Rasika.Terminal.Model.blankScreen ::
+  Int -> Int -> Rasika.Terminal.Model.Screen
+Rasika.Terminal.Model.garbledScreen ::
+  Int -> Int -> Rasika.Terminal.Model.Screen
+Rasika.Terminal.Model.writeCell ::
+  Int
+  -> Int
+  -> Rasika.Terminal.Frame.Cell
+  -> Rasika.Terminal.Model.Screen
+  -> Rasika.Terminal.Model.Screen
+Rasika.Terminal.Model.interpret ::
+  [Rasika.Terminal.Diff.Op]
+  -> Rasika.Terminal.Model.Screen -> Rasika.Terminal.Model.Screen
+
+-- module Rasika.Terminal.Present
+type Rasika.Terminal.Present.Presenter :: *
+data Rasika.Terminal.Present.Presenter
+  = Rasika.Terminal.Present.Presenter {Rasika.Terminal.Present.lastFrame :: Maybe
+                                                                              Rasika.Terminal.Frame.Frame,
+                                       Rasika.Terminal.Present.pen :: Rasika.Terminal.Attr.Attr,
+                                       Rasika.Terminal.Present.lastCursor :: Maybe
+                                                                               (Maybe (Int, Int))}
+Rasika.Terminal.Present.initialPresenter ::
+  Rasika.Terminal.Present.Presenter
+Rasika.Terminal.Present.invalidate ::
+  Rasika.Terminal.Present.Presenter
+  -> Rasika.Terminal.Present.Presenter
+Rasika.Terminal.Present.present ::
+  Rasika.Terminal.Present.Presenter
+  -> Rasika.Terminal.Frame.Frame
+  -> Maybe (Int, Int)
+  -> (Data.ByteString.Internal.Type.ByteString,
+      Rasika.Terminal.Present.Presenter)
+
+-- module Rasika.Terminal.Session
+type Rasika.Terminal.Session.Modes :: *
+data Rasika.Terminal.Session.Modes
+  = Rasika.Terminal.Session.Modes {Rasika.Terminal.Session.altScreen :: Bool,
+                                   Rasika.Terminal.Session.mouse :: Bool,
+                                   Rasika.Terminal.Session.bracketedPaste :: Bool,
+                                   Rasika.Terminal.Session.focusEvents :: Bool,
+                                   Rasika.Terminal.Session.kittyKeys :: Bool}
+Rasika.Terminal.Session.defaultModes ::
+  Rasika.Terminal.Session.Modes
+Rasika.Terminal.Session.enterBytes ::
+  Rasika.Terminal.Session.Modes
+  -> Data.ByteString.Internal.Type.ByteString
+Rasika.Terminal.Session.leaveBytes ::
+  Rasika.Terminal.Session.Modes
+  -> Data.ByteString.Internal.Type.ByteString
+
+-- module Rasika.Terminal.Scheme
+Rasika.Terminal.Scheme.backgroundQuery :: String
+Rasika.Terminal.Scheme.parseBackgroundReply :: String -> Maybe Rgb
+Rasika.Terminal.Scheme.modeOfBackground :: Rgb -> Mode
+Rasika.Terminal.Scheme.fromColorFgBg :: String -> Maybe Mode
+Rasika.Terminal.Scheme.chooseMode ::
+  [(String, String)] -> Maybe Rgb -> Mode
+
+-- module Rasika.Adapter.Conformance
+Rasika.Adapter.Conformance.ansiConformance :: String
+
+-- module Rasika.Adapter.Css
+Rasika.Adapter.Css.modeSheet :: Mode -> String
+Rasika.Adapter.Css.stylesheet :: String
+
+-- module Rasika.Adapter.Svg
+Rasika.Adapter.Svg.iconSvg :: Rasika.Core.Icon.Icon -> String
+Rasika.Adapter.Svg.iconSvgDecorative ::
+  Rasika.Core.Icon.Icon -> String
+Rasika.Adapter.Svg.iconFile ::
+  Rasika.Core.Icon.Icon -> (FilePath, String)
+Rasika.Adapter.Svg.sprite :: String
+
+-- module Rasika.Adapter.Markdown
+Rasika.Adapter.Markdown.tokenTable ::
+  [Rasika.Core.Token.Entry] -> String
+Rasika.Adapter.Markdown.semanticTable :: String
+Rasika.Adapter.Markdown.decisionsTable ::
+  [Rasika.Core.Token.Entry] -> String
+Rasika.Adapter.Markdown.contrastTable :: String
+
+-- module Rasika.Adapter.Html
+type Rasika.Adapter.Html.Html :: *
+newtype Rasika.Adapter.Html.Html = Rasika.Adapter.Html.Html String
+Rasika.Adapter.Html.renderHtml ::
+  Rasika.Adapter.Html.Html -> String
+Rasika.Adapter.Html.text :: String -> Rasika.Adapter.Html.Html
+Rasika.Adapter.Html.escapeText :: String -> String
+Rasika.Adapter.Html.escapeAttribute :: String -> String
+Rasika.Adapter.Html.isSafeName :: String -> Bool
+Rasika.Adapter.Html.el ::
+  String
+  -> [(String, String)]
+  -> [Rasika.Adapter.Html.Html]
+  -> Rasika.Adapter.Html.Html
+Rasika.Adapter.Html.fragments :: String -> String
+Rasika.Adapter.Html.markerNames :: [String]
+Rasika.Adapter.Html.templateProblems :: String -> [String]
+
+-- module Rasika.Showcase
+type Rasika.Showcase.Tok :: *
+type Rasika.Showcase.Tok = (Maybe Syntax, String)
+Rasika.Showcase.sampleSource :: [[Rasika.Showcase.Tok]]
+Rasika.Showcase.width :: Int
+Rasika.Showcase.frame ::
+  Rasika.Terminal.Resolved -> [[(Rasika.Terminal.Attr.Attr, String)]]
+
+-- module Rasika.Build
+Rasika.Build.problems :: String -> [String]
+Rasika.Build.artifacts :: String -> [(FilePath, String)]
+Rasika.Build.generatedDirs :: [(FilePath, String)]

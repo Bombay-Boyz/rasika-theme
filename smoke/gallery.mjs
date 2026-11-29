@@ -89,10 +89,10 @@ try {
 
   await page.click('#switch');
   const light = await state();
-  check('the switch flips to light: data-theme, aria-pressed, label, colours and page background all change', () => {
+  check('the switch flips to light: data-theme, aria-pressed, colours and page background change, and the label does NOT (a toggle keeps one name)', () => {
     assert.equal(light.theme, 'light');
     assert.equal(light.pressed, 'true');
-    assert.notEqual(light.label, dark.label);
+    assert.equal(light.label, dark.label);
     assert.notEqual(light.ink, dark.ink);
     assert.notEqual(light.bg, dark.bg);
   });

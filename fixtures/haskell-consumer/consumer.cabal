@@ -1,0 +1,11 @@
+cabal-version:      3.0
+name:               rasika-consumer-fixture
+version:            0
+synopsis:           A clean-room consumer of the packed rasika-theme source archive (CI fixture; not published)
+build-type:         Simple
+
+executable consumer
+  main-is:          Main.hs
+  default-language: GHC2021
+  ghc-options:      -Wall -Werror
+  build-depends:    base, bytestring, rasika-theme
