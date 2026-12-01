@@ -2,7 +2,7 @@
 -- docs cannot drift from the code.
 module Rasika.Adapter.Markdown (tokenTable, semanticTable, decisionsTable, contrastTable) where
 
-import Data.List (intercalate)
+import Data.List (intercalate, nub)
 import Rasika.Core.Brand (Mode (..), swatch)
 import Rasika.Core.Colour (hex)
 import Rasika.Core.Contrast
@@ -24,6 +24,7 @@ valText = \case
   VMs n -> show n ++ "ms"
   VHundredths n -> hundredths n
   VInt n -> show n
+  VWeight n -> show n
   VStack ss -> intercalate ", " ss
   VText s -> "`" ++ s ++ "`"
 
@@ -42,10 +43,17 @@ decisionsTable es = table ["Decision", "Value", "Status", "Reason"]
   where status p = if p == Specified then "specified" else "inferred — adjustable"
 
 contrastTable :: String
-contrastTable = table ["Mode", "Foreground", "Background", "Use", "Ratio", "Required", "Result", "Meanings"]
+contrastTable = waiverSection ++ table ["Mode", "Foreground", "Background", "Use", "Ratio", "Required", "Result", "Meanings"]
   [ [show (rMode r), "`" ++ hex (swatch (rMode r) (rFg r)) ++ "` " ++ slug (rFg r), backdrop (rBg r), slug (rUse r), ratio (rRatio r), ratio (required (rUse r)), result r, unwords (map slug (rMeanings r))]
   | r <- audit ]
   where
     backdrop = \case OnGround g -> slug g; OnSelection -> "selection"; OnFill sw -> "fill:" ++ slug sw
+    waiverSection = unlines
+      [ "## Waivers", ""
+      , show (length waivers) ++ " rows are waived, all in " ++ unwords (nub [show m | (m, _, _) <- waivers]) ++ " mode, all for the meaning"
+          ++ (if length waivedMeanings == 1 then " " else "s ") ++ unwords (map (\m -> "`" ++ slug m ++ "`") waivedMeanings)
+          ++ ", ratios " ++ ratio (minimum waived) ++ " to " ++ ratio (maximum waived) ++ " against the " ++ show (required GlyphUse) ++ ":1 that non-text marks need."
+      , "Text is never waived. Compensating cue: " ++ waiverCue, "" ]
+    waived = [rRatio r | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers]
     ratio x = show (fromIntegral (round (x * 100) :: Int) / 100 :: Double) ++ ":1"
     result r | passes r = "PASS" | (rMode r, rFg r, rBg r) `elem` waivers = "FAIL (waived)" | otherwise = "FAIL"

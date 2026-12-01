@@ -19,6 +19,6 @@ update vty (picture r (frameImage rows))        -- rows :: [[(Attr, String)]]
 
 vty cannot draw curly underlines and has no escape passthrough, so wrap `mkVty`/`shutdown` with
 `Rasika.Terminal.enter`/`leave` to set the terminal's background, cursor and palette.
-Builds against vty 5.38+ or vty 6 (a cabal flag the solver chooses; vty 6 needs `vty-crossplatform` for `mkVty`). GHC 9.14
-needs vty 6, because vty 5 requires `deepseq < 1.5`. Verified against vty 5.38; the vty 6 branch uses the same core API
-but has not been compiled.
+Builds against vty 5.38+ by default. vty 6 is opt-in (`-f vty6`; it needs `vty-crossplatform` for `mkVty`) and has never been
+compiled. GHC 9.14 needs vty 6, because vty 5 requires `deepseq < 1.5`, so the adapter is not expected to build on 9.14 until
+the vty 6 branch has been verified. Verified: vty 5.38 with `rasika-theme` 0.6.0.0, GHC 9.4.7 (build and tests).

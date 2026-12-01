@@ -1,5 +1,10 @@
 # Contrast audit
 
+## Waivers
+
+4 rows are waived, all in Light mode, all for the meaning `current`, ratios 1.56:1 to 1.89:1 against the 3.0:1 that non-text marks need.
+Text is never waived. Compensating cue: Position is also carried by the current-line plane, the active tab's raised surface and its text weight (shape, surface and weight, not colour alone).
+
 | Mode | Foreground | Background | Use | Ratio | Required | Result | Meanings |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Dark | `#786E87` line-strong | floor | glyph-use | 3.85:1 | 3.0:1 | PASS | boundary |

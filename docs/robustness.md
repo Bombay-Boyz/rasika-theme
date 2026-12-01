@@ -42,7 +42,9 @@ On a terminal without the protocol, keys arrive as plain `Press` events and noth
 - **`EPaste` is raw bytes.** A pasted `ESC[201~` ends the paste early (the protocol cannot prevent it; most terminals strip
   it) and the rest arrives as keys. Treat the payload as untrusted text: strip control characters before inserting it.
 - **`EUnknown` carries the raw sequence** that was not understood. Log it, do not interpret it.
-- **`osc52` has no size cap.** The terminal decides how much of a clipboard write it accepts; cap what you send.
+- **`osc52` is bounded, and success means "sent".** The default limit is 75,000 raw bytes (100,000 base64 characters); a larger payload
+  is refused with a typed error and nothing is written (`osc52With` and `Config.clipboardLimit` change the limit). Whether the terminal
+  honours OSC 52, and how much it accepts, is its own configuration: the limit is a compatibility policy, not a guarantee.
 - **`mkCell` accepts any non-control character**, including bidirectional overrides, and lone surrogates (`Char` can hold
   them). Filter what you draw if the source is untrusted.
 
@@ -66,7 +68,11 @@ in an engine (`smoke/states.mjs`: real mouse hover and press, checking contrast 
 
 `rasika-generate` validates the template (every marker present, none repeated, none misspelt or inline), normalises line
 endings (a CRLF template renders like an LF one), evaluates every artifact before touching the disk, and writes each file to a
-temporary name and renames it into place: a failure leaves the old file, never a truncated one. `Json.themeFile` is total;
+unique temporary name and renames it into place after a backup; if any replacement fails, those already made are rolled back
+and anything that could not be restored is named, so a failure never silently leaves a mix (no ordinary filesystem offers a
+multi-file atomic rename, so the rollback is best effort, and there is no `fsync`). Unchanged files are not touched, concurrent
+runs are serialised by a lock the operating system releases on exit, and obsolete generated files are reported and removed.
+`gen/Rasika/Generate.hs` states the guarantee exactly and `test/GenerateSpec.hs` injects every failure. `Json.themeFile` is total;
 `aliasProblems` reports dangling and cyclic aliases and the build refuses to generate from one. `scripts/test-generate.sh`
 tests the failure paths in both modes.
 
@@ -86,6 +92,6 @@ What was run, on what, and what was not. Dated 2026-11-27, at 0.5.1.0.
 
 ## Not guaranteed
 
-The API surface under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release (see `README.md`). The JSON tokens
-follow the shape of the W3C design-tokens format but carry a `$provenance` key and per-mode objects that a strict consumer
-may reject; conformance to that specification is not claimed.
+The API surface under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release (see `README.md`). `tokens/*.json` follows the shape of the W3C design-tokens format but carries a `$provenance` key,
+per-mode objects and no `$type`, so it is not strict DTCG (the conformance suite checks that a strict validator rejects it).
+For strict DTCG 2025.10 use `dtcg/*.tokens.json` (`docs/dtcg.md`).

@@ -23,7 +23,7 @@ this do?". Everything here is checked by the test suite or by a program in `exam
 | A command-line or build tool that prints into the user's scrollback | `Rasika`, `Rasika.Terminal` | `examples/cli/Main.hs` |
 | A full-screen terminal program that owns the screen | `Rasika.Terminal`, `rasika-theme:port` | `examples/editor/Main.hs` |
 | A website | `css/rasika.css` and `data-theme` | `examples/website/` |
-| A program in another language | `tokens/*.json` and the conformance fixture | the section below |
+| A program in another language | `dtcg/*.tokens.json` (strict DTCG) or `tokens/*.json`, and the conformance fixture | `docs/tutorials/any-language.md` |
 | Another editor or UI toolkit | `themes/dark.json`, `themes/light.json` | the section below |
 
 ## A command-line or build tool

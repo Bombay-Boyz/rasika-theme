@@ -1,36 +1,41 @@
 -- | IO shell for 'artifacts': write them, or with @--check@ fail if the tree has drifted from the canon.
 --
--- Writing is all-or-nothing in intent and atomic per file: the template is read and validated, every artifact is
--- fully evaluated, and only then is anything touched on disk; each file is written beside its destination and
--- renamed into place, so a failure can never leave a half-written generated file behind.
+-- Guarantee (the precise statement and its limits are in "Rasika.Generate"): the template is read and validated and
+-- every artifact is fully evaluated BEFORE the disk is touched; each changed file is staged under a unique temporary
+-- name, then replaced by an atomic rename with a backup; if any replacement fails, every replacement already made is
+-- rolled back and any file that could not be restored is named, so the tree is never silently left mixed. Unchanged
+-- files are not touched. Obsolete generated files are reported by @--check@ and removed when writing. Concurrent runs
+-- are serialised by an advisory lock on @.rasika-generate.lock@.
 module Main (main) where
 
-import Control.Exception (IOException, evaluate, onException, try)
-import Control.Monad (void)
+import Control.Exception (IOException, evaluate, try)
 import GHC.IO.Encoding (setLocaleEncoding, utf8)
-import System.Directory (createDirectoryIfMissing, doesFileExist, removeFile, renameFile)
+import GHC.IO.Handle.Lock (LockMode (..))
+import System.Directory (doesFileExist)
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
-import System.FilePath (takeDirectory)
 import System.IO (hPutStrLn, stderr)
-import Rasika.Build (artifacts, problems)
+import Rasika.Build (artifacts, generatedDirs, problems)
+import Rasika.Generate (Action (..), WriteError, commit, describeWriteError, orphans, realFs, withLock, withReadLockIfPresent)
 
-templatePath :: FilePath
+templatePath, lockPath :: FilePath
 templatePath = "examples/website/index.template.html"
+lockPath = ".rasika-generate.lock"
 
 -- | The only failures this shell can have, converted from foreign exceptions at the call site (1.6).
 data GenerateError
   = CannotRead FilePath String
-  | CannotWrite FilePath String
   | BadInput [String]
-  | Drifted [FilePath]
+  | Drifted [FilePath] [FilePath]    -- ^ missing or stale files; obsolete generated files
+  | Write WriteError
 
 describe :: GenerateError -> String
 describe = \case
   CannotRead p why -> "cannot read " ++ p ++ ": " ++ why
-  CannotWrite p why -> "cannot write " ++ p ++ ": " ++ why
   BadInput ps -> "cannot generate: " ++ templatePath ++ " or the canon is unsound:\n  " ++ unlines' ps
-  Drifted ps -> "generated files are out of date with the canon (run rasika-generate): " ++ unwords ps
+  Drifted ds os -> "generated files are out of date with the canon (run rasika-generate): " ++ unwords ds
+    ++ (if null os then "" else (if null ds then "" else "; ") ++ "obsolete generated files (rasika-generate removes them): " ++ unwords os)
+  Write e -> describeWriteError e
   where unlines' = foldr1' (\a b -> a ++ "\n  " ++ b)
         foldr1' f xs = case xs of [] -> ""; _ -> foldr1 f xs
 
@@ -45,15 +50,6 @@ readStrict p = do
   _ <- evaluate (length s)
   pure s
 
--- | Write beside the destination, then rename into place. The content is forced first, and a failed attempt removes
--- its temporary file, so the destination is either the old file or the complete new one.
-write :: (FilePath, String) -> IO (Either GenerateError ())
-write (p, s) = attempt (CannotWrite p) $ do
-  createDirectoryIfMissing True (takeDirectory p)
-  let tmp = p ++ ".rasika-tmp"
-  (writeFile tmp s >> renameFile tmp p) `onException` ignoringIO (removeFile tmp)
-  where ignoringIO io = void (try io :: IO (Either IOException ()))
-
 -- | Has this file drifted from the canon? A missing file has.
 stale :: (FilePath, String) -> IO (Either GenerateError Bool)
 stale (p, s) = attempt (CannotRead p) $ do
@@ -67,18 +63,19 @@ run check = attempt (CannotRead templatePath) (readStrict templatePath) >>= eith
       ps@(_ : _) -> pure (Left (BadInput ps))
       [] -> do
         let as = artifacts template
-        -- Evaluate every artifact completely BEFORE touching the disk: all or nothing.
+        -- Evaluate every artifact completely BEFORE touching the disk.
         mapM_ (evaluate . length . snd) as
-        if check then verdict <$> mapM (\a -> fmap (fst a,) <$> stale a) as
-        else sequence_ <$> mapM write as
+        obsolete <- orphans generatedDirs (map fst as)
+        if check then verdict obsolete <$> mapM (\a -> fmap (fst a,) <$> stale a) as
+        else either (Left . Write) (const (Right ())) <$> commit realFs (map (uncurry Put) as ++ map Delete obsolete)
     -- The first unreadable file is an I/O error; otherwise every drifted path is reported together.
-    verdict rs = sequence rs >>= \ps -> case [p | (p, True) <- ps] of
-      [] -> Right ()
-      ds -> Left (Drifted ds)
+    verdict obsolete rs = sequence rs >>= \ps -> case ([p | (p, True) <- ps], obsolete) of
+      ([], []) -> Right ()
+      (ds, os) -> Left (Drifted ds os)
 
 main :: IO ()
 main = do
   setLocaleEncoding utf8
   check <- elem "--check" <$> getArgs
-  r <- run check
+  r <- if check then withReadLockIfPresent lockPath (run check) else withLock lockPath ExclusiveLock (run check)
   either (\e -> hPutStrLn stderr (describe e) >> exitFailure) (const (putStrLn (if check then "generated files are up to date" else "generated"))) r

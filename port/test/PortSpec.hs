@@ -7,6 +7,7 @@ import Control.Concurrent.MVar
 import Control.Exception (IOException, SomeException, bracket, catch, throwIO, try)
 import Control.Monad (forever, replicateM_, void)
 import Data.ByteString (ByteString)
+import Data.Either (fromRight)
 import Data.Maybe (mapMaybe)
 import qualified Data.ByteString as BS
 import qualified Data.Text as T
@@ -27,7 +28,7 @@ import Test.QuickCheck (generate)
 import Emulator (emulateFull, toySegment)
 import Gen (genPair)
 import Rasika.Terminal.Attr (plain)
-import Rasika.Terminal.Clipboard (osc52)
+import Rasika.Terminal.Clipboard (ClipboardError (..), osc52)
 import Rasika.Terminal.Frame (Frame, frameCols, frameHeight, maxDimension, mkCell, mkFrame, mkRow)
 import Rasika.Terminal.Input
 import Rasika.Terminal.Model (garbledScreen, render)
@@ -174,9 +175,22 @@ main = hspec $ describe "the port on a pseudo-terminal" $ do
       (n1 > BS.length (enterBytes defaultModes), n2 == n1, n3 > n2) `shouldBe` (True, True, True)
 
   it "OSC 52 clipboard bytes reach the terminal" $ withPty 80 24 $ \pty -> do
-    withPortFds quick (slave pty) (slave pty) (`portClipboard` "hi")
-    out <- waitFor pty (BS.isInfixOf (osc52 "hi"))
-    BS.isInfixOf (osc52 "hi") out `shouldBe` True
+    let want = fromRight BS.empty (osc52 "hi")
+    r <- withPortFds quick (slave pty) (slave pty) (`portClipboard` "hi")
+    out <- waitFor pty (BS.isInfixOf want)
+    (r, BS.null want, BS.isInfixOf want out) `shouldBe` (Right (), False, True)
+
+  it "an oversized clipboard request is refused with a typed error and writes nothing" $ withPty 80 24 $ \pty -> do
+    (r, written) <- withPortFds quick {clipboardLimit = 4} (slave pty) (slave pty) $ \port -> do
+      sent0 <- portBytes port
+      res <- portClipboard port "hello"
+      sent1 <- portBytes port
+      pure (res, sent1 - sent0)
+    (r, written) `shouldBe` (Left (PayloadTooLarge 5 4), 0)
+
+  it "a request exactly at the limit is sent" $ withPty 80 24 $ \pty -> do
+    r <- withPortFds quick {clipboardLimit = 5} (slave pty) (slave pty) (`portClipboard` "hello")
+    r `shouldBe` Right ()
 
   it "reports PClosed when the terminal side hangs up" $ withPty 80 24 $ \pty ->
     withPortFds quick (slave pty) (slave pty) $ \port -> do

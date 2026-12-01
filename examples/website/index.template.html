@@ -33,7 +33,7 @@
 <main>
   <header>
     <div class="brand"><img src="../../assets/mark/rasika-mark.png" alt="Rasika mark"><span class="rk-type-heading">Rasika</span></div>
-    <button class="rk-button" id="switch" aria-pressed="false">Switch to light</button>
+    <button class="rk-button" id="switch" aria-pressed="false">Light theme</button>
   </header>
 
   <section id="brand">
@@ -89,8 +89,9 @@
   b.addEventListener('click', () => {
     const light = r.dataset.theme !== 'light';
     r.dataset.theme = light ? 'light' : 'dark';
+    // A toggle button keeps ONE name and reports its state with aria-pressed; changing the label as well would be
+    // announced as a contradiction ("Switch to dark, pressed").
     b.setAttribute('aria-pressed', String(light));
-    b.textContent = light ? 'Switch to dark' : 'Switch to light';
   });
 </script>
 </body>

@@ -3,10 +3,48 @@
 This project follows the PVP. The public surface is `Rasika`, the generated `--rasika-*` CSS variables and
 `tokens/*.json`; everything under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release.
 
-## Unreleased
+## 0.6.0.0 - 2026-11-29
 
-All additions below are non-breaking: no existing name, type or output changes (`enter`, `leave`, `detect` and every
-existing token is byte-for-byte as before; the stylesheet changed only as listed under 0.5.1.0 below).
+### Breaking
+
+- **`Rasika.Terminal.Clipboard.osc52` is bounded and returns `Either ClipboardError ByteString`.** The default limit is 75,000
+  raw bytes (exactly 100,000 base64 characters); `osc52With` takes your own. The unbounded entry point is removed. Migrate:
+  `either report send (osc52 payload)`.
+- **`Rasika.Terminal.Port`: `portClipboard` returns `IO (Either ClipboardError ())`**, and `Config` gains `clipboardLimit`.
+- **`Rasika.Core.Token.Val` gains `VWeight`** (font weights; JSON output is unchanged). Exhaustive matches on `Val` need a case.
+- **`Rasika.Adapter.Html`** now exports an escaping `Html` type and its helpers; call sites are rebuilt on it. Generated HTML
+  changes (see below).
+- `rasika-theme-vty` requires `rasika-theme >=0.6 && <0.7`, and its `vty6` flag is now opt-in (it was on by default).
+
+### Added
+
+- **Strict DTCG 2025.10 export** (`dtcg/rasika.{dark,light}.tokens.json`), validated against the specification's JSON Schema
+  (`conformance/`). `docs/dtcg.md` says what is and is not expressible.
+- **npm package manifest** (`package.json`, `@bombay-boyz/rasika-theme`): CSS, tokens, DTCG, fonts and icons; not the brand mark.
+- **Transactional generator.** Changed files are staged under unique names and replaced atomically with backups; a failure
+  rolls back and names anything it could not restore. Concurrent runs are serialised by a lock. Unchanged files are no longer
+  rewritten. `--check` reports, and a write removes, obsolete generated files.
+- **Public API snapshot** (`api/rasika-theme.api`, `scripts/check-api.sh`) and `docs/stability.md`.
+- **Clean-room consumer** (`fixtures/haskell-consumer`, `scripts/test-consumer.sh`), run in CI from the packed archive.
+- Tutorials (`docs/tutorials/`), `docs/troubleshooting.md`, `docs/releasing.md`, `scripts/make-source-archive.sh`.
+- CI: shellcheck, API snapshot, website-server test, conformance job, Firefox and WebKit legs and a touch test (non-blocking
+  until seen green), consumer fixture; `gen/` is linted.
+
+### Changed
+
+- **`run-website.sh` serves only the gallery** (a staged copy of `css/`, `assets/`, `examples/website/`) and binds to
+  `127.0.0.1`. `scripts/stage-site.sh` is shared with the Pages workflow.
+- **Generated gallery HTML:** tables have captions, `thead`/`tbody` and `scope`; decorative icons are `aria-hidden`; colour swatches
+  have accessible names; scrolling regions are focusable and named. The theme toggle keeps one label and reports state with
+  `aria-pressed`. The sprite is `aria-hidden`.
+- **Accessibility report** prints the contrast waivers and their compensating cue; a test confines waivers to the saffron
+  `current` mark.
+- **Stylesheet:** a `forced-colors: active` block restates focus, selection and error/warning/disabled cues with outlines and
+  border styles. Nothing changes outside forced-colour mode.
+
+### Also in this release (previously unreleased)
+
+These were non-breaking additions made before the changes above.
 
 - **Output detection.** `detectOutput :: Bool -> [(String, String)] -> Maybe Caps` (pure) and
   `detectFor :: Handle -> IO (Maybe Caps)`: a pipe or file yields `Nothing`, so a program writes plain text with no

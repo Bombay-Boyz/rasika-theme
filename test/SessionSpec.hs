@@ -1,7 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module SessionSpec (sessionSpec) where
 
+import Control.Exception (evaluate)
 import Data.Bits (shiftL, (.|.))
+import Data.Either (isRight)
+import GHC.Conc (getAllocationCounter)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Char8 as BC
@@ -81,7 +84,49 @@ sessionSpec = describe "terminal session, clipboard and presenter" $ do
     it "base64 decodes back, with the exact padded length (property)" $
       forAll (BS.pack <$> listOf arbitrary) $ \bs -> unbase64 (base64 bs) == bs && BS.length (base64 bs) == 4 * ((BS.length bs + 2) `div` 3)
     it "an OSC 52 copy is a well-formed OSC that the input parser reads back" $
-      parseAll defaultLimits (osc52 "hello") `shouldBe` [EOsc 52 "c;aGVsbG8="]
+      fmap (parseAll defaultLimits) (osc52 "hello") `shouldBe` Right [EOsc 52 "c;aGVsbG8="]
+
+  describe "clipboard limit (SEC-02): bounded, typed, nothing emitted when refused" $ do
+    let limit = 12
+        at n = BS.replicate n 0x61
+    it "the default is 75,000 raw bytes, i.e. exactly 100,000 base64 characters" $
+      (defaultClipboardLimit, BS.length (base64 (at defaultClipboardLimit))) `shouldBe` (75000, 100000)
+    it "the empty payload is accepted, at any limit including 0 and a negative one" $
+      [osc52With l "" | l <- [0, 1, -1, minBound]] `shouldBe` replicate 4 (Right "\ESC]52;c;\ESC\\")
+    it "a payload below the limit is accepted" $
+      osc52With limit (at (limit - 1)) `shouldSatisfy` isRight
+    it "a payload exactly at the limit is accepted" $
+      osc52With limit (at limit) `shouldSatisfy` isRight
+    it "a payload one byte over the limit is refused, naming both sizes" $
+      osc52With limit (at (limit + 1)) `shouldBe` Left (PayloadTooLarge (limit + 1) limit)
+    it "a negative limit is the limit 0: any non-empty payload is refused and the error reports 0, not the negative" $
+      osc52With (-5) "x" `shouldBe` Left (PayloadTooLarge 1 0)
+    it "the unbounded default refuses one byte past it, and accepts exactly at it" $
+      (osc52 (at (defaultClipboardLimit + 1)), isRight (osc52 (at defaultClipboardLimit)))
+        `shouldBe` (Left (PayloadTooLarge (defaultClipboardLimit + 1) defaultClipboardLimit), True)
+    it "the size is checked before encoding: a refused request allocates next to nothing, an accepted one allocates its encoding" $ do
+      -- 'getAllocationCounter' counts the bytes THIS thread allocates, so no RTS flag is needed. The payloads are fully
+      -- built before the counter is read; what is measured is only the call.
+      let big = BS.replicate (4 * 1024 * 1024) 0x61
+          small = BS.replicate (1024 * 1024) 0x61
+          allocated payload lim = do
+            _ <- evaluate (BS.length payload)
+            start <- getAllocationCounter
+            r <- evaluate (osc52With lim payload)
+            _ <- evaluate (either (const 0) BS.length r)
+            end <- getAllocationCounter
+            pure (start - end)
+      refused <- allocated big 0
+      accepted <- allocated small maxBound
+      (refused < 4096, accepted > 1024 * 1024) `shouldBe` (True, True)
+    it "whatever the limit, an accepted request is the same bytes as the unbounded framing (property)" $
+      forAll (BS.pack <$> listOf arbitrary) $ \bs ->
+        osc52With (BS.length bs) bs == Right ("\ESC]52;c;" <> base64 bs <> "\ESC\\")
+    it "a refused request never yields a partial escape sequence: the result is a Left, there are no bytes to leak (property)" $
+      forAll (BS.pack <$> listOf arbitrary) $ \bs -> forAll (choose (-3, 50)) $ \l ->
+        either (const True) (\out -> BS.isPrefixOf "\ESC]52;c;" out && BS.isSuffixOf "\ESC\\" out) (osc52With l bs)
+    it "its message names both sizes" $
+      describeClipboardError (PayloadTooLarge 9 4) `shouldBe` "clipboard payload is 9 bytes; the limit is 4 bytes, so nothing was sent"
 
   describe "presenter: frames to bytes (the byte-level law, with cursor)" $ do
     it "the first present paints a whole frame from ANY screen, with the cursor placed (property)" $

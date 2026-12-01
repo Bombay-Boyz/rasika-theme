@@ -11,6 +11,11 @@ cabal test all
 cabal run rasika-generate -- --check     # generated files must equal the canon
 ```
 
+Also run the checks that match what you touched (all are in CI): `scripts/check-api.sh` (public API), `scripts/test-generate.sh
+"$(cabal list-bin rasika-generate)"` (generator), `scripts/test-website-server.sh`, `scripts/test-consumer.sh` (clean-room consumer),
+and `cd conformance && npm ci && npm test` (strict DTCG and the npm package). If you change the public API on purpose, run
+`scripts/check-api.sh --update`, commit the snapshot and say why in `CHANGELOG.md`.
+
 All three must pass before and after your change. `-Werror` is on in this repository and in CI (and off for consumers).
 If you touch the stylesheet, the gallery or the website, also run the browser tests (`cd smoke && npm ci && npx playwright
 install chromium && node gallery.mjs && node states.mjs`; `BROWSER=firefox` runs them in another engine).

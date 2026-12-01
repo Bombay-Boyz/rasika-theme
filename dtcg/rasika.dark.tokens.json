@@ -1,0 +1,2434 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Rasika design tokens, dark mode. Generated from the typed canon; strict DTCG 2025.10. Rasika-only data is under $extensions.\"dev.rasika\".",
+  "$extensions": {
+    "dev.rasika": {
+      "profile": "dtcg-2025.10",
+      "mode": "dark",
+      "omitted": {
+        "syntax.keyword.slant": "upright",
+        "syntax.keyword.line": "no-line",
+        "syntax.type.slant": "upright",
+        "syntax.type.line": "no-line",
+        "syntax.type-variable.slant": "italic",
+        "syntax.type-variable.line": "no-line",
+        "syntax.constructor.slant": "upright",
+        "syntax.constructor.line": "no-line",
+        "syntax.function.slant": "upright",
+        "syntax.function.line": "no-line",
+        "syntax.variable.slant": "upright",
+        "syntax.variable.line": "no-line",
+        "syntax.parameter.slant": "upright",
+        "syntax.parameter.line": "no-line",
+        "syntax.pattern.slant": "upright",
+        "syntax.pattern.line": "no-line",
+        "syntax.operator.slant": "upright",
+        "syntax.operator.line": "no-line",
+        "syntax.type-operator.slant": "upright",
+        "syntax.type-operator.line": "no-line",
+        "syntax.punctuation.slant": "upright",
+        "syntax.punctuation.line": "no-line",
+        "syntax.string.slant": "upright",
+        "syntax.string.line": "no-line",
+        "syntax.char.slant": "upright",
+        "syntax.char.line": "no-line",
+        "syntax.number.slant": "upright",
+        "syntax.number.line": "no-line",
+        "syntax.boolean.slant": "upright",
+        "syntax.boolean.line": "no-line",
+        "syntax.comment.slant": "italic",
+        "syntax.comment.line": "no-line",
+        "syntax.pragma.slant": "upright",
+        "syntax.pragma.line": "no-line",
+        "syntax.pragma-delimiter.slant": "upright",
+        "syntax.pragma-delimiter.line": "no-line",
+        "syntax.module.slant": "upright",
+        "syntax.module.line": "no-line",
+        "syntax.import.slant": "upright",
+        "syntax.import.line": "no-line",
+        "syntax.qualified.slant": "upright",
+        "syntax.qualified.line": "no-line",
+        "syntax.annotation.slant": "upright",
+        "syntax.annotation.line": "no-line",
+        "syntax.hole.slant": "upright",
+        "syntax.hole.line": "wavy",
+        "syntax.error.slant": "upright",
+        "syntax.error.line": "wavy",
+        "degrade.ansi16.foreground": "default",
+        "type.code.ligatures": "on",
+        "elevation.shadow": "none",
+        "icon.linecap": "round",
+        "icon.linejoin": "round",
+        "mark.wordmark-tracking": "-0.02em",
+        "mark.asset": "assets/mark/rasika-mark.png"
+      }
+    }
+  },
+  "ansi": {
+    "black": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.164706, 0.129412, 0.219608],
+        "hex": "#2A2138"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.435294, 0.694118, 0.909804],
+        "hex": "#6FB1E8"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "bright-black": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.576471, 0.533333, 0.654902],
+        "hex": "#9388A7"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "bright-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.560784, 0.74902, 0.921569],
+        "hex": "#8FBFEB"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "bright-cyan": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.580392, 0.776471, 0.807843],
+        "hex": "#94C6CE"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "bright-green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.596078, 0.803922, 0.694118],
+        "hex": "#98CDB1"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "bright-magenta": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.690196, 0.588235, 0.898039],
+        "hex": "#B096E5"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "bright-red": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.937255, 0.521569, 0.564706],
+        "hex": "#EF8590"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "bright-white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.929412, 0.905882, 0.960784],
+        "hex": "#EDE7F5"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "bright-yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.94902, 0.745098, 0.423529],
+        "hex": "#F2BE6C"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "cyan": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.462745, 0.733333, 0.756863],
+        "hex": "#76BBC1"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.486275, 0.768627, 0.603922],
+        "hex": "#7CC49A"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "magenta": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.607843, 0.482353, 0.878431],
+        "hex": "#9B7BE0"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "red": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.941176, 0.392157, 0.431373],
+        "hex": "#F0646E"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.611765, 0.564706, 0.701961],
+        "hex": "#9C90B3"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.956863, 0.690196, 0.243137],
+        "hex": "#F4B03E"
+      },
+      "$description": "Semantic ANSI slot; see Rasika.Core.Palette16.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    }
+  },
+  "balance": {
+    "surfaces": {
+      "$type": "number",
+      "$value": 60,
+      "$description": "PDF p.4: surfaces 60, text 25, violet remainder.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "text": {
+      "$type": "number",
+      "$value": 25,
+      "$description": "PDF p.4: surfaces 60, text 25, violet remainder.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "violet": {
+      "$type": "number",
+      "$value": 15,
+      "$description": "PDF p.4: surfaces 60, text 25, violet remainder.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    }
+  },
+  "border": {
+    "colour": {
+      "$type": "color",
+      "$value": "{semantic.border}",
+      "$description": "PDF p.9: Line.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "colour-strong": {
+      "$type": "color",
+      "$value": "{semantic.boundary}",
+      "$description": "Decision C2: the edge of inputs, selects, checkboxes and radios, 3:1 on every backdrop.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: 1px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    }
+  },
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.ink}",
+      "$description": "Alias of ink: the task's CSS API names the editor background 'bg'.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "cardamom": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.486275, 0.768627, 0.603922],
+        "hex": "#7CC49A"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "cardamom-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.486275, 0.768627, 0.603922],
+        "hex": "#7CC49A"
+      },
+      "$description": "Brand guide HTML light string colour. Table cardamom is 3.97:1 as light-theme text; dark = cardamom. Decision D3: Light adjusted to AA; the guide's value is #2A7D52.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "chili": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.941176, 0.392157, 0.431373],
+        "hex": "#F0646E"
+      },
+      "$description": "PDF pp.3-4 colour table. Decision D3: Light adjusted to AA; the guide's value is #C93A45.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "indigo": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.435294, 0.694118, 0.909804],
+        "hex": "#6FB1E8"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.090196, 0.066667, 0.121569],
+        "hex": "#17111F"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.227451, 0.184314, 0.301961],
+        "hex": "#3A2F4D"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "line-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.470588, 0.431373, 0.529412],
+        "hex": "#786E87"
+      },
+      "$description": "Decision C2: the edge of a control whose boundary identifies it (input, select, checkbox, radio); 3:1 on every backdrop. Line stays the decorative hairline.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "lotus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.933333, 0.560784, 0.709804],
+        "hex": "#EE8FB5"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.611765, 0.564706, 0.701961],
+        "hex": "#9C90B3"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "on-saffron": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.164706, 0.105882, 0],
+        "hex": "#2A1B00"
+      },
+      "$description": "Brand guide HTML --on-saffron: text on a saffron fill.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "on-violet": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.090196, 0.066667, 0.121569],
+        "hex": "#17111F"
+      },
+      "$description": "Brand guide HTML --on-violet: text on a violet fill.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.164706, 0.129412, 0.219608],
+        "hex": "#2A2138"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "saffron": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.956863, 0.690196, 0.243137],
+        "hex": "#F4B03E"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "saffron-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.956863, 0.690196, 0.243137],
+        "hex": "#F4B03E"
+      },
+      "$description": "Brand guide HTML --saffron-text. Table saffron is 1.75:1 as light-theme text; dark = saffron. Decision D3: Light adjusted to AA; the guide's value is #A85F00.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.121569, 0.094118, 0.160784],
+        "hex": "#1F1829"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "syn-comment": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.576471, 0.533333, 0.654902],
+        "hex": "#9388A7"
+      },
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier. Decision D3: Dark adjusted to AA; the guide's value is #7F7396. Decision D3: Light adjusted to AA; the guide's value is #8A7FA0.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "syn-function": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.490196, 0.717647, 0.933333],
+        "hex": "#7DB7EE"
+      },
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "syn-number": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.933333, 0.560784, 0.709804],
+        "hex": "#EE8FB5"
+      },
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "syn-operator": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.741176, 0.694118, 0.839216],
+        "hex": "#BDB1D6"
+      },
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "syn-string": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.52549, 0.796078, 0.635294],
+        "hex": "#86CBA2"
+      },
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier. Decision D3: Light adjusted to AA; the guide's value is #2A7D52.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "syn-type": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.701961, 0.607843, 0.937255],
+        "hex": "#B39BEF"
+      },
+      "$description": "Brand guide HTML --s-*: the tuned syntax tier.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.929412, 0.905882, 0.960784],
+        "hex": "#EDE7F5"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "violet": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.607843, 0.482353, 0.878431],
+        "hex": "#9B7BE0"
+      },
+      "$description": "PDF pp.3-4 colour table.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    }
+  },
+  "degrade": {
+    "ansi16": {
+      "action": {
+        "$type": "number",
+        "$value": 5,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "border": {
+        "$type": "number",
+        "$value": 8,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "boundary": {
+        "$type": "number",
+        "$value": 8,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "comment": {
+        "$type": "number",
+        "$value": 8,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "constructor": {
+        "$type": "number",
+        "$value": 5,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "current": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "error": {
+        "$type": "number",
+        "$value": 1,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "focus": {
+        "$type": "number",
+        "$value": 5,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "function": {
+        "$type": "number",
+        "$value": 4,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "hole": {
+        "$type": "number",
+        "$value": 1,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "info": {
+        "$type": "number",
+        "$value": 4,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "keyword": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "link": {
+        "$type": "number",
+        "$value": 4,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "literal": {
+        "$type": "number",
+        "$value": 2,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "number": {
+        "$type": "number",
+        "$value": 13,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "on-action": {
+        "$type": "number",
+        "$value": 15,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "on-current": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "operator": {
+        "$type": "number",
+        "$value": 7,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "pragma": {
+        "$type": "number",
+        "$value": 13,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "subtle": {
+        "$type": "number",
+        "$value": 8,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "success": {
+        "$type": "number",
+        "$value": 2,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "type": {
+        "$type": "number",
+        "$value": 5,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "warning": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "Sixteen-colour terminals: the ANSI slot (0-15) carrying this meaning, or 'default' for the terminal's own foreground. See Rasika.Core.Palette16.ansiSlot.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    }
+  },
+  "density": {
+    "compact": {
+      "pad-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Control padding; the one sanctioned override axis.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "pad-y": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Control padding; the one sanctioned override axis.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "cozy": {
+      "pad-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Control padding; the one sanctioned override axis.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "pad-y": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Control padding; the one sanctioned override axis.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    }
+  },
+  "editor": {
+    "active-line-number": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.956863, 0.690196, 0.243137],
+        "hex": "#F4B03E"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "active-tab-marker": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.956863, 0.690196, 0.243137],
+        "hex": "#F4B03E"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "current-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.164706, 0.129412, 0.219608],
+        "hex": "#2A2138"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "cursor": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.956863, 0.690196, 0.243137],
+        "hex": "#F4B03E"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "diff-added": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.486275, 0.768627, 0.603922],
+        "hex": "#7CC49A"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "diff-changed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.435294, 0.694118, 0.909804],
+        "hex": "#6FB1E8"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "diff-removed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.941176, 0.392157, 0.431373],
+        "hex": "#F0646E"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "ghci-error": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.941176, 0.392157, 0.431373],
+        "hex": "#F0646E"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "ghci-output": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.611765, 0.564706, 0.701961],
+        "hex": "#9C90B3"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "ghci-prompt": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.956863, 0.690196, 0.243137],
+        "hex": "#F4B03E"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "line-number": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.576471, 0.533333, 0.654902],
+        "hex": "#9388A7"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "selection": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.168627, 0.129412, 0.235294],
+        "hex": "#2B213C"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "status-building": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.435294, 0.694118, 0.909804],
+        "hex": "#6FB1E8"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "status-failed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.941176, 0.392157, 0.431373],
+        "hex": "#F0646E"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "status-hole": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.941176, 0.392157, 0.431373],
+        "hex": "#F0646E"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "status-passed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.486275, 0.768627, 0.603922],
+        "hex": "#7CC49A"
+      },
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    }
+  },
+  "focus": {
+    "ring-offset": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$description": "One grid step.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "ring-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "A ring thicker than the 1px hairline, for WCAG 2.4.11.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    }
+  },
+  "icon": {
+    "size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "PDF p.7: 24px grid.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "stroke": {
+      "$type": "number",
+      "$value": 1.75,
+      "$description": "PDF p.7: 1.75px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    }
+  },
+  "mark": {
+    "clear-space": {
+      "$type": "number",
+      "$value": 25,
+      "$description": "PDF p.2: a quarter of the mark's width, every side (percent).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "lockup-min-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "PDF p.2.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "min-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "PDF p.2.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    }
+  },
+  "motion": {
+    "easing": {
+      "$type": "cubicBezier",
+      "$value": [0, 0, 0.58, 1],
+      "$description": "Single decelerating curve.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "$description": "Calm: short, no bounce. The PDF sets no durations.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "normal": {
+      "$type": "duration",
+      "$value": {
+        "value": 160,
+        "unit": "ms"
+      },
+      "$description": "Calm: short, no bounce. The PDF sets no durations.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": {
+        "value": 240,
+        "unit": "ms"
+      },
+      "$description": "Calm: short, no bounce. The PDF sets no durations.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    }
+  },
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: 6 / 12 / 16; HTML guide: pill 999; others inferred.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "dialog": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: 6 / 12 / 16; HTML guide: pill 999; others inferred.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "flush": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: 6 / 12 / 16; HTML guide: pill 999; others inferred.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "panel": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: 6 / 12 / 16; HTML guide: pill 999; others inferred.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: 6 / 12 / 16; HTML guide: pill 999; others inferred.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "small": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: 6 / 12 / 16; HTML guide: pill 999; others inferred.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    }
+  },
+  "semantic": {
+    "action": {
+      "$type": "color",
+      "$value": "{color.violet}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "boundary": {
+      "$type": "color",
+      "$value": "{color.line-strong}",
+      "$description": "Decision C2: the audited edge of a control that the edge identifies; Border stays the decorative hairline.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": "{color.ink}",
+      "$description": "PDF p.3: Ink, Surface, Raised.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "comment": {
+      "$type": "color",
+      "$value": "{color.syn-comment}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "constructor": {
+      "$type": "color",
+      "$value": "{color.syn-type}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "current": {
+      "$type": "color",
+      "$value": "{color.saffron}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.chili}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.violet}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{color.text}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "function": {
+      "$type": "color",
+      "$value": "{color.syn-function}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "hole": {
+      "$type": "color",
+      "$value": "{color.chili}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{color.indigo}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "keyword": {
+      "$type": "color",
+      "$value": "{color.saffron-ink}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{color.indigo}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "literal": {
+      "$type": "color",
+      "$value": "{color.syn-string}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "number": {
+      "$type": "color",
+      "$value": "{color.syn-number}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "on-action": {
+      "$type": "color",
+      "$value": "{color.on-violet}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "on-current": {
+      "$type": "color",
+      "$value": "{color.on-saffron}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "operator": {
+      "$type": "color",
+      "$value": "{color.syn-operator}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "pragma": {
+      "$type": "color",
+      "$value": "{color.syn-number}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.raised}",
+      "$description": "PDF p.3: Ink, Surface, Raised.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.muted}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.cardamom-ink}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{color.surface}",
+      "$description": "PDF p.3: Ink, Surface, Raised.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "type": {
+      "$type": "color",
+      "$value": "{color.syn-type}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.saffron-ink}",
+      "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    }
+  },
+  "space": {
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: steps of 4px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: steps of 4px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: steps of 4px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: steps of 4px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: steps of 4px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: steps of 4px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: steps of 4px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: steps of 4px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: steps of 4px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "PDF p.9: steps of 4px.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "specified"
+        }
+      }
+    }
+  },
+  "syntax": {
+    "annotation": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.foreground}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "boolean": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.constructor}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "char": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.literal}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "comment": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.comment}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "constructor": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.constructor}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "error": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.error}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "function": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.function}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "hole": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.hole}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "import": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.keyword}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "keyword": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.keyword}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "module": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.constructor}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "number": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.number}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "operator": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.operator}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "parameter": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.foreground}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "pattern": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.foreground}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "pragma": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.pragma}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "pragma-delimiter": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.subtle}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "punctuation": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.subtle}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "qualified": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.keyword}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "string": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.literal}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "type": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.type}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "type-operator": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.operator}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "type-variable": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.type}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "variable": {
+      "colour": {
+        "$type": "color",
+        "$value": "{semantic.foreground}",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    }
+  },
+  "type": {
+    "body": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{type.family.figtree}",
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "caption": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{type.family.figtree}",
+        "$description": "Derived conservatively from the PDF scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "Derived conservatively from the PDF scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Derived conservatively from the PDF scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$description": "Derived conservatively from the PDF scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "code": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{type.family.jet-brains-mono}",
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": 1.75,
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        },
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "display": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{type.family.fraunces}",
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": 1.05,
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "family": {
+      "figtree": {
+        "$type": "fontFamily",
+        "$value": ["Figtree", "system-ui", "sans-serif"],
+        "$description": "PDF p.6.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "fraunces": {
+        "$type": "fontFamily",
+        "$value": ["Fraunces", "Georgia", "serif"],
+        "$description": "PDF p.6.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "jet-brains-mono": {
+        "$type": "fontFamily",
+        "$value": ["JetBrains Mono", "ui-monospace", "monospace"],
+        "$description": "PDF p.6.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "heading": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{type.family.fraunces}",
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": 1.15,
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    },
+    "label": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{type.family.figtree}",
+        "$description": "Derived conservatively from the PDF scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": 1.3,
+        "$description": "Derived conservatively from the PDF scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$description": "Derived conservatively from the PDF scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$description": "Derived conservatively from the PDF scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "inferred"
+          }
+        }
+      }
+    },
+    "title": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{type.family.figtree}",
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "leading": {
+        "$type": "number",
+        "$value": 1.3,
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        },
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$description": "PDF p.6-7 scale.",
+        "$extensions": {
+          "dev.rasika": {
+            "provenance": "specified"
+          }
+        }
+      }
+    }
+  }
+}

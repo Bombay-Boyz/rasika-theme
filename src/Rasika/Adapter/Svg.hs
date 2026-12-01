@@ -1,5 +1,5 @@
 -- | Icon contract → SVG. Stroke width, caps and joins are read from the contract, never retyped.
-module Rasika.Adapter.Svg (iconSvg, iconFile, sprite) where
+module Rasika.Adapter.Svg (iconSvg, iconSvgDecorative, iconFile, sprite) where
 
 import Rasika.Core.Icon
 import Rasika.Core.Token (hundredths, slug, everything)
@@ -21,13 +21,23 @@ attrs = concat
     cap RoundCap = "round"
     joint RoundJoin = "round"
 
+-- | A standalone icon file's markup. It carries no accessibility attributes: whoever embeds it decides whether it is
+-- decorative (use 'iconSvgDecorative') or meaningful (give it a role and a name).
 iconSvg :: Icon -> String
-iconSvg i = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" ++ show gridPx ++ "\" height=\"" ++ show gridPx ++ "\" " ++ attrs ++ ">" ++ concatMap prim (glyph i) ++ "</svg>"
+iconSvg = svgWith ""
+
+-- | The same icon for embedding next to its own text label (a figure caption, a diagnostic's word): hidden from
+-- assistive technology so the glyph is not announced twice, and not focusable in engines that make SVG focusable.
+iconSvgDecorative :: Icon -> String
+iconSvgDecorative = svgWith " aria-hidden=\"true\" focusable=\"false\""
+
+svgWith :: String -> Icon -> String
+svgWith extra i = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" ++ show gridPx ++ "\" height=\"" ++ show gridPx ++ "\" " ++ attrs ++ extra ++ ">" ++ concatMap prim (glyph i) ++ "</svg>"
 
 iconFile :: Icon -> (FilePath, String)
 iconFile i = ("assets/icons/" ++ slug i ++ ".svg", iconSvg i ++ "\n")
 
 sprite :: String
-sprite = "<svg xmlns=\"http://www.w3.org/2000/svg\" style=\"display:none\">\n"
+sprite = "<svg xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\" style=\"display:none\">\n"
   ++ concat ["<symbol id=\"rk-icon-" ++ slug i ++ "\" " ++ attrs ++ ">" ++ concatMap prim (glyph i) ++ "</symbol>\n" | i <- everything]
   ++ "</svg>\n"
