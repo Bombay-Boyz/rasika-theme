@@ -68,10 +68,8 @@ jobs:
   gallery:
     # Browser-level smoke test: the generated gallery loads in a real browser, every local asset resolves, the stylesheet
     # applies and the dark/light switch works. (The drift check proves the files equal the canon, not that they work.)
-    # Chromium is the gate. Firefox and WebKit are measured first and promoted by removing `continue-on-error` once seen
-    # green, the same rule `compat` follows: support is measured before it is claimed.
+    # All three engines are required: Firefox and WebKit were measured first and promoted once seen green (PR #7).
     runs-on: ubuntu-latest
-    continue-on-error: ${{ matrix.browser != 'chromium' }}
     strategy:
       fail-fast: false
       matrix:
@@ -93,9 +91,9 @@ jobs:
       - run: node states.mjs
         working-directory: smoke
   touch:
-    # Phone-width, touch-driven checks. Written without a browser available to its author: non-blocking until seen green.
+    # Phone-width, touch-driven checks (no sideways page scroll, tap toggles the theme, named focusable scroll regions).
+    # Required: it caught a real overflow bug on its first run, fixed in the same PR, and has been green since.
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -133,10 +131,9 @@ jobs:
       - run: GALLERY_ROOT="$RUNNER_TEMP/unpacked" node smoke/gallery.mjs
       - run: GALLERY_ROOT="$RUNNER_TEMP/unpacked" node smoke/states.mjs
   compat:
-    # Non-blocking until each version has been seen green: support for a compiler is measured before it is claimed.
-    # Promote a version to the required `build` job (or add it to `tested-with`) once it passes here.
+    # Required: each version was seen green (PR #7). Warnings are tolerated here (-Wwarn): the pinned `build` job is the
+    # warning gate, this one answers "does it build and pass its tests on that compiler".
     runs-on: ubuntu-latest
-    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
