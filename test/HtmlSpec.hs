@@ -66,6 +66,10 @@ htmlSpec = describe "HTML adapter (HTML-01, HTML-02)" $ do
     it "every table has a caption, a thead and a tbody, and its column headers carry scope=col" $ do
       let count n = length (filter (isPrefixAt n) (suffixes page))
       (count "<table", count "<caption", count "<thead>", count "<tbody>") `shouldBe` (5, 5, 5, 5)
+    it "every table sits in its own named, focusable scroll region, so a wide table cannot widen the page" $ do
+      let regions = length (filter (isPrefixAt "<div class=\"scroll\" role=\"region\" aria-label=\"") (suffixes page))
+          bare = length (filter (isPrefixAt "<table") (suffixes page)) - length (filter (isPrefixAt "tabindex=\"0\"><table") (suffixes page))
+      (regions, bare) `shouldBe` (5, 0)
       page `shouldSatisfy` ("<th scope=\"col\">" `isInfixOf`)
       page `shouldSatisfy` (not . ("<th>" `isInfixOf`))
     it "no decorative icon is exposed to assistive technology" $

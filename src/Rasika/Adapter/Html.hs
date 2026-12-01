@@ -87,8 +87,13 @@ el tag as body = Html ("<" ++ t ++ concat [" " ++ k ++ "=\"" ++ escapeAttribute 
 
 -- | A data table with its own accessible name (a caption), explicit header and body sections, and column headers that
 -- say what they head (@scope="col"@). With @rowHeads@ the first cell of each row heads that row (@scope="row"@).
+-- EVERY table sits in its own 'scrollRegion': a wide table (the seven-column contrast audit) must scroll inside its box,
+-- never widen the page, which on a phone would make the whole page scroll sideways.
 table :: String -> Bool -> [String] -> [[Html]] -> Html
-table caption rowHeads hs rs = el "table" [("class", "rk-table")]
+table caption rowHeads hs rs = scrollRegion caption [dataTable caption rowHeads hs rs]
+
+dataTable :: String -> Bool -> [String] -> [[Html]] -> Html
+dataTable caption rowHeads hs rs = el "table" [("class", "rk-table")]
   [ el "caption" [("class", "rk-type-caption")] [text caption]
   , el "thead" [] [el "tr" [] [el "th" [("scope", "col")] [text h] | h <- hs]]
   , el "tbody" [] [el "tr" [] (zipWith cell [0 :: Int ..] r) | r <- rs] ]
@@ -117,8 +122,7 @@ iconGrid = el "div" [("class", "grid")]
   [el "figure" [("style", "color: var(--rasika-color-" ++ slug (catalogueHue i) ++ ")")] [trusted (iconSvgDecorative i), el "figcaption" [("class", "rk-type-caption")] [text (slug i)]] | i <- everything]
 
 componentMatrix :: Html
-componentMatrix = scrollRegion "Every component in every state"
-  [table "Component states" True ("Component" : map slug states) [text (slug c) : [el "div" [("class", "rk-" ++ slug c), ("data-state", slug s)] [text "Aa"] | s <- states] | c <- everything :: [Component]]]
+componentMatrix = table "Every component in every state" True ("Component" : map slug states) [text (slug c) : [el "div" [("class", "rk-" ++ slug c), ("data-state", slug s)] [text "Aa"] | s <- states] | c <- everything :: [Component]]
   where states = everything :: [State]
 
 syntaxBlock :: Html
