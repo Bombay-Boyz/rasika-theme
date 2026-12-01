@@ -19,7 +19,7 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 ### Added
 
 - **Strict DTCG 2025.10 export** (`dtcg/rasika.{dark,light}.tokens.json`), validated against the specification's JSON Schema
-  (`conformance/`). `docs/dtcg.md` says what is and is not expressible.
+  and read by Style Dictionary 5.8.0 in strict mode (`conformance/`). `docs/dtcg.md` says what is and is not expressible.
 - **npm package manifest** (`package.json`, `@bombay-boyz/rasika-theme`): CSS, tokens, DTCG, fonts and icons; not the brand mark.
 - **Transactional generator.** Changed files are staged under unique names and replaced atomically with backups; a failure
   rolls back and names anything it could not restore. Concurrent runs are serialised by a lock. Unchanged files are no longer

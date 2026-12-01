@@ -35,11 +35,11 @@ checked. This table is updated when evidence changes, never because time passed.
 | GHC | 9.4.7: build with `-Werror`, both test suites, hlint, `cabal check`, source-archive round trip, clean-room consumer. 9.6, 9.8, 9.10 and 9.12: build and test pass in CI with warnings tolerated (PR #7; required jobs) | 9.14 (non-blocking canary); `-Werror` cleanliness on anything but 9.4.7; the `base` upper bound is `<5` for convenience, not a tested claim; `tested-with` still lists only 9.4.7 |
 | OS | Linux (Ubuntu 24.04) | macOS; Windows (the POSIX port is `buildable: False` there) |
 | Vty adapter | vty 5.38: build and tests | vty 6 (opt-in flag `vty6`, never compiled) |
-| DTCG export | specification 2025.10 JSON Schema; own consumer | any third-party DTCG tool |
+| DTCG export | specification 2025.10 JSON Schema; own consumer; Style Dictionary 5.8.0 in strict mode (CI) | other DTCG tools (Tokens Studio, Figma) |
 | npm package | `npm pack` contents; install of the tarball into a scratch project; a Vite 6 production build; the exports map | an actual publish; bundlers other than Vite; Node versions other than 22 |
 | Browsers | Chromium, Firefox and WebKit run the gallery smoke tests in CI, and a phone-width touch test passes (all green on PR #7; required jobs) | real devices, other browser versions, assistive technology |
 | Forced colours (Windows High Contrast) | the stylesheet parses | how it renders: no forced-colour browser was available |
-| GitHub Actions | full run of this tree green on PR #7 (28 checks) | the Pages deploy from the staged site: its first run failed at GitHub's deploy step with "Found 0 artifact(s)" although the upload step reported success; a rerun was requested and not confirmed here |
+| GitHub Actions | full run of this tree green on PR #7 (28 checks) | the deployed gallery has not been inspected by the author. The Pages deploy from the staged site failed once at GitHub's deploy step ("Found 0 artifact(s)" although the upload step reported success) and succeeded on the next run |
 
 ## Accessibility exceptions
 

@@ -50,5 +50,6 @@ parsing the files, resolving aliases and checking types; port it if you want a c
 
 ## Not verified
 
-No third-party DTCG tool (Style Dictionary, Tokens Studio and so on) has been run against these files. If one rejects them, that
-is a bug in this repository: please report it with the tool and version.
+Style Dictionary 5.8.0 reads these files in strict mode and agrees with our own consumer (`conformance/style-dictionary.mjs`).
+Other tools (Tokens Studio, Figma imports and so on) have not been tried. If one rejects the files, that is a bug in this
+repository: please report it with the tool and version.
