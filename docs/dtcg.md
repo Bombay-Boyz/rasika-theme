@@ -60,10 +60,12 @@ Haskell generator, so it is also a worked example.
 `cd conformance && npm ci && npm test` validates both files against the specification's own JSON Schema (vendored in
 `conformance/schemas/`, with the upstream commit and licence recorded there), checks the rules a schema cannot express
 (aliases resolve to a token of the same type, no cycles, every token has a type, names contain no `.`, `{` or `}`), compares every
-colour and dimension with `tokens/*.json`, and confirms the validator rejects deliberately broken copies.
+colour and dimension with `tokens/*.json`, and confirms the validator rejects deliberately broken copies. A second check (`conformance/style-dictionary.mjs`) feeds both files to
+**Style Dictionary 5.8.0** in strict mode (every warning an error) and confirms that its resolved output agrees with our own
+consumer: all 198 tokens read, aliases resolved, every colour the same hex, dimensions as CSS units.
 
 ## Not covered
 
-No third-party DTCG *tool* (Style Dictionary and so on) has been run against these files; only the specification's schema and
-our own consumer have. Composite types (`typography`, `shadow`, `border`) are not emitted. The 2025.10 Resolver
+Only one third-party DTCG tool has been run against these files: Style Dictionary 5.8.0. Others (Tokens Studio, Figma imports and
+so on) have not. Composite types (`typography`, `shadow`, `border`) are not emitted. The 2025.10 Resolver
 specification (which would tie the two mode files into one theme with a modifier) is not implemented.
