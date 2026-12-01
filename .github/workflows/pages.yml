@@ -13,7 +13,7 @@ jobs:
       - name: Assemble site (the same staging the local server uses; keeps the gallery's relative paths intact)
         run: scripts/stage-site.sh _site
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: _site }
       - id: deployment
         uses: actions/deploy-pages@v4
