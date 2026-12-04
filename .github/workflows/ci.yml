@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '22', cache: npm, cache-dependency-path: conformance/package-lock.json }
       - name: Vendored DTCG schemas are unmodified
         run: cd conformance/schemas && sha256sum -c SHA256SUMS
@@ -78,7 +78,7 @@ jobs:
       BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '22', cache: npm, cache-dependency-path: smoke/package-lock.json }
       - run: npm ci
         working-directory: smoke
@@ -96,7 +96,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '22', cache: npm, cache-dependency-path: smoke/package-lock.json }
       - run: npm ci && npx playwright install --with-deps chromium
         working-directory: smoke
@@ -124,7 +124,7 @@ jobs:
           cabal test all
           cabal run rasika-generate -- --check
       # The gallery, served from the UNPACKED archive: a website asset missing from the archive fails here.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '22', cache: npm, cache-dependency-path: smoke/package-lock.json }
       - run: npm ci && npx playwright install --with-deps chromium
         working-directory: smoke
