@@ -20,9 +20,16 @@ The tuned tier drives syntax, warnings and text on fills; the table swatches dri
    (`#2A7D52`), chili `#BE3741` (`#C93A45`), comment `#6E6483` (`#8A7FA0`). Dark: comment `#9388A7` (`#7F7396`).
    `Brand.departures` records the guide's values, the generated provenance shows them, and the tests accept no other
    difference. The earlier candidate `#C33640` for chili measured 4.43:1, so a computed value is used.
-2. **"You are here" marks stay raw saffron in both themes** (cursor, active-tab marker, rail marker, as the guide
-   paints them). On light surfaces that is 1.5-1.9:1, below WCAG 1.4.11's 3:1: four named waivers
-   (`Contrast.waivers`). The current-line plane, the tab's raised surface and its text colour also carry position.
+2. **"You are here" marks use `SaffronMark`** (cursor, active-tab marker, rail marker; decision D4, 0.6.0.0). The guide
+   paints them with raw saffron in both themes; on light surfaces that is 1.5-1.9:1, below WCAG 1.4.11's 3:1, and until
+   0.6.0.0 this was four named waivers. The brand colour itself is unchanged: `Saffron` is still `#F4B03E` in both modes
+   and still the fill, the logo and the accent. `SaffronMark` is saffron in Dark, and in Light `#B7770A`: the closest
+   colour to saffron by perceptual distance (OKLab; searched over all of sRGB) that is at least 3.05:1 on every light
+   ground and the selection wash (3.07:1 on the worst). Its hue is saffron's to within 0.3 degrees; it is deeper and more
+   saturated. Candidates compared: `#C07300` (2% closer, but fully saturated and 1.7 degrees toward orange) and `#AD7C2C`
+   (plain darkening: duller, farther). Never use it as a fill: dark text on it is 4.51:1, barely AA. There are now no
+   waivers (`Contrast.waivers` is empty and pinned). To revert: point `Current` and the two editor marks back at
+   `Saffron` and restore the four waiver entries.
 3. **Comments are ordinary text**: AA, no quieter tier. They are now close to muted text (light `#6E6483` vs `#6B5F82`,
    dark `#9388A7` vs `#9C90B3`) and ANSI slots 7 and 8 nearly coincide; italics still set comments apart.
 4. **Essential and decorative borders.** `Border` is a decorative hairline, exempt from 1.4.11. `Boundary`

@@ -2,8 +2,7 @@
 
 ## Waivers
 
-4 rows are waived, all in Light mode, all for the meaning `current`, ratios 1.56:1 to 1.89:1 against the 3.0:1 that non-text marks need.
-Text is never waived. Compensating cue: Position is also carried by the current-line plane, the active tab's raised surface and its text weight (shape, surface and weight, not colour alone).
+None. Every audited pair meets its threshold in both modes: non-text marks 3:1, text 4.5:1.
 
 | Mode | Foreground | Background | Use | Ratio | Required | Result | Meanings |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -27,10 +26,6 @@ Text is never waived. Compensating cue: Position is also carried by the current-
 | Dark | `#9B7BE0` violet | lift | glyph-use | 4.59:1 | 3.0:1 | PASS | focus |
 | Dark | `#9B7BE0` violet | selection | text-use | 4.55:1 | 4.5:1 | PASS | action |
 | Dark | `#9B7BE0` violet | selection | glyph-use | 4.55:1 | 3.0:1 | PASS | focus |
-| Dark | `#F4B03E` saffron | floor | glyph-use | 9.79:1 | 3.0:1 | PASS | current |
-| Dark | `#F4B03E` saffron | plane | glyph-use | 9.11:1 | 3.0:1 | PASS | current |
-| Dark | `#F4B03E` saffron | lift | glyph-use | 8.1:1 | 3.0:1 | PASS | current |
-| Dark | `#F4B03E` saffron | selection | glyph-use | 8.03:1 | 3.0:1 | PASS | current |
 | Dark | `#F0646E` chili | floor | text-use | 5.94:1 | 4.5:1 | PASS | error hole |
 | Dark | `#F0646E` chili | plane | text-use | 5.53:1 | 4.5:1 | PASS | error hole |
 | Dark | `#F0646E` chili | lift | text-use | 4.92:1 | 4.5:1 | PASS | error hole |
@@ -43,6 +38,10 @@ Text is never waived. Compensating cue: Position is also carried by the current-
 | Dark | `#F4B03E` saffron-ink | plane | text-use | 9.11:1 | 4.5:1 | PASS | warning keyword |
 | Dark | `#F4B03E` saffron-ink | lift | text-use | 8.1:1 | 4.5:1 | PASS | warning keyword |
 | Dark | `#F4B03E` saffron-ink | selection | text-use | 8.03:1 | 4.5:1 | PASS | warning keyword |
+| Dark | `#F4B03E` saffron-mark | floor | glyph-use | 9.79:1 | 3.0:1 | PASS | current |
+| Dark | `#F4B03E` saffron-mark | plane | glyph-use | 9.11:1 | 3.0:1 | PASS | current |
+| Dark | `#F4B03E` saffron-mark | lift | glyph-use | 8.1:1 | 3.0:1 | PASS | current |
+| Dark | `#F4B03E` saffron-mark | selection | glyph-use | 8.03:1 | 3.0:1 | PASS | current |
 | Dark | `#7CC49A` cardamom-ink | floor | text-use | 8.99:1 | 4.5:1 | PASS | success |
 | Dark | `#7CC49A` cardamom-ink | plane | text-use | 8.37:1 | 4.5:1 | PASS | success |
 | Dark | `#7CC49A` cardamom-ink | lift | text-use | 7.44:1 | 4.5:1 | PASS | success |
@@ -93,10 +92,6 @@ Text is never waived. Compensating cue: Position is also carried by the current-
 | Light | `#6A44B8` violet | lift | glyph-use | 5.64:1 | 3.0:1 | PASS | focus |
 | Light | `#6A44B8` violet | selection | text-use | 5.55:1 | 4.5:1 | PASS | action |
 | Light | `#6A44B8` violet | selection | glyph-use | 5.55:1 | 3.0:1 | PASS | focus |
-| Light | `#F4B03E` saffron | floor | glyph-use | 1.75:1 | 3.0:1 | FAIL (waived) | current |
-| Light | `#F4B03E` saffron | plane | glyph-use | 1.89:1 | 3.0:1 | FAIL (waived) | current |
-| Light | `#F4B03E` saffron | lift | glyph-use | 1.59:1 | 3.0:1 | FAIL (waived) | current |
-| Light | `#F4B03E` saffron | selection | glyph-use | 1.56:1 | 3.0:1 | FAIL (waived) | current |
 | Light | `#BE3741` chili | floor | text-use | 5.1:1 | 4.5:1 | PASS | error hole |
 | Light | `#BE3741` chili | plane | text-use | 5.51:1 | 4.5:1 | PASS | error hole |
 | Light | `#BE3741` chili | lift | text-use | 4.63:1 | 4.5:1 | PASS | error hole |
@@ -109,6 +104,10 @@ Text is never waived. Compensating cue: Position is also carried by the current-
 | Light | `#9C5800` saffron-ink | plane | text-use | 5.51:1 | 4.5:1 | PASS | warning keyword |
 | Light | `#9C5800` saffron-ink | lift | text-use | 4.64:1 | 4.5:1 | PASS | warning keyword |
 | Light | `#9C5800` saffron-ink | selection | text-use | 4.56:1 | 4.5:1 | PASS | warning keyword |
+| Light | `#B7770A` saffron-mark | floor | glyph-use | 3.44:1 | 3.0:1 | PASS | current |
+| Light | `#B7770A` saffron-mark | plane | glyph-use | 3.71:1 | 3.0:1 | PASS | current |
+| Light | `#B7770A` saffron-mark | lift | glyph-use | 3.12:1 | 3.0:1 | PASS | current |
+| Light | `#B7770A` saffron-mark | selection | glyph-use | 3.07:1 | 3.0:1 | PASS | current |
 | Light | `#28764D` cardamom-ink | floor | text-use | 5.14:1 | 4.5:1 | PASS | success |
 | Light | `#28764D` cardamom-ink | plane | text-use | 5.54:1 | 4.5:1 | PASS | success |
 | Light | `#28764D` cardamom-ink | lift | text-use | 4.66:1 | 4.5:1 | PASS | success |

@@ -37,8 +37,12 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 - **Generated gallery HTML:** tables have captions, `thead`/`tbody` and `scope`; decorative icons are `aria-hidden`; colour swatches
   have accessible names; scrolling regions are focusable and named. The theme toggle keeps one label and reports state with
   `aria-pressed`. The sprite is `aria-hidden`.
-- **Accessibility report** prints the contrast waivers and their compensating cue; a test confines waivers to the saffron
-  `current` mark.
+- **No contrast waivers.** The light theme's "you are here" marks (caret, active-tab marker, rail marker; the `current`
+  meaning) now use a new swatch, `SaffronMark` (decision D4): saffron in Dark, `#B7770A` in Light, the closest colour to
+  saffron by OKLab distance that is 3:1 on every light ground (3.07:1 worst; was 1.56). The brand `Saffron` is unchanged in both
+  themes and still the fill and the logo. `semantic.current`, `editor.cursor` and `editor.active-tab-marker` change in the light
+  files (CSS, JSON, DTCG); the 256-colour fallback of `current` in Light moves from index 215 to 136. To revert, see
+  `docs/decisions.md` item 2. The accessibility report now says "None".
 - **Stylesheet:** a `forced-colors: active` block restates focus, selection and error/warning/disabled cues with outlines and
   border styles. Nothing changes outside forced-colour mode.
 

@@ -15,6 +15,7 @@
   --rasika-color-indigo: #6FB1E8;
   --rasika-color-lotus: #EE8FB5;
   --rasika-color-saffron-ink: #F4B03E;
+  --rasika-color-saffron-mark: #F4B03E;
   --rasika-color-cardamom-ink: #7CC49A;
   --rasika-color-on-violet: #17111F;
   --rasika-color-on-saffron: #2A1B00;
@@ -31,7 +32,7 @@
   --rasika-semantic-boundary: var(--rasika-color-line-strong);
   --rasika-semantic-action: var(--rasika-color-violet);
   --rasika-semantic-focus: var(--rasika-color-violet);
-  --rasika-semantic-current: var(--rasika-color-saffron);
+  --rasika-semantic-current: var(--rasika-color-saffron-mark);
   --rasika-semantic-success: var(--rasika-color-cardamom-ink);
   --rasika-semantic-warning: var(--rasika-color-saffron-ink);
   --rasika-semantic-error: var(--rasika-color-chili);

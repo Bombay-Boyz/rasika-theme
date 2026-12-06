@@ -30,7 +30,7 @@ meaning = \case
   Foreground -> Text;  Subtle -> Muted;  Border -> Line;  Boundary -> LineStrong
   Action -> Violet;    Focus -> Violet
   OnAction -> OnViolet; OnCurrent -> OnSaffron
-  Current -> Saffron; Warning -> SaffronInk; Keyword -> SaffronInk
+  Current -> SaffronMark; Warning -> SaffronInk; Keyword -> SaffronInk
   Success -> CardamomInk
   Error -> Chili;      Hole -> Chili
   Info -> Indigo;      Link -> Indigo

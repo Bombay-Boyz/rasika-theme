@@ -7,6 +7,7 @@ Everything below is OUR decision, not the PDF's.
 | `color.line-strong` | dark `#786E87` / light `#887E97` | inferred — adjustable | Decision C2: the edge of a control whose boundary identifies it (input, select, checkbox, radio); 3:1 on every backdrop. Line stays the decorative hairline. |
 | `color.chili` | dark `#F0646E` / light `#BE3741` | inferred — adjustable | PDF pp.3-4 colour table. Decision D3: Light adjusted to AA; the guide's value is #C93A45. |
 | `color.saffron-ink` | dark `#F4B03E` / light `#9C5800` | inferred — adjustable | Brand guide HTML --saffron-text. Table saffron is 1.75:1 as light-theme text; dark = saffron. Decision D3: Light adjusted to AA; the guide's value is #A85F00. |
+| `color.saffron-mark` | dark `#F4B03E` / light `#B7770A` | inferred — adjustable | Decision D4: the colour of the caret, active-tab marker and rail marker. Dark = saffron; Light = the closest colour to saffron (OKLab) that is 3:1 on every light ground. Never a fill. |
 | `color.cardamom-ink` | dark `#7CC49A` / light `#28764D` | inferred — adjustable | Brand guide HTML light string colour. Table cardamom is 3.97:1 as light-theme text; dark = cardamom. Decision D3: Light adjusted to AA; the guide's value is #2A7D52. |
 | `color.syn-string` | dark `#86CBA2` / light `#28764D` | inferred — adjustable | Brand guide HTML --s-*: the tuned syntax tier. Decision D3: Light adjusted to AA; the guide's value is #2A7D52. |
 | `color.syn-comment` | dark `#9388A7` / light `#6E6483` | inferred — adjustable | Brand guide HTML --s-*: the tuned syntax tier. Decision D3: Dark adjusted to AA; the guide's value is #7F7396. Decision D3: Light adjusted to AA; the guide's value is #8A7FA0. |
@@ -56,8 +57,8 @@ Everything below is OUR decision, not the PDF's.
 | `syntax.error.line` | `wavy` | inferred — adjustable |  |
 | `editor.selection` | dark `#2B213C` / light `#EDE7F7` | inferred — adjustable |  |
 | `editor.active-line-number` | dark `#F4B03E` / light `#9C5800` | inferred — adjustable |  |
-| `editor.cursor` | dark `#F4B03E` / light `#F4B03E` | inferred — adjustable |  |
-| `editor.active-tab-marker` | dark `#F4B03E` / light `#F4B03E` | inferred — adjustable |  |
+| `editor.cursor` | dark `#F4B03E` / light `#B7770A` | inferred — adjustable |  |
+| `editor.active-tab-marker` | dark `#F4B03E` / light `#B7770A` | inferred — adjustable |  |
 | `editor.diff-added` | dark `#7CC49A` / light `#28764D` | inferred — adjustable |  |
 | `editor.diff-removed` | dark `#F0646E` / light `#BE3741` | inferred — adjustable |  |
 | `editor.diff-changed` | dark `#6FB1E8` / light `#2563B0` | inferred — adjustable |  |

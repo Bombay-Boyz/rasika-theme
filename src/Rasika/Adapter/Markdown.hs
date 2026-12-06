@@ -2,7 +2,7 @@
 -- docs cannot drift from the code.
 module Rasika.Adapter.Markdown (tokenTable, semanticTable, decisionsTable, contrastTable) where
 
-import Data.List (intercalate, nub)
+import Data.List (intercalate)
 import Rasika.Core.Brand (Mode (..), swatch)
 import Rasika.Core.Colour (hex)
 import Rasika.Core.Contrast
@@ -48,12 +48,10 @@ contrastTable = waiverSection ++ table ["Mode", "Foreground", "Background", "Use
   | r <- audit ]
   where
     backdrop = \case OnGround g -> slug g; OnSelection -> "selection"; OnFill sw -> "fill:" ++ slug sw
-    waiverSection = unlines
-      [ "## Waivers", ""
-      , show (length waivers) ++ " rows are waived, all in " ++ unwords (nub [show m | (m, _, _) <- waivers]) ++ " mode, all for the meaning"
-          ++ (if length waivedMeanings == 1 then " " else "s ") ++ unwords (map (\m -> "`" ++ slug m ++ "`") waivedMeanings)
-          ++ ", ratios " ++ ratio (minimum waived) ++ " to " ++ ratio (maximum waived) ++ " against the " ++ show (required GlyphUse) ++ ":1 that non-text marks need."
-      , "Text is never waived. Compensating cue: " ++ waiverCue, "" ]
+    waiverSection = unlines $ ["## Waivers", ""] ++ case waivers of
+      [] -> ["None. Every audited pair meets its threshold in both modes: non-text marks 3:1, text 4.5:1.", ""]
+      ws -> [ show (length ws) ++ " rows are waived, by name (" ++ intercalate ", " [show m ++ " " ++ slug fg ++ " on " ++ backdrop bg | (m, fg, bg) <- ws] ++ "), ratios "
+                ++ ratio (minimum waived) ++ " to " ++ ratio (maximum waived) ++ ". Text is never waived.", "" ]
     waived = [rRatio r | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers]
     ratio x = show (fromIntegral (round (x * 100) :: Int) / 100 :: Double) ++ ":1"
     result r | passes r = "PASS" | (rMode r, rFg r, rBg r) `elem` waivers = "FAIL (waived)" | otherwise = "FAIL"

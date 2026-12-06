@@ -19,7 +19,7 @@ rejected). They remain the complete record; the DTCG files are the standard-conf
 ## What is in it, and what is not
 
 Every token in the canon is either exported with a type or listed under `$extensions."dev.rasika".omitted` in the same file
-(with its Rasika value). Nothing is dropped silently: 198 typed tokens plus 55 omitted account for all 253.
+(with its Rasika value). Nothing is dropped silently: a test checks that the typed tokens and the omitted list together account for every token in the canon (at the time of writing, 199 typed and 55 omitted).
 
 | Rasika value | DTCG `$type` | `$value` |
 |---|---|---|
@@ -62,7 +62,7 @@ Haskell generator, so it is also a worked example.
 (aliases resolve to a token of the same type, no cycles, every token has a type, names contain no `.`, `{` or `}`), compares every
 colour and dimension with `tokens/*.json`, and confirms the validator rejects deliberately broken copies. A second check (`conformance/style-dictionary.mjs`) feeds both files to
 **Style Dictionary 5.8.0** in strict mode (every warning an error) and confirms that its resolved output agrees with our own
-consumer: all 198 tokens read, aliases resolved, every colour the same hex, dimensions as CSS units.
+consumer: every token read, aliases resolved, every colour the same hex, dimensions as CSS units.
 
 ## Not covered
 

@@ -16,6 +16,7 @@
 | `color.indigo` | dark `#6FB1E8` / light `#2563B0` | specified |
 | `color.lotus` | dark `#EE8FB5` / light `#B93D74` | specified |
 | `color.saffron-ink` | dark `#F4B03E` / light `#9C5800` | inferred |
+| `color.saffron-mark` | dark `#F4B03E` / light `#B7770A` | inferred |
 | `color.cardamom-ink` | dark `#7CC49A` / light `#28764D` | inferred |
 | `color.on-violet` | dark `#17111F` / light `#FFFFFF` | specified |
 | `color.on-saffron` | dark `#2A1B00` / light `#2A1B00` | specified |
@@ -32,7 +33,7 @@
 | `semantic.boundary` | → `color.line-strong` | inferred |
 | `semantic.action` | → `color.violet` | specified |
 | `semantic.focus` | → `color.violet` | specified |
-| `semantic.current` | → `color.saffron` | specified |
+| `semantic.current` | → `color.saffron-mark` | specified |
 | `semantic.success` | → `color.cardamom-ink` | specified |
 | `semantic.warning` | → `color.saffron-ink` | specified |
 | `semantic.error` | → `color.chili` | specified |
@@ -129,8 +130,8 @@
 | `editor.current-line` | dark `#2A2138` / light `#EFE9F7` | specified |
 | `editor.line-number` | dark `#9388A7` / light `#6E6483` | specified |
 | `editor.active-line-number` | dark `#F4B03E` / light `#9C5800` | inferred |
-| `editor.cursor` | dark `#F4B03E` / light `#F4B03E` | inferred |
-| `editor.active-tab-marker` | dark `#F4B03E` / light `#F4B03E` | inferred |
+| `editor.cursor` | dark `#F4B03E` / light `#B7770A` | inferred |
+| `editor.active-tab-marker` | dark `#F4B03E` / light `#B7770A` | inferred |
 | `editor.diff-added` | dark `#7CC49A` / light `#28764D` | inferred |
 | `editor.diff-removed` | dark `#F0646E` / light `#BE3741` | inferred |
 | `editor.diff-changed` | dark `#6FB1E8` / light `#2563B0` | inferred |

@@ -53,9 +53,9 @@ its screen; `rasika-theme-vty` adapts the same attributes to vty. See `docs/adr/
 ## Guarantees
 
 - **One source.** Every generated file is a pure function of the canon; `rasika-generate --check` and the test suite fail on drift.
-- **Contrast is tested.** Text meets WCAG AA (4.5:1) and non-text marks 3:1 on every backdrop, except named
-  waivers (today: the light-theme saffron "you are here" marks, 1.56-1.89:1; listed with their compensating cue at the top of
-  `docs/generated/accessibility.md`). The audit pins `failures == waivers`, and a test confines a waiver to that one mark.
+- **Contrast is tested.** Text meets WCAG AA (4.5:1) and non-text marks 3:1 on every backdrop, with no waivers
+  (the light theme's "you are here" marks use a deeper saffron, `SaffronMark`; the brand saffron is unchanged). The audit pins
+  `failures == waivers`, so any future exception must be added by name.
 - **Totality.** Closed sums (`Swatch`, `Meaning`, `Syntax`, `Component`, …): a new case is a compile error everywhere it matters.
 - **Brand-safe.** Changing saffron or violet's meaning, gradients, shadows and off-grid spacing have no representation
   in `Theme`, and the generated CSS is tested for shadows and gradients.

@@ -123,6 +123,10 @@
       "dark": "#F4B03E",
       "light": "#9C5800"
     },
+    "saffron-mark": {
+      "dark": "#F4B03E",
+      "light": "#B7770A"
+    },
     "surface": {
       "dark": "#1F1829",
       "light": "#FFFFFF"
@@ -167,7 +171,7 @@
     },
     "active-tab-marker": {
       "dark": "#F4B03E",
-      "light": "#F4B03E"
+      "light": "#B7770A"
     },
     "current-line": {
       "dark": "#2A2138",
@@ -175,7 +179,7 @@
     },
     "cursor": {
       "dark": "#F4B03E",
-      "light": "#F4B03E"
+      "light": "#B7770A"
     },
     "diff-added": {
       "dark": "#7CC49A",
