@@ -33,7 +33,7 @@ ansiSlot = \case
   Muted -> Just 8; Line -> Just 8; LineStrong -> Just 8; SynComment -> Just 8
   Violet -> Just 5; SynType -> Just 5; Lotus -> Just 13; SynNumber -> Just 13
   Indigo -> Just 4; SynFunction -> Just 4; Chili -> Just 1
-  Saffron -> Just 3; SaffronInk -> Just 3; Cardamom -> Just 2; CardamomInk -> Just 2; SynString -> Just 2
+  Saffron -> Just 3; SaffronInk -> Just 3; SaffronMark -> Just 3; Cardamom -> Just 2; CardamomInk -> Just 2; SynString -> Just 2
   SynOperator -> Just 7; OnViolet -> Just 15; OnSaffron -> Just 0
   Text -> Nothing; Ink -> Nothing; Surface -> Nothing; Raised -> Nothing
 

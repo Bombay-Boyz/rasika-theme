@@ -65,6 +65,7 @@ data Swatch
   | Indigo
   | Lotus
   | SaffronInk
+  | SaffronMark
   | CardamomInk
   | OnViolet
   | OnSaffron
@@ -163,6 +164,7 @@ data Swatch
   | Indigo
   | Lotus
   | SaffronInk
+  | SaffronMark
   | CardamomInk
   | OnViolet
   | OnSaffron
@@ -610,8 +612,6 @@ Rasika.Core.Contrast.failures ::
   [(Mode, Swatch, Rasika.Core.Contrast.Backdrop)]
 Rasika.Core.Contrast.waivers ::
   [(Mode, Swatch, Rasika.Core.Contrast.Backdrop)]
-Rasika.Core.Contrast.waivedMeanings :: [Meaning]
-Rasika.Core.Contrast.waiverCue :: String
 
 -- module Rasika.Adapter.Json
 Rasika.Adapter.Json.domainFiles ::

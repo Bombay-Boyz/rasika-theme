@@ -564,6 +564,20 @@
         }
       }
     },
+    "saffron-mark": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.956863, 0.690196, 0.243137],
+        "hex": "#F4B03E"
+      },
+      "$description": "Decision D4: the colour of the caret, active-tab marker and rail marker. Dark = saffron; Light = the closest colour to saffron (OKLab) that is 3:1 on every light ground. Never a fill.",
+      "$extensions": {
+        "dev.rasika": {
+          "provenance": "inferred"
+        }
+      }
+    },
     "surface": {
       "$type": "color",
       "$value": {
@@ -1475,7 +1489,7 @@
     },
     "current": {
       "$type": "color",
-      "$value": "{color.saffron}",
+      "$value": "{color.saffron-mark}",
       "$description": "Brand guide semantics (PDF pp.3-5; HTML for the tuned tiers).",
       "$extensions": {
         "dev.rasika": {

@@ -83,7 +83,7 @@ Everything a port needs is generated from the canon, so a port reads data and ne
 | `tokens/terminal.json` | the sixteen ANSI colours, and `degrade.ansi16.*`: the ANSI slot for each meaning |
 | `themes/dark.json`, `themes/light.json` | the same, with every alias resolved to a literal for one mode |
 | `docs/generated/ansi-conformance.md` | the exact escape sequence for every meaning and syntax class, at every colour depth, in both modes |
-| `docs/generated/accessibility.md` | the contrast audit, with the four named waivers |
+| `docs/generated/accessibility.md` | the contrast audit (no waivers) |
 
 **A port is conformant when it produces the same attributes as `ansi-conformance.md` for the same meaning.** That table is
 generated from the code and checked in CI, so it cannot drift from the Haskell implementation.
@@ -107,8 +107,8 @@ decision.
 - **Text width** is not decided here. `mkCell` trusts the width you give it, so use one Unicode-width implementation
   everywhere you build cells (ADR 0002).
 - **`rasika-theme:port` is POSIX only.** The rest of the library is portable.
-- **Light mode, raw saffron.** The cursor and active-tab marks are 1.5-1.9:1 on light surfaces (four named waivers). Position
-  is also carried by the current-line plane.
+- **Light mode, the "you are here" marks.** They use `SaffronMark`, a deeper saffron that is 3:1 or better on light surfaces
+  (decision D4); the brand `Saffron` is unchanged and remains the fill. Never use `SaffronMark` as a fill.
 - **Sixteen colours.** Several meanings share a slot by design. `docs/generated/ansi-conformance.md` shows which. Where two
   meanings share a slot, keep the word or the underline that tells them apart.
 - **The brand mark and brand guidelines are not licensed for reuse** (see `LICENSE`). The terminal layer never draws the

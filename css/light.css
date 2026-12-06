@@ -15,6 +15,7 @@
   --rasika-color-indigo: #2563B0;
   --rasika-color-lotus: #B93D74;
   --rasika-color-saffron-ink: #9C5800;
+  --rasika-color-saffron-mark: #B7770A;
   --rasika-color-cardamom-ink: #28764D;
   --rasika-color-on-violet: #FFFFFF;
   --rasika-color-on-saffron: #2A1B00;
@@ -31,7 +32,7 @@
   --rasika-semantic-boundary: var(--rasika-color-line-strong);
   --rasika-semantic-action: var(--rasika-color-violet);
   --rasika-semantic-focus: var(--rasika-color-violet);
-  --rasika-semantic-current: var(--rasika-color-saffron);
+  --rasika-semantic-current: var(--rasika-color-saffron-mark);
   --rasika-semantic-success: var(--rasika-color-cardamom-ink);
   --rasika-semantic-warning: var(--rasika-color-saffron-ink);
   --rasika-semantic-error: var(--rasika-color-chili);
@@ -56,8 +57,8 @@
   --rasika-editor-current-line: #EFE9F7;
   --rasika-editor-line-number: #6E6483;
   --rasika-editor-active-line-number: #9C5800;
-  --rasika-editor-cursor: #F4B03E;
-  --rasika-editor-active-tab-marker: #F4B03E;
+  --rasika-editor-cursor: #B7770A;
+  --rasika-editor-active-tab-marker: #B7770A;
   --rasika-editor-diff-added: #28764D;
   --rasika-editor-diff-removed: #BE3741;
   --rasika-editor-diff-changed: #2563B0;

@@ -147,8 +147,9 @@ suite = do
       map meaning [Mn.Focus, Mn.Action] `shouldBe` replicate 2 Violet
       map meaning [Mn.Type, Mn.Constructor] `shouldBe` replicate 2 SynType
       swatch Light SynType `shouldBe` swatch Light Violet
-    it "saffron means 'you are here': current is raw saffron; warning and keyword are its text tier" $ do
-      [m | m <- everything, meaning m == Saffron] `shouldBe` [Mn.Current]
+    it "saffron means 'you are here': current is its mark tier (saffron in Dark, its 3:1 cousin in Light); warning and keyword are its text tier; the brand Saffron itself is a meaning of nothing (it is the fill and the logo)" $ do
+      [m | m <- everything, meaning m == SaffronMark] `shouldBe` [Mn.Current]
+      [m | m <- everything, meaning m == Saffron] `shouldBe` []
       [m | m <- everything, meaning m == SaffronInk] `shouldBe` [Mn.Warning, Mn.Keyword]
     it "chili is reserved for problems" $ [m | m <- everything, meaning m == Chili] `shouldBe` [Mn.Error, Mn.Hole]
     it "every semantic token and ground resolves to an existing colour token" $ do
@@ -244,23 +245,23 @@ suite = do
       [(m, g) | m <- everything, g <- everything, contrast (swatch m Text) (swatch m (groundSwatch g)) < 4.5] `shouldBe` []
     it "the only AA failures are the documented waivers, exactly" $ sort failures `shouldBe` sort waivers
     it "dark theme has zero failures" $ [f | f@(m, _, _) <- failures, m == Dark] `shouldBe` []
-    it "every waived pair genuinely misses its threshold: nothing that passes is waived" $
-      [(rMode r, rFg r, rBg r) | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers, passes r] `shouldBe` []
-    it "the single remaining exception is the raw-saffron mark in light: glyph use only, never below 1.5:1; no text is waived" $ do
-      [m | (m, _, _) <- waivers, m /= Light] `shouldBe` []
-      [fg | (_, fg, _) <- waivers, fg /= Saffron] `shouldBe` []
-    it "a waiver can only ever cover the saffron 'current' mark: never text, never a control's edge or focus ring (A11Y-01)" $ do
-      let waivedRows = [r | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers]
-      (nub (concatMap rMeanings waivedRows), [rUse r | r <- waivedRows, rUse r /= GlyphUse]) `shouldBe` (waivedMeanings, [])
-      waivedMeanings `shouldBe` [Mn.Current]
-      -- none of the non-waivable meanings has any row that fails
-      [rMeanings r | r <- audit, not (passes r), any (`notElem` waivedMeanings) (rMeanings r)] `shouldBe` []
-    it "the waiver's compensating cue is recorded, and the generated report prints the waivers and the cue" $ do
-      waiverCue `shouldSatisfy` ("current-line plane" `isInfixOf`)
-      let report = fromMaybe "" (lookup "docs/generated/accessibility.md" (artifacts ""))
-      ("## Waivers" `isInfixOf` report, waiverCue `isInfixOf` report, (show (length waivers) ++ " rows are waived") `isInfixOf` report) `shouldBe` (True, True, True)
-      [rUse r | r <- audit, (rMode r, rFg r, rBg r) `elem` waivers, rUse r /= GlyphUse] `shouldBe` []
-      minimum [contrast (swatch m Saffron) (backdropRgb m bg) | (m, Saffron, bg) <- waivers] `shouldSatisfy` (>= 1.5)
+    it "there are NO waivers (decision D4): every audited pair passes in both modes, and the list stays pinned to the failures" $
+      (waivers, failures) `shouldBe` ([], [])
+    it "the 'you are here' mark is at least 3.05:1 on every ground and on the selection wash, in both modes (the project's 0.05 margin)" $ do
+      let rows = [rRatio r | r <- audit, Mn.Current `elem` rMeanings r]
+      (length rows >= 8, minimum rows >= 3.05) `shouldBe` (True, True)
+    it "SaffronMark (D4): saffron itself in Dark; in Light a deepening of saffron whose hue stays within one degree; brand Saffron untouched; used only as the Current mark" $ do
+      let hueOf (Rgb r g b) = let c w = fromIntegral w / 255 :: Double
+                                  (x, y, z) = (c r, c g, c b)
+                                  hi = maximum [x, y, z]; lo = minimum [x, y, z]; d = hi - lo
+                              in 60 * (if hi == x then (y - z) / d else if hi == y then 2 + (z - x) / d else 4 + (x - y) / d)
+      swatch Dark SaffronMark `shouldBe` swatch Dark Saffron
+      swatch Light Saffron `shouldBe` Rgb 0xF4 0xB0 0x3E
+      abs (hueOf (swatch Light SaffronMark) - hueOf (swatch Light Saffron)) `shouldSatisfy` (< 1)
+      [m | m <- everything, meaning m == SaffronMark] `shouldBe` [Mn.Current]
+      [u | u <- everything, Ed.uiPaint Dark u == Ed.Pure SaffronMark] `shouldBe` [Ed.Cursor, Ed.ActiveTabMarker]
+    it "the generated report says there are no waivers" $
+      fromMaybe "" (lookup "docs/generated/accessibility.md" (artifacts "")) `shouldSatisfy` ("None. Every audited pair meets its threshold" `isInfixOf`)
     it "comments are text like any other: AA (4.5:1) on every backdrop in both modes, and there is no quieter tier" $ do
       usageOf Mn.Comment `shouldBe` TextUse
       [(rMode r, rBg r, rRatio r) | r <- audit, rFg r == SynComment, rRatio r < 4.5] `shouldBe` []
@@ -517,8 +518,9 @@ suite = do
     it "signals meant to be seen as glyphs keep 3:1 on floor and plane" $
       [(m, u, g) | m <- everything, u <- [Ed.DiffAdded, Ed.DiffRemoved, Ed.DiffChanged, Ed.StatusPassed, Ed.StatusBuilding, Ed.StatusHole, Ed.StatusFailed, Ed.GhciPrompt, Ed.GhciError]
               , g <- [Floor, Plane], contrast (Ed.paintRgb m (Ed.uiPaint m u)) (swatch m (groundSwatch g)) < 3] `shouldBe` []
-    it "saffron marks position: the caret and active-tab marker are the guide's raw saffron in BOTH modes" $
-      [(m, u) | m <- everything, u <- everything, Ed.uiPaint m u == Ed.Pure Saffron] `shouldBe` [(m, u) | m <- everything, u <- [Ed.Cursor, Ed.ActiveTabMarker]]
+    it "saffron marks position: the caret and active-tab marker use the mark tier in BOTH modes (raw saffron in Dark, D4's 3:1 cousin in Light), and nothing uses raw Saffron as an editor paint" $ do
+      [(m, u) | m <- everything, u <- everything, Ed.uiPaint m u == Ed.Pure SaffronMark] `shouldBe` [(m, u) | m <- everything, u <- [Ed.Cursor, Ed.ActiveTabMarker]]
+      [(m, u) | m <- everything, u <- everything, Ed.uiPaint m u == Ed.Pure Saffron] `shouldBe` []
     it "position text (active line number, REPL prompt) uses the text-safe tier" $
       [u | u <- everything, Ed.uiPaint Dark u == Ed.Pure SaffronInk] `shouldBe` [Ed.ActiveLineNumber, Ed.GhciPrompt]
     it "in dark the saffron marks keep 3:1 on every plane" $

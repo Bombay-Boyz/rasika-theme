@@ -8,7 +8,7 @@
 | `semantic.boundary` | `color.line-strong` | `#786E87` | `#887E97` |
 | `semantic.action` | `color.violet` | `#9B7BE0` | `#6A44B8` |
 | `semantic.focus` | `color.violet` | `#9B7BE0` | `#6A44B8` |
-| `semantic.current` | `color.saffron` | `#F4B03E` | `#F4B03E` |
+| `semantic.current` | `color.saffron-mark` | `#F4B03E` | `#B7770A` |
 | `semantic.success` | `color.cardamom-ink` | `#7CC49A` | `#28764D` |
 | `semantic.warning` | `color.saffron-ink` | `#F4B03E` | `#9C5800` |
 | `semantic.error` | `color.chili` | `#F0646E` | `#BE3741` |

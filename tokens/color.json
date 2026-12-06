@@ -117,6 +117,14 @@
       "$provenance": "inferred",
       "$description": "Brand guide HTML --saffron-text. Table saffron is 1.75:1 as light-theme text; dark = saffron. Decision D3: Light adjusted to AA; the guide's value is #A85F00."
     },
+    "saffron-mark": {
+      "$value": {
+        "dark": "#F4B03E",
+        "light": "#B7770A"
+      },
+      "$provenance": "inferred",
+      "$description": "Decision D4: the colour of the caret, active-tab marker and rail marker. Dark = saffron; Light = the closest colour to saffron (OKLab) that is 3:1 on every light ground. Never a fill."
+    },
     "surface": {
       "$value": {
         "dark": "#1F1829",

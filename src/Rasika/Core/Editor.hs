@@ -31,8 +31,8 @@ uiPaint m = \case
   CurrentLine -> Pure Raised
   LineNumber -> Pure SynComment
   ActiveLineNumber -> Pure SaffronInk
-  Cursor -> Pure Saffron          -- HTML guide .caret: raw saffron, both themes
-  ActiveTabMarker -> Pure Saffron -- HTML guide .tab.on / .rail .b.on: raw saffron, both themes
+  Cursor -> Pure SaffronMark      -- HTML guide .caret is raw saffron; SaffronMark is saffron in Dark and its 3:1 cousin in Light (D4)
+  ActiveTabMarker -> Pure SaffronMark -- HTML guide .tab.on / .rail .b.on are raw saffron; see Cursor
   DiffAdded -> Pure CardamomInk
   DiffRemoved -> Pure Chili
   DiffChanged -> Pure Indigo

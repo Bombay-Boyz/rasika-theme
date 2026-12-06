@@ -35,10 +35,11 @@ colours = map one everything ++ [inferred ["color", "bg"] (ref ["color", "ink"])
   where
     one s = Entry (name ["color", slug s]) (VByMode (swatch Dark s) (swatch Light s)) (prov s) (note s ++ departed s)
     -- A swatch is the guide's unless it is ours (decision C2) or departs from the guide's value (decision D3).
-    prov s = if s == LineStrong || any (\(x, _, _) -> x == s) departures then Inferred else Specified
+    prov s = if s == LineStrong || s == SaffronMark || any (\(x, _, _) -> x == s) departures then Inferred else Specified
     departed s = concat [" Decision D3: " ++ show m ++ " adjusted to AA; the guide's value is " ++ hex g ++ "." | (x, m, g) <- departures, x == s]
     note = \case
       LineStrong -> "Decision C2: the edge of a control whose boundary identifies it (input, select, checkbox, radio); 3:1 on every backdrop. Line stays the decorative hairline."
+      SaffronMark -> "Decision D4: the colour of the caret, active-tab marker and rail marker. Dark = saffron; Light = the closest colour to saffron (OKLab) that is 3:1 on every light ground. Never a fill."
       SaffronInk -> "Brand guide HTML --saffron-text. Table saffron is 1.75:1 as light-theme text; dark = saffron."
       CardamomInk -> "Brand guide HTML light string colour. Table cardamom is 3.97:1 as light-theme text; dark = cardamom."
       OnViolet -> "Brand guide HTML --on-violet: text on a violet fill."

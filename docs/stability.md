@@ -43,11 +43,11 @@ checked. This table is updated when evidence changes, never because time passed.
 
 ## Accessibility exceptions
 
-The contrast audit passes everywhere except named waivers: the saffron "you are here" mark on the light theme (ratios 1.56 to
-1.89:1 against the 3:1 non-text minimum). The current list, ratios and the compensating cue are printed at the top of
-`docs/generated/accessibility.md`; a test confines a waiver to that one mark and never to text. A darker saffron (`#B7770A`,
-3.07:1) would remove the exception at the cost of the brand colour on light backgrounds; that is a brand decision, not an engineering one:
-`docs/decisions.md` records that the "you are here" marks stay raw saffron in both themes.
+The contrast audit passes everywhere: there are no waivers (since 0.6.0.0). The light theme's "you are here" marks (caret,
+active-tab marker, rail marker) use `SaffronMark`, `#B7770A`, 3.07:1 on the worst ground, instead of the guide's raw saffron at
+1.56 to 1.89:1; the brand `Saffron` `#F4B03E` is unchanged in both themes (decision D4 in `docs/decisions.md`). The waiver list
+is kept, empty and pinned by a test, so any future exception has to be added by name. The audit is a calculation: nobody has
+yet judged the new colour by eye in a real editor.
 
 ## Deprecation
 

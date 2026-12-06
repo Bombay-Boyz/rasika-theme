@@ -6,7 +6,7 @@
 -- miss fails the build and a fixed one forces the entry's removal. The palette is adjusted to pass only where
 -- decision D3 says so ('Rasika.Core.Brand.departures'); thresholds are never weakened.
 module Rasika.Core.Contrast
-  ( Usage (..), Backdrop (..), Row (..), required, usageOf, backdropRgb, audit, passes, failures, waivers, waivedMeanings, waiverCue
+  ( Usage (..), Backdrop (..), Row (..), required, usageOf, backdropRgb, audit, passes, failures, waivers
   ) where
 
 import qualified Data.Map.Strict as M
@@ -52,23 +52,13 @@ audit = [Row m fg bg u ms (contrast (swatch m fg) (backdropRgb m bg)) | ((m, fg,
 failures :: [(Mode, Swatch, Backdrop)]
 failures = [(rMode r, rFg r, rBg r) | r <- audit, not (passes r)]
 
--- | The one known gap, in 'Light' and caused by the brand itself: the raw saffron the guide paints the caret, active-tab
--- and rail markers with in both themes. These are non-text indicators at 1.56-1.89:1, below WCAG 1.4.11's 3:1. The
--- brand signature wins here (decision D3: kept, as a named exception); position is also carried by the current-line
--- plane, the tab's raised surface and its text weight. The darker alternative, #B7770A (3.07:1), is recorded in
--- docs/decisions.md and is a one-line change plus deleting these entries if the brand ever adopts it.
+-- | There are NO waivers: every audited pair meets its threshold, in both modes. The list is kept, and empty, on purpose:
+-- the test suite pins @failures == waivers@, so any future exception must be added here by name, with its reason, and
+-- cannot enter by accident.
 --
--- There are no text waivers: the guide's light-theme accents and the comment colour were the ones below 4.5:1, and
--- they were adjusted ('Rasika.Core.Brand.departures').
+-- History. Until 0.6.0.0 the light theme's "you are here" marks (the guide's raw saffron, 1.56-1.89:1 against the
+-- grounds) were four named waivers. Decision D4 replaced them with 'SaffronMark' (see "Rasika.Core.Brand"), the brand
+-- saffron itself remaining untouched. There are no text waivers either: the guide's light-theme accents and the comment
+-- colour were the ones below 4.5:1, and they were adjusted ('Rasika.Core.Brand.departures').
 waivers :: [(Mode, Swatch, Backdrop)]
-waivers = [(Light, Saffron, bg) | bg <- OnSelection : map OnGround everything]
-
--- | The ONLY meanings a waiver may cover. Text is never waived (there are no text waivers), and neither is any
--- essential control edge: the waiver is confined to the saffron "you are here" mark, and a test fails if it spreads.
-waivedMeanings :: [Meaning]
-waivedMeanings = [Current]
-
--- | What carries the same information when the saffron mark is below 3:1. The generated report prints it next to the
--- waivers, so a reader can judge the exception without reading the source. None of these depends on the saffron mark.
-waiverCue :: String
-waiverCue = "Position is also carried by the current-line plane, the active tab's raised surface and its text weight (shape, surface and weight, not colour alone)."
+waivers = []
