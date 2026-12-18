@@ -4,6 +4,12 @@
 > [`docs/decisions.md`](decisions.md) and [`docs/generated/`](generated/) win. Known differences: the light-theme accents and both comment colours
 > are now darkened to reach AA (decision D3; §7 and §10 row 4 describe the guide's original values); `Border` is
 > decorative and `Boundary` is the essential edge (C2); the fonts are self-hosted, not loaded from Google (B2).
+>
+> Also superseded: **the module names** (`Rasika.Theme.*` in §5 and §8 are now `Rasika.Core.*`, `Rasika.Adapter.*` and
+> `Rasika.Terminal*`; the current layering is the table under §3, enforced by a test) and **the GTK emitters** (`GtkCss`,
+> `GtkSourceScheme`) with their golden files, which are not part of this repository: the GTK adapter was to live in the editor.
+> The emitters that exist are CSS, JSON (Rasika's own and strict DTCG), SVG, Markdown, HTML and the terminal layer. What is
+> implemented and what has been verified is in [`docs/stability.md`](stability.md).
 
 Status: design draft, rev 2 · Scope: the Rasika editor only · Source of truth: *Rasika brand guidelines, first draft*
 

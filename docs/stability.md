@@ -49,6 +49,24 @@ active-tab marker, rail marker) use `SaffronMark`, `#B7770A`, 3.07:1 on the wors
 is kept, empty and pinned by a test, so any future exception has to be added by name. The audit is a calculation: nobody has
 yet judged the new colour by eye in a real editor.
 
+## Known limits
+
+Things that are true of 0.6.0.0 and are deliberately not hidden. None of them is a known defect; each is something not done or
+not measured.
+
+- **Formatting is consistent by convention, not enforced.** `scripts/check-style.sh` gates whitespace, line endings and final
+  newlines; there is no formatter, and about 350 lines exceed 120 columns. Adopting `ormolu` would reformat the whole codebase.
+- **Test coverage is measured, not gated.** 94% of expressions (hpc, 2026-12-18). Cabal's coverage flag does not work with the
+  package's internal libraries, so the figure was produced by compiling the tests with `-fhpc` directly, and CI does not check it.
+- **Visual correctness is computed and browser-asserted, not reviewed by eye in CI.** Contrast is audited by calculation, layout and
+  state rules by automated checks in three engines; there is no screenshot-comparison suite, and forced-colour rendering and
+  screen readers have not been observed.
+- **Platforms:** Linux only. macOS and Windows are untested.
+- **The original design documents are partly superseded** (see the banner of [`docs/architecture.md`](architecture.md)); the
+  generated documents under `docs/generated/` and `docs/decisions.md` win where they differ.
+- **Last full review:** 2026-12-18 (engineering, code, architecture, documentation, UI); its findings are fixed in 0.6.0.0
+  (see the "review pass" entries in [`CHANGELOG.md`](../CHANGELOG.md)).
+
 ## Deprecation
 
 Public names are deprecated for at least one `A.B` release before removal, with a `{-# DEPRECATED #-}` pragma and a changelog
