@@ -1,5 +1,5 @@
 > **Historical.** This is the original brief the project started from. It is kept for provenance and is not the current
-> specification: see `docs/decisions.md` (where the implementation departs from it, and why) and `docs/generated/`.
+> specification: see [`docs/decisions.md`](decisions.md) (where the implementation departs from it, and why) and [`docs/generated/`](generated/).
 > Items such as "quiet" comments and "quiet borders" are superseded by decisions D3 and C2.
 
  Build the Rasika Universal Theme Library

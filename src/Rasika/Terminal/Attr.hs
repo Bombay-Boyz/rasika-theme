@@ -18,16 +18,20 @@ import Rasika.Core.Colour (Rgb (..))
 -- reaches the terminal as an invalid SGR parameter: 'sgr' encodes it as 'Default' (see 'validColour').
 data Colour = Default | Ansi Int | Cube Int | Direct Rgb deriving (Eq, Show)
 
+-- | Underline style of a cell.
 data Under = NoUnder | Straight | Curly deriving (Eq, Ord, Show, Enum, Bounded)
 
 -- | Underline colour is deliberately absent: every brand underline takes its text colour (YAGNI, 0.7).
 data Attr = Attr { fg :: Colour, bg :: Colour, italic :: Bool, under :: Under } deriving (Eq, Show)
 
+-- | No colour, no italics, no underline: the terminal's own defaults.
 plain :: Attr
 plain = Attr Default Default False NoUnder
 
+-- | One change to a cell's attributes, the unit 'diff' produces and 'sgr' encodes.
 data Sgr = SetFg Colour | SetBg Colour | SetItalic Bool | SetUnder Under deriving (Eq, Show)
 
+-- | Apply one change to a cell's attributes.
 apply :: Sgr -> Attr -> Attr
 apply = \case
   SetFg c -> \a -> a {fg = c}
@@ -35,6 +39,7 @@ apply = \case
   SetItalic b -> \a -> a {italic = b}
   SetUnder u -> \a -> a {under = u}
 
+-- | The minimal changes that turn the first attributes into the second (empty when they are equal).
 diff :: Attr -> Attr -> [Sgr]
 diff a b = [SetFg (fg b) | fg a /= fg b] ++ [SetBg (bg b) | bg a /= bg b]
   ++ [SetItalic (italic b) | italic a /= italic b] ++ [SetUnder (under b) | under a /= under b]
@@ -44,6 +49,7 @@ sgr :: [Sgr] -> String
 sgr [] = ""
 sgr xs = "\ESC[" ++ intercalate ";" (concatMap params xs) ++ "m"
 
+-- | The sequence that returns every attribute to the terminal's default.
 reset :: String
 reset = "\ESC[0m"
 

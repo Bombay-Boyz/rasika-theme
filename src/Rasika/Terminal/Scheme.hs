@@ -59,6 +59,8 @@ fromColorFgBg v = case readMaybe (reverse (takeWhile (/= ';') (reverse v))) :: M
          | n `elem` (7 : [9 .. 15]) -> Just Light
   _ -> Nothing
 
+-- | Dark or light, from the evidence available, strongest first: the @RASIKA_THEME@ override, then the terminal's own
+-- background colour reply (see 'backgroundQuery'), then @COLORFGBG@; with none of them, dark.
 chooseMode :: [(String, String)] -> Maybe Rgb -> Mode
 chooseMode env reply = case (lookup "RASIKA_THEME" env, fmap modeOfBackground reply, lookup "COLORFGBG" env >>= fromColorFgBg) of
   (Just "dark", _, _) -> Dark

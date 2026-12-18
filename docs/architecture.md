@@ -1,7 +1,7 @@
 # Rasika Theme — Architecture (v1: Haskell editor)
 
 > **Superseded in part.** This is the design record as written before implementation. Where it differs from the code,
-> `docs/decisions.md` and `docs/generated/` win. Known differences: the light-theme accents and both comment colours
+> [`docs/decisions.md`](decisions.md) and [`docs/generated/`](generated/) win. Known differences: the light-theme accents and both comment colours
 > are now darkened to reach AA (decision D3; §7 and §10 row 4 describe the guide's original values); `Border` is
 > decorative and `Boundary` is the essential edge (C2); the fonts are self-hosted, not loaded from Google (B2).
 
@@ -64,6 +64,23 @@ The editor, and therefore this library, is written entirely in Haskell. The edit
 - **Scheme** answers *which colour does this thing use*. It is policy and changes when the editor's look is tuned.
 - **Resolved theme** is the single value the editor consumes: concrete RGB, fonts and pixel sizes for one variant.
 - **Consumers** are the editor's GTK adapter and the emitters (GTK CSS, GtkSourceView scheme, ANSI map). Nothing in the core knows about them.
+
+### Module layering (enforced by [`test/ArchitectureSpec.hs`](../test/ArchitectureSpec.hs))
+
+The Haskell modules sit in layers and may only depend downwards:
+
+| Layer | Modules | May import |
+|---|---|---|
+| Core | `Rasika.Core.*` | Core only. Pure: no `System.*`, `IORef` or concurrency (the single data-file lookup is `Core.Mark`) |
+| Adapters | `Rasika.Adapter.*` | Core and Adapters |
+| Terminal | `Rasika.Terminal*` | Core and Terminal |
+| Assembly | `Rasika` (the facade), `Rasika.Build`, `Rasika.Showcase` | anything |
+
+Two cross-layer imports are allowed, each for a stated reason, and the test fails if either stops being used: `Adapter.Html`
+imports `Showcase` (the gallery's syntax sample is the showcase's sample) and `Adapter.Conformance` imports `Terminal` (the ANSI
+conformance table is rendered by the terminal layer itself). A new exception needs a line in the test and a reason here. The test
+also fails on an import cycle, and checks that every generated file lives in a directory the generator treats as generated
+(`Rasika.Build.generatedDirs`), so obsolete files are detected.
 
 The swatch names in the brand guide are already semantic. Each has a job (Violet means "do this", Saffron means "you are here", Chili means "fix this"), so v1 has **no separate Role layer**. Scopes name swatches directly and never name hex values. When slides or the website arrive and need to remap meaning, a `Role` layer is introduced between Swatch and Scope (§10). Adding it later is a contained change.
 

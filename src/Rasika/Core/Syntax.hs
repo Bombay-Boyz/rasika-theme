@@ -6,6 +6,8 @@ module Rasika.Core.Syntax (Syntax (..), syntaxStyle) where
 import Rasika.Core.Meaning (Meaning (..))
 import Rasika.Core.Style (Line (..), Slant (..), Style (..), plain)
 
+-- | The Haskell syntax classes a highlighter distinguishes. Each maps to a 'Rasika.Core.Style.Style' (see @syntaxStyle@);
+-- a tool classifies tokens and never picks a colour.
 data Syntax
   = HsKeyword | HsType | HsTypeVariable | HsConstructor | HsFunction | HsVariable | HsParameter | HsPattern
   | HsOperator | HsTypeOperator | HsPunctuation | HsString | HsChar | HsNumber | HsBoolean | HsComment

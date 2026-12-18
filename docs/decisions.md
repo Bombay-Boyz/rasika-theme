@@ -1,14 +1,14 @@
 # Decisions
 
 Where the implementation chooses, infers or departs from the brand guide, and why. The machine-generated list of every
-inferred value is `docs/generated/decisions.md`; this file holds the reasoning.
+inferred value is [`docs/generated/decisions.md`](generated/decisions.md); this file holds the reasoning.
 
 ## Brand sources
 
 | Source | Specifies |
 |---|---|
 | PDF guide | the 12 table swatches, type scale, 4px spacing, 1px borders, no shadows, radii 6/12/16, icon contract, mark rules |
-| HTML guide (`brand/`) | all of the above plus the tuned tier: `--saffron-text`, `--on-violet`, `--on-saffron`, `--s-kw/type/fn/str/num/op/com`, pill chips, violet status bar, wavy hole underline, diagnostic block |
+| HTML guide ([`brand/`](../brand/)) | all of the above plus the tuned tier: `--saffron-text`, `--on-violet`, `--on-saffron`, `--s-kw/type/fn/str/num/op/com`, pill chips, violet status bar, wavy hole underline, diagnostic block |
 
 The tuned tier drives syntax, warnings and text on fills; the table swatches drive surfaces and marks.
 
@@ -76,7 +76,7 @@ The tuned tier drives syntax, warnings and text on fills; the table swatches dri
 | Kitty private-use codes (U+E000 to U+F8FF) | `EUnknown`, never `KChar` | they name keys without a character (keypad, media, lock) and would be inserted as text |
 | `maxDimension` | 2048 in each direction; `COLUMNS` / `LINES` at most five digits | presenting a frame costs its area; a kernel-maximum size ran for minutes, and `reads` at `Int` wraps |
 | End of input | a sticky state (`PClosed` on every later read) | a one-shot event left the next read blocked forever |
-| Key phases | the port requests press, repeat and release; consumers ignore `Release` | release events are useful to some programs; filtering is one line (`docs/robustness.md`) |
+| Key phases | the port requests press, repeat and release; consumers ignore `Release` | release events are useful to some programs; filtering is one line ([`docs/robustness.md`](robustness.md)) |
 | Palette | `withTheme` / `withThemeWith` bracket `enter` / `leave` | the pair alone reset the terminal only on the happy path |
 | Hover specificity | the hover condition sits in `:where()`; `:active` only on buttons and tabs | a bare hover outranked pressed and selected states, and `:active` matches ancestors |
 | State fills | a state that changes the fill also states the text colour | two states that apply together must not mix one's fill with the other's text |
@@ -84,9 +84,9 @@ The tuned tier drives syntax, warnings and text on fills; the table swatches dri
 
 ## Packaging and tooling
 
-- **Fonts are self-hosted** (`assets/fonts`, OFL, checksummed; provenance and update steps in its README). The CSS makes
-  no third-party request and the gallery smoke test fails on any. The landing page does the same (`scripts/check-landing.sh`).
+- **Fonts are self-hosted** ([`assets/fonts`](../assets/fonts/), OFL, checksummed; provenance and update steps in its README). The CSS makes
+  no third-party request and the gallery smoke test fails on any. The landing page does the same ([`scripts/check-landing.sh`](../scripts/check-landing.sh)).
 - **`Mark.asset`** is the canon's source-tree name (it appears in tokens and CSS); **`Mark.installedAsset`** is the run-time
   lookup through Cabal `data-files`.
-- **`brand/`** is the reference snapshot the canon was derived from, left as authored; its HTML loads Google Fonts online.
+- **[`brand/`](../brand/)** is the reference snapshot the canon was derived from, left as authored; its HTML loads Google Fonts online.
 - **Compiler baseline**: required CI jobs pin GHC 9.4.7 and cabal 3.12.1.0. A GHC 9.14 job is a non-blocking canary.

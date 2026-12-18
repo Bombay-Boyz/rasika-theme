@@ -23,7 +23,13 @@ module Rasika.Terminal.Frame
 import Data.Char (chr, isControl, isDigit, ord)
 import Rasika.Terminal.Attr (Attr)
 
-data Cell = Cell { cluster :: String, cwidth :: Int, cattr :: Attr } deriving (Eq, Show)
+-- | One screen cell: a grapheme cluster, the columns it occupies and its attributes. Build it with 'mkCell', which
+-- rejects what a terminal cannot show.
+data Cell = Cell
+  { cluster :: String  -- ^ the text shown (one grapheme cluster)
+  , cwidth :: Int      -- ^ columns it occupies: 1, or 2 for a wide cluster
+  , cattr :: Attr      -- ^ its colours and styles
+  } deriving (Eq, Show)
 
 -- | 'Nothing' for an empty cluster, a width other than 1 or 2, or a cluster containing a control character
 -- (C0, DEL or C1: 'isControl'). Everything else is accepted as is; segmentation and width are the caller's contract.
@@ -50,11 +56,14 @@ controlGlyph c
   | otherwise = c
   where n = ord c
 
+-- | A single space with the given attributes: the cell of an empty position.
 blank :: Attr -> Cell
 blank = Cell " " 1
 
+-- | One line of a frame. Its cells are fitted to the frame width by 'mkFrame'; a wide cell is never split.
 newtype Row = Row [Cell] deriving (Eq, Show)
 
+-- | The cells of a row, left to right.
 rowCells :: Row -> [Cell]
 rowCells (Row cs) = cs
 
@@ -69,7 +78,13 @@ mkRow pad n = Row . fit n
                  c : rest | cwidth c <= k -> c : fit (k - cwidth c) rest
                           | otherwise -> replicate k (blank pad)
 
-data Frame = Frame { frameCols :: Int, frameHeight :: Int, frameRows :: [Row] } deriving (Eq, Show)
+-- | A complete picture of the screen, @frameHeight@ rows of @frameCols@ columns each. Construct it with 'mkFrame', which
+-- clamps the size and pads or trims every row, so a 'Frame' is always rectangular.
+data Frame = Frame
+  { frameCols :: Int     -- ^ width in columns
+  , frameHeight :: Int   -- ^ height in rows
+  , frameRows :: [Row]   -- ^ exactly @frameHeight@ rows, each exactly @frameCols@ columns wide
+  } deriving (Eq, Show)
 
 -- | The largest frame in either direction. A terminal can report any 16-bit size and an environment variable can
 -- say anything, yet presenting a frame costs time and memory proportional to its area; 2048 x 2048 is far beyond
@@ -98,5 +113,6 @@ mkFrame pad c r rs = Frame c' r' (take r' (map (mkRow pad c' . rowCells) rs ++ r
     c' = clampDimension c
     r' = clampDimension r
 
+-- | A frame of blank cells in the given attributes: @blankFrame pad columns rows@. The size is clamped like 'mkFrame'.
 blankFrame :: Attr -> Int -> Int -> Frame
 blankFrame pad c r = mkFrame pad c r []

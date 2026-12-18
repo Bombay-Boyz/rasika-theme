@@ -46,6 +46,30 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 - **Stylesheet:** a `forced-colors: active` block restates focus, selection and error/warning/disabled cues with outlines and
   border styles. Nothing changes outside forced-colour mode.
 
+### Added (review pass)
+
+- **API documentation to 100% for every public module** (`Rasika`, `Rasika.Terminal*`; it was 40 to 60% on the facade and the
+  terminal modules) and no broken Haddock references. `scripts/check-docs-coverage.sh` is a CI gate.
+- **Tests for what coverage showed was untested:** the `Theme` helpers (`dark`, `light`, `withDensity`, `raw`, `groundRgb`,
+  `syntaxRgb`), the waiver section of the report (now a pure function, `waiverSection`), the typed-hole row of the showcase, the
+  module layering (with an exception list that cannot rot), import cycles, Core purity, and that every generated file is in a
+  generated directory.
+- **Repository hygiene:** `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.github/CODEOWNERS`, a pull-request template, issue templates,
+  `.editorconfig` and `scripts/check-style.sh` (whitespace, line endings, final newline; a CI gate).
+- **Clickable documentation:** repository references in the docs are now links, and `conformance/check-docs.mjs` fails CI
+  when a relative link or `#anchor` in any markdown file does not resolve.
+- `docs/architecture.md` states the module layering the new test enforces.
+
+### Changed (review pass)
+
+- **Type sizes are `rem` in the generated CSS** (identical at the default 16px root: 14px is `0.875rem`) so text follows the user's
+  own browser font-size setting; the base text properties moved from `html` to `body` so the root size is the user's. The JSON
+  and DTCG tokens still say px. New value kind `VFontSize` (exhaustive matches on `Val` need a case). A browser check confirms
+  14px at the default and 17.5px at a 125% root.
+- The gallery's theme button has `type="button"`.
+- `docs/robustness.md`, the README and `docs/releasing.md` no longer describe the Firefox, WebKit, touch and GHC 9.6 to 9.12
+  jobs as non-blocking.
+
 ### Also in this release (previously unreleased)
 
 These were non-breaking additions made before the changes above.

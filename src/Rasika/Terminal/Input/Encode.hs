@@ -16,6 +16,8 @@ import qualified Data.ByteString.Char8 as BC
 import Data.Char (ord)
 import Rasika.Terminal.Input
 
+-- | The bytes a terminal would send for an event: the inverse of the parser, used to test it (feeding the encoding of any
+-- canonical event back yields that event) and to build test input.
 encodeEvent :: Event -> ByteString
 encodeEvent = \case
   EKey k m ph -> encodeKey k m ph

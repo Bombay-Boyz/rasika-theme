@@ -92,7 +92,7 @@ typography = [specified ["type", "family", slug f] (VStack (stack f)) "PDF p.6."
     role r = let s = spec r; p = if r `elem` [Label, Caption] then Inferred else Specified in
       [ Entry (name ["type", slug r, k]) v p (if p == Inferred then "Derived conservatively from the PDF scale." else "PDF p.6-7 scale.")
       | (k, v) <- [ ("family", ref ["type", "family", slug (family s)]), ("weight", VWeight (weightValue (weight s)))
-                  , ("size", VPx (sizePx s)), ("leading", VHundredths (leading s)) ] ]
+                  , ("size", VFontSize (sizePx s)), ("leading", VHundredths (leading s)) ] ]
 
 spacing :: [Entry]
 spacing = [specified ["space", show (units s)] (VPx (px s)) "PDF p.9: steps of 4px." | s <- everything]

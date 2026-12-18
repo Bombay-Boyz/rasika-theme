@@ -15,6 +15,8 @@ import Rasika.Terminal
 import Rasika.Terminal.Scheme
 import Emulator (emulate, toySegment)
 import Gen (genCells, genFrame, genPair)
+import ApiSpec (apiSpec)
+import ArchitectureSpec (architectureSpec)
 import CascadeSpec (cascadeSpec)
 import FontSpec (fontSpec)
 import DtcgSpec (dtcgSpec)
@@ -492,6 +494,8 @@ suite = do
   htmlSpec
   generateSpec
   dtcgSpec
+  apiSpec
+  architectureSpec
   integrationSpec
   fontSpec
   cascadeSpec

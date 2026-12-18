@@ -1,8 +1,8 @@
 # Tutorial: a Haskell program
 
-Goal: use the theme from a Haskell program that is not the Rasika editor. `fixtures/haskell-consumer` is a complete, minimal
+Goal: use the theme from a Haskell program that is not the Rasika editor. [`fixtures/haskell-consumer`](../../fixtures/haskell-consumer/) is a complete, minimal
 project built in CI from the packed source archive; this tutorial walks through it. Larger references are
-`examples/cli/Main.hs` (a command-line tool) and `examples/editor/Main.hs` (a full-screen program).
+[`examples/cli/Main.hs`](../../examples/cli/Main.hs) (a command-line tool) and [`examples/editor/Main.hs`](../../examples/editor/Main.hs) (a full-screen program).
 
 ## 1. Depend on it
 
@@ -10,8 +10,8 @@ project built in CI from the packed source archive; this tutorial walks through 
 build-depends: base, rasika-theme >=0.6 && <0.7
 ```
 
-The package is not on Hackage yet (`docs/releasing.md`). Until then, unpack the source archive next to your project and add a
-`cabal.project` that lists both directories, as `scripts/test-consumer.sh` does:
+The package is not on Hackage yet ([`docs/releasing.md`](../releasing.md)). Until then, unpack the source archive next to your project and add a
+`cabal.project` that lists both directories, as [`scripts/test-consumer.sh`](../../scripts/test-consumer.sh) does:
 
 ```
 packages: ., ../rasika-theme-0.6.0.0
@@ -28,7 +28,7 @@ main = putStrLn (hex (colour (themeOf Dark) Error))   -- the dark theme's error 
 ```
 
 Never write a colour literal in application code. Never configure the theme: the mode is the only choice
-(`docs/integration.md`, "The rules").
+([`docs/integration.md`](../integration.md), "The rules").
 
 ## 3. Copy to the clipboard, safely
 
@@ -51,4 +51,4 @@ cabal run rasika-generate -- --check      # only if you changed the canon
 
 ## Not verified
 
-GHC 9.4.7 on Linux only (`docs/stability.md`). macOS and Windows are untested.
+GHC 9.4.7 on Linux only ([`docs/stability.md`](../stability.md)). macOS and Windows are untested.

@@ -2,7 +2,7 @@
 
 How to use the theme from a program that is not the Rasika editor: a command-line tool, a build tool, another editor,
 a website, or a program in another language. The theme answers "how should this look?"; your program answers "what does
-this do?". Everything here is checked by the test suite or by a program in `examples/` that is built in CI.
+this do?". Everything here is checked by the test suite or by a program in [`examples/`](../examples/) that is built in CI.
 
 ## The rules
 
@@ -20,15 +20,15 @@ this do?". Everything here is checked by the test suite or by a program in `exam
 
 | You are writing | Use | Start from |
 |---|---|---|
-| A command-line or build tool that prints into the user's scrollback | `Rasika`, `Rasika.Terminal` | `examples/cli/Main.hs` |
-| A full-screen terminal program that owns the screen | `Rasika.Terminal`, `rasika-theme:port` | `examples/editor/Main.hs` |
-| A website | `css/rasika.css` and `data-theme` | `examples/website/` |
-| A program in another language | `dtcg/*.tokens.json` (strict DTCG) or `tokens/*.json`, and the conformance fixture | `docs/tutorials/any-language.md` |
-| Another editor or UI toolkit | `themes/dark.json`, `themes/light.json` | the section below |
+| A command-line or build tool that prints into the user's scrollback | `Rasika`, `Rasika.Terminal` | [`examples/cli/Main.hs`](../examples/cli/Main.hs) |
+| A full-screen terminal program that owns the screen | `Rasika.Terminal`, `rasika-theme:port` | [`examples/editor/Main.hs`](../examples/editor/Main.hs) |
+| A website | [`css/rasika.css`](../css/rasika.css) and `data-theme` | [`examples/website/`](../examples/website/) |
+| A program in another language | `dtcg/*.tokens.json` (strict DTCG) or `tokens/*.json`, and the conformance fixture | [`docs/tutorials/any-language.md`](tutorials/any-language.md) |
+| Another editor or UI toolkit | [`themes/dark.json`](../themes/dark.json), [`themes/light.json`](../themes/light.json) | the section below |
 
 ## A command-line or build tool
 
-`examples/cli/Main.hs` is the reference, in about 50 lines. The four things it does:
+[`examples/cli/Main.hs`](../examples/cli/Main.hs) is the reference, in about 50 lines. The four things it does:
 
 - **Detect the output handle.** `detectFor stdout` returns `Nothing` for a pipe or a file, and you then write plain text
   with no escape sequences at all. It returns `Just caps` on a terminal, or when the user sets `FORCE_COLOR` or
@@ -61,14 +61,14 @@ parts:
 **Handle key events by phase.** The port turns on the kitty keyboard protocol, so a terminal that supports it reports every
 key as a `Press` and then a `Release` (and a `Repeat` while held). Act on `Press` and `Repeat`, and ignore `Release`, or each
 keystroke is handled twice. Treat `EPaste` bytes as untrusted text, and treat `PClosed` as final (it is sticky). The full
-event-handling skeleton, and what hostile input can and cannot do, is in `docs/robustness.md`.
+event-handling skeleton, and what hostile input can and cannot do, is in [`docs/robustness.md`](robustness.md).
 
 Prefer `withTheme` (every scope) or `withThemeWith` (the scopes you choose) to calling the pair yourself: they write the
 reset on every exit path, including an exception or SIGTERM, so a crash cannot leave the user's terminal recoloured.
 
 ## A website
 
-Link `css/rasika.css`, set `data-theme="dark|light|auto"` (and optionally `data-density="compact"`), and use
+Link [`css/rasika.css`](../css/rasika.css), set `data-theme="dark|light|auto"` (and optionally `data-density="compact"`), and use
 `var(--rasika-*)` and the generated classes. Do not re-declare a colour variable. Fonts are self-hosted and the page
 makes no third-party request; keep it that way.
 
@@ -78,12 +78,12 @@ Everything a port needs is generated from the canon, so a port reads data and ne
 
 | File | Contents |
 |---|---|
-| `tokens/color.json`, `tokens/semantic.json` | every swatch, and every meaning mapped to a swatch |
-| `tokens/syntax.json`, `tokens/editor.json` | Haskell token classes and editor surfaces |
-| `tokens/terminal.json` | the sixteen ANSI colours, and `degrade.ansi16.*`: the ANSI slot for each meaning |
-| `themes/dark.json`, `themes/light.json` | the same, with every alias resolved to a literal for one mode |
-| `docs/generated/ansi-conformance.md` | the exact escape sequence for every meaning and syntax class, at every colour depth, in both modes |
-| `docs/generated/accessibility.md` | the contrast audit (no waivers) |
+| [`tokens/color.json`](../tokens/color.json), [`tokens/semantic.json`](../tokens/semantic.json) | every swatch, and every meaning mapped to a swatch |
+| [`tokens/syntax.json`](../tokens/syntax.json), [`tokens/editor.json`](../tokens/editor.json) | Haskell token classes and editor surfaces |
+| [`tokens/terminal.json`](../tokens/terminal.json) | the sixteen ANSI colours, and `degrade.ansi16.*`: the ANSI slot for each meaning |
+| [`themes/dark.json`](../themes/dark.json), [`themes/light.json`](../themes/light.json) | the same, with every alias resolved to a literal for one mode |
+| [`docs/generated/ansi-conformance.md`](generated/ansi-conformance.md) | the exact escape sequence for every meaning and syntax class, at every colour depth, in both modes |
+| [`docs/generated/accessibility.md`](generated/accessibility.md) | the contrast audit (no waivers) |
 
 **A port is conformant when it produces the same attributes as `ansi-conformance.md` for the same meaning.** That table is
 generated from the code and checked in CI, so it cannot drift from the Haskell implementation.
@@ -99,7 +99,7 @@ In order: `RASIKA_THEME=dark|light` (a diagnostic escape hatch, not a setting), 
 
 ## Known limits
 
-These are real, listed so that you do not discover them late. Each is tracked in `docs/vision-gaps.md` or is a brand
+These are real, listed so that you do not discover them late. Each is tracked in [`docs/vision-gaps.md`](vision-gaps.md) or is a brand
 decision.
 
 - **Cell attributes** are foreground, background, italic and an underline shape. There is no bold, strikethrough or
@@ -109,7 +109,7 @@ decision.
 - **`rasika-theme:port` is POSIX only.** The rest of the library is portable.
 - **Light mode, the "you are here" marks.** They use `SaffronMark`, a deeper saffron that is 3:1 or better on light surfaces
   (decision D4); the brand `Saffron` is unchanged and remains the fill. Never use `SaffronMark` as a fill.
-- **Sixteen colours.** Several meanings share a slot by design. `docs/generated/ansi-conformance.md` shows which. Where two
+- **Sixteen colours.** Several meanings share a slot by design. [`docs/generated/ansi-conformance.md`](generated/ansi-conformance.md) shows which. Where two
   meanings share a slot, keep the word or the underline that tells them apart.
 - **The brand mark and brand guidelines are not licensed for reuse** (see `LICENSE`). The terminal layer never draws the
   mark.

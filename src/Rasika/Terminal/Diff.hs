@@ -19,6 +19,8 @@ import Rasika.Terminal.Frame
 -- (row, column); 'Put' writes cells left to right from the cursor, each in its own attribute.
 data Op = ClearAll | Goto Int Int | Put [Cell] deriving (Eq, Show)
 
+-- | The operations that turn the first frame on screen into the second, and only those: unchanged cells are not
+-- redrawn. A change of size clears the screen first.
 diffFrame :: Frame -> Frame -> [Op]
 diffFrame a b
   | size a /= size b = ClearAll : diffFrame (blankFrame plain (frameCols b) (frameHeight b)) b

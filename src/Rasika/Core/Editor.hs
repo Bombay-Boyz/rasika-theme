@@ -1,6 +1,6 @@
 -- | Editor-surface scopes: the things an editor paints that are not source tokens. Each scope names a
 -- 'Paint' — a swatch, or a flat tint of one swatch over another — never an RGB literal.
--- Tints exist because selection and hover washes must keep text legible on top of them; 'Contrast' audits
+-- Tints exist because selection and hover washes must keep text legible on top of them; "Rasika.Core.Contrast" audits
 -- every text meaning against the selection tint, so changing 'selectionPercent' is checked, not guessed.
 module Rasika.Core.Editor (UiScope (..), Paint (..), uiPaint, paintRgb, selectionPercent, selectionRgb) where
 
@@ -9,6 +9,8 @@ import Rasika.Core.Colour (Rgb, mix)
 
 data Paint = Pure Swatch | Tint Int Swatch Swatch deriving (Eq, Show)  -- ^ @Tint p a b@: p% of a over b
 
+-- | A surface of an editor or terminal UI (selection, cursor, line numbers, diff marks…) whose colour is not a text
+-- meaning. See @uiPaint@.
 data UiScope
   = Selection | CurrentLine | LineNumber | ActiveLineNumber | Cursor | ActiveTabMarker
   | DiffAdded | DiffRemoved | DiffChanged

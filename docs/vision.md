@@ -208,7 +208,7 @@ Everything below is part of the product. Nothing is postponed in principle. The 
 
 Saying no is how the experience stays coherent.
 
-- No support for other languages. Rasika edits any text file as plain text (for example `README.md`, `.gitignore`, YAML files, and commit messages), but provides language intelligence only for Haskell and its related project files, such as `.cabal` and `cabal.project`.
+- No support for other languages. Rasika edits any text file as plain text (for example [`README.md`](../README.md), `.gitignore`, YAML files, and commit messages), but provides language intelligence only for Haskell and its related project files, such as `.cabal` and `cabal.project`.
 - No GUI in Rasika itself. Rasika will expose an open API so that anyone who wants a GUI can build one on top of it. Such a GUI is a front end over Rasika, and it remains Rasika: the name does not change.
 - No plugin system and no scripting or configuration language. Every option is a question the user must answer.
 - No competing implementations of GHC, HLS, or Hoogle.

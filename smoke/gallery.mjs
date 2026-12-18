@@ -100,6 +100,16 @@ try {
   await page.click('#switch');
   const again = await state();
   check('and back to dark, restoring exactly the original state', () => { assert.deepEqual(again, dark); });
+
+  // Type sizes are rem (decision: text follows the user's own font-size setting; identical at the default). Emulate a user who
+  // enlarged their browser's default by setting the root font size to 125%.
+  const bodySize = () => page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize));
+  const atDefault = await bodySize();
+  await page.evaluate(() => { document.documentElement.style.fontSize = '125%'; });
+  const enlarged = await bodySize();
+  await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+  const restored = await bodySize();
+  check("body text is 14px at the default root, 17.5px when the user's root font size is 125%, and back", () => { assert.deepEqual([atDefault, enlarged, restored], [14, 17.5, 14]); });
 } finally {
   await browser.close();
   close();

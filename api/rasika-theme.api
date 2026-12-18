@@ -567,6 +567,7 @@ data Rasika.Core.Token.Val
   | Rasika.Core.Token.VMs Int
   | Rasika.Core.Token.VHundredths Int
   | Rasika.Core.Token.VInt Int
+  | Rasika.Core.Token.VFontSize Int
   | Rasika.Core.Token.VWeight Int
   | Rasika.Core.Token.VStack [String]
   | Rasika.Core.Token.VText String
@@ -1084,6 +1085,9 @@ Rasika.Adapter.Markdown.tokenTable ::
 Rasika.Adapter.Markdown.semanticTable :: String
 Rasika.Adapter.Markdown.decisionsTable ::
   [Rasika.Core.Token.Entry] -> String
+Rasika.Adapter.Markdown.waiverSection ::
+  [(Mode, Swatch, Rasika.Core.Contrast.Backdrop)]
+  -> [Rasika.Core.Contrast.Row] -> String
 Rasika.Adapter.Markdown.contrastTable :: String
 
 -- module Rasika.Adapter.Html

@@ -10,6 +10,7 @@ import Data.Ord (comparing)
 import Data.Word (Word8)
 import Numeric (showHex)
 
+-- | An sRGB colour, one byte per channel.
 data Rgb = Rgb Word8 Word8 Word8 deriving (Eq, Ord, Show)
 
 -- | @#RRGGBB@, upper-case, always seven characters.

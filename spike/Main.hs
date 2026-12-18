@@ -89,7 +89,7 @@ draw :: Port -> S -> IO ()
 draw port st = do
   (cols, rows) <- portSize port
   let r = resolve (portCaps port) (themeOf (sMode st))
-      heading = (syntaxAttr r HsKeyword, ) 
+      heading = (syntaxAttr r HsKeyword, )
       plainLine = (baseAttr r, )
       ls = [ (body (look r StatusBar Normal), " Rasika Stage-0 spike   Ctrl-Q quit  Ctrl-Y copy  Ctrl-W widths  Ctrl-B bench  Ctrl-T theme")
            , plainLine (show (portCaps port) ++ "  " ++ show (cols, rows) ++ "  theme " ++ show (sMode st)) ]

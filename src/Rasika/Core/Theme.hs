@@ -13,10 +13,18 @@ import Rasika.Core.Scale (Density (..))
 import Rasika.Core.Style (Style (..))
 import Rasika.Core.Syntax (Syntax, syntaxStyle)
 
-data Theme = Theme { themeMode :: Mode, themeDensity :: Density } deriving (Eq, Show)
+-- | What an application chooses: a 'Mode' and a 'Density'. Nothing else about the look is configurable.
+data Theme = Theme
+  { themeMode :: Mode        -- ^ 'Dark' or 'Light'
+  , themeDensity :: Density  -- ^ 'Cozy' (default) or 'Compact': padding only
+  } deriving (Eq, Show)
 
-dark, light :: Theme
+-- | The dark theme at the default density.
+dark :: Theme
 dark = Theme Dark Cozy
+
+-- | The light theme at the default density.
+light :: Theme
 light = Theme Light Cozy
 
 -- | The theme for a mode, e.g. the result of 'Rasika.Terminal.Scheme.chooseMode'.
@@ -31,12 +39,16 @@ withDensity d t = t {themeDensity = d}
 colour :: Theme -> Meaning -> Rgb
 colour t = raw t . meaning
 
+-- | The colour of a named brand swatch in this theme's mode. Prefer 'colour' (a meaning): ask for a swatch directly
+-- only when you are drawing the brand itself.
 raw :: Theme -> Swatch -> Rgb
 raw = swatch . themeMode
 
+-- | The colour of a ground (canvas, plane, raised surface…) in this theme.
 groundRgb :: Theme -> Ground -> Rgb
 groundRgb t = raw t . groundSwatch
 
+-- | The colour of a Haskell syntax class in this theme. Its slant and underline are in 'syntaxStyle'.
 syntaxRgb :: Theme -> Syntax -> Rgb
 syntaxRgb t = colour t . tone . syntaxStyle
 
