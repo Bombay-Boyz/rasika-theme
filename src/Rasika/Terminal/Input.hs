@@ -44,13 +44,21 @@ import Data.Char (chr)
 import Data.Maybe (isNothing)
 import Data.Word (Word8)
 
+-- | A key, independent of the modifiers held (see 'Mods'). @KChar@ is a typed character; @KF n@ is function key n.
 data Key
   = KChar Char | KEnter | KTab | KBackspace | KEscape | KUp | KDown | KLeft | KRight | KHome | KEnd
   | KInsert | KDelete | KPageUp | KPageDown | KF Int
   deriving (Eq, Ord, Show)
 
-data Mods = Mods { shift :: Bool, alt :: Bool, ctrl :: Bool, super :: Bool } deriving (Eq, Ord, Show)
+-- | The modifier keys held with a key or mouse event.
+data Mods = Mods
+  { shift :: Bool
+  , alt :: Bool
+  , ctrl :: Bool
+  , super :: Bool
+  } deriving (Eq, Ord, Show)
 
+-- | No modifier held.
 noMods :: Mods
 noMods = Mods False False False False
 
@@ -60,8 +68,10 @@ noMods = Mods False False False False
 -- (@docs/robustness.md@).
 data Phase = Press | Repeat | Release deriving (Eq, Ord, Show, Enum, Bounded)
 
+-- | What the mouse did.
 data MouseKind = MPress | MRelease | MDrag | MMove deriving (Eq, Ord, Show, Enum, Bounded)
 
+-- | Which button, or which wheel direction, an event is for. @BNone@ is motion with no button held.
 data MouseButton = BLeft | BMiddle | BRight | BNone | BWheelUp | BWheelDown | BWheelLeft | BWheelRight
   deriving (Eq, Ord, Show, Enum, Bounded)
 
@@ -88,6 +98,8 @@ data Limits = Limits { maxSequence :: Int, maxOsc :: Int, maxPaste :: Int } deri
 normaliseLimits :: Limits -> Limits
 normaliseLimits (Limits a b c) = Limits (max 1 a) (max 1 b) (max 1 c)
 
+-- | 256 bytes for an escape sequence, 4,096 for an OSC string and 4 MiB for a bracketed paste. Generous for real
+-- terminals, small enough that hostile input cannot grow the parser's memory without bound.
 defaultLimits :: Limits
 defaultLimits = Limits 256 4096 (4 * 1024 * 1024)
 
@@ -99,8 +111,14 @@ data Tail = CsiTail | OscTail
 
 data Mode = Normal | Paste PasteState | Discard Tail
 
-data Parser = Parser { limits :: Limits, mode :: Mode, pending :: ByteString }
+-- | The state of the input parser between reads: feed it bytes with 'feed'; it keeps whatever is not yet an event.
+data Parser = Parser
+  { limits :: Limits        -- ^ the (normalised) limits it enforces
+  , mode :: Mode            -- ^ ordinary input, inside a paste, or discarding an over-long sequence
+  , pending :: ByteString   -- ^ bytes seen but not yet an event
+  }
 
+-- | A parser in its initial state with the given limits (each raised to at least 1).
 parser :: Limits -> Parser
 parser lim = Parser (normaliseLimits lim) Normal BS.empty
 
@@ -140,6 +158,8 @@ pasteEnd = "\ESC[201~"
 parseAll :: Limits -> ByteString -> [Event]
 parseAll lim bs = let (es, p) = feed (parser lim) bs in es ++ fst (flush p)
 
+-- | Feed bytes read from the terminal: the events they complete, and the parser to feed next. Total: any bytes are
+-- accepted, and an incomplete sequence is kept until more arrive (or 'flush' says the escape timeout expired).
 feed :: Parser -> ByteString -> ([Event], Parser)
 feed p new = case mode p of
   Normal -> normal (limits p) (pending p <> new)

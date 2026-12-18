@@ -1,6 +1,6 @@
 # The strict DTCG export
 
-`dtcg/rasika.dark.tokens.json` and `dtcg/rasika.light.tokens.json` are the Rasika tokens in the
+[`dtcg/rasika.dark.tokens.json`](../dtcg/rasika.dark.tokens.json) and [`dtcg/rasika.light.tokens.json`](../dtcg/rasika.light.tokens.json) are the Rasika tokens in the
 [Design Tokens Community Group format](https://www.designtokens.org/), specification **2025.10**: one self-contained file
 per mode, with every alias resolved inside its own file. Use them with any tool that reads that format (Style Dictionary,
 Tokens Studio, Figma imports, your own code). They are generated, never hand-edited.
@@ -52,15 +52,15 @@ dark.semantic.focus.$value;                   // an alias such as "{color.violet
 ```
 
 Any language: parse the JSON, walk objects that have `$value`, and resolve `{a.b}` aliases by looking the path up in the
-same document. `conformance/validate-dtcg.mjs` is about 150 lines of Node that does exactly this and shares no code with the
+same document. [`conformance/validate-dtcg.mjs`](../conformance/validate-dtcg.mjs) is about 150 lines of Node that does exactly this and shares no code with the
 Haskell generator, so it is also a worked example.
 
 ## How it is checked
 
 `cd conformance && npm ci && npm test` validates both files against the specification's own JSON Schema (vendored in
-`conformance/schemas/`, with the upstream commit and licence recorded there), checks the rules a schema cannot express
+[`conformance/schemas/`](../conformance/schemas/), with the upstream commit and licence recorded there), checks the rules a schema cannot express
 (aliases resolve to a token of the same type, no cycles, every token has a type, names contain no `.`, `{` or `}`), compares every
-colour and dimension with `tokens/*.json`, and confirms the validator rejects deliberately broken copies. A second check (`conformance/style-dictionary.mjs`) feeds both files to
+colour and dimension with `tokens/*.json`, and confirms the validator rejects deliberately broken copies. A second check ([`conformance/style-dictionary.mjs`](../conformance/style-dictionary.mjs)) feeds both files to
 **Style Dictionary 5.8.0** in strict mode (every warning an error) and confirms that its resolved output agrees with our own
 consumer: every token read, aliases resolved, every colour the same hex, dimensions as CSS units.
 

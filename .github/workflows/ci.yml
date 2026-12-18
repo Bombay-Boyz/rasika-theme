@@ -28,6 +28,9 @@ jobs:
       - run: scripts/test-generate.sh "$(cabal list-bin rasika-generate)"
       # The public API equals its snapshot (pinned to this compiler): an unintended change fails here, an intended one is a reviewed diff.
       - run: scripts/check-api.sh
+      # Whitespace hygiene (.editorconfig) and API documentation: every public module 100% documented, no broken references.
+      - run: scripts/check-style.sh
+      - run: scripts/check-docs-coverage.sh
       # The local website server exposes only the gallery, on loopback only.
       - run: scripts/test-website-server.sh
       - name: Shell scripts pass shellcheck

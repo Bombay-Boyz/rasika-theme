@@ -44,11 +44,20 @@ import Rasika.Core.Token (everything)
 import Rasika.Terminal.Attr
 import Rasika.Terminal.Caps
 
+-- | A theme made concrete for one terminal: every question a program asks ("what attributes for a keyword?") answered
+-- once, at the terminal's colour depth, so drawing code does no colour arithmetic.
 data Resolved = Resolved
-  { caps :: Caps, rTheme :: Theme, baseAttr :: Attr
-  , syntaxAttr :: Syntax -> Attr, meaningAttr :: Meaning -> Attr, severityAttr :: Severity -> Attr
-  , uiFg :: UiScope -> Colour, uiBg :: UiScope -> Colour, groundColour :: Ground -> Colour
-  , look :: Component -> State -> Look }
+  { caps :: Caps                              -- ^ the capabilities it was resolved for
+  , rTheme :: Theme                           -- ^ the theme it was resolved from
+  , baseAttr :: Attr                          -- ^ ordinary text on the canvas
+  , syntaxAttr :: Syntax -> Attr              -- ^ attributes for a syntax class
+  , meaningAttr :: Meaning -> Attr            -- ^ attributes for a meaning
+  , severityAttr :: Severity -> Attr          -- ^ attributes for a diagnostic severity
+  , uiFg :: UiScope -> Colour                 -- ^ foreground of an editor surface
+  , uiBg :: UiScope -> Colour                 -- ^ background of an editor surface
+  , groundColour :: Ground -> Colour          -- ^ background of a ground
+  , look :: Component -> State -> Look        -- ^ a component in a state
+  }
 
 -- | A component's visual contract made concrete for a terminal: the cell attributes for its body, and the
 -- colour its hairline border takes (draw borders with box-drawing characters in 'border').
@@ -139,6 +148,7 @@ lookOf c th v = Look (Attr (swatchOf (content v)) fillColour False NoUnder) (swa
       Flat g -> planeColour c (raw th (groundSwatch g))
       Solid m -> swatchOf m
 
+-- | The same attributes on a different background.
 onBg :: Colour -> Attr -> Attr
 onBg b a = a {bg = b}
 

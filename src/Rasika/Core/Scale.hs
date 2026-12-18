@@ -22,7 +22,7 @@ data Radius = RFlush | RSmall | RControl | RPanel | RDialog | RPill deriving (Eq
 radiusPx :: Radius -> Int
 radiusPx = \case RFlush -> 0; RSmall -> 4; RControl -> 6; RPanel -> 12; RDialog -> 16; RPill -> 999
 
--- | Borders are 1px 'Line' (PDF p.9). There is deliberately no shadow type: depth is 'Ground', not blur.
+-- | Borders are 1px @Line@ (PDF p.9). There is deliberately no shadow type: depth is a @Ground@, not blur.
 borderPx :: Int
 borderPx = 1
 

@@ -48,6 +48,8 @@ data Val
   | VRgb Rgb
   | VRef Name             -- ^ alias: resolves to another entry
   | VPx Int | VMs Int | VHundredths Int | VInt Int
+  | VFontSize Int         -- ^ a font size in px at the 16px reference root. Token files keep px; CSS renders rem, so text follows
+                          --   the user's browser font-size setting and is identical at the default
   | VWeight Int           -- ^ a font weight (1-1000): a number that means something specific to typography tools
   | VStack [String] | VText String
   deriving (Eq, Show)

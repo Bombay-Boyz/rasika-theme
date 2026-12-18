@@ -5,12 +5,12 @@ yet: the commands below are the plan, not a record.
 
 ## Before tagging
 
-1. `CHANGELOG.md` has an entry for the version, with breaking changes first.
-2. `rasika-theme.cabal` `version:` is bumped (PVP). `package.json` `version` is its first three components
-   (`conformance/check-package.mjs` fails if not).
+1. [`CHANGELOG.md`](../CHANGELOG.md) has an entry for the version, with breaking changes first.
+2. [`rasika-theme.cabal`](../rasika-theme.cabal) `version:` is bumped (PVP). [`package.json`](../package.json) `version` is its first three components
+   ([`conformance/check-package.mjs`](../conformance/check-package.mjs) fails if not).
 3. `cabal run rasika-generate` leaves no diff, and `scripts/check-api.sh --update` is committed if the public API changed.
-4. Everything in `CONTRIBUTING.md` "Before you start" passes, and the GitHub Actions run of the release commit is green (the
-   required jobs; the non-blocking ones are information).
+4. Everything in [`CONTRIBUTING.md`](../CONTRIBUTING.md) "Before you start" passes, and the GitHub Actions run of the release commit is green (the
+   required jobs; the GHC 9.14 canary is information).
 
 ## Haskell package
 
@@ -32,7 +32,7 @@ cd .. && npm pack --dry-run                 # read the file list once
 npm publish --provenance --access public
 ```
 
-The brand mark (`assets/mark`) is deliberately not in the package: the licence does not cover it.
+The brand mark ([`assets/mark`](../assets/mark/)) is deliberately not in the package: the licence does not cover it.
 
 ## Tag
 

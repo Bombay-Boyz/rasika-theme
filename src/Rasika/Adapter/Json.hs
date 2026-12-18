@@ -1,5 +1,5 @@
 -- | W3C-design-tokens-shaped JSON: the interchange format any future adapter (Rust, Swift, Qt, …) reads.
--- Generated from 'canonical', never edited.
+-- Generated from @canonical@, never edited.
 module Rasika.Adapter.Json (domainFiles, themeFile, aliasProblems) where
 
 import Data.List (intercalate, nub)
@@ -16,6 +16,7 @@ val = \case
   VRgb c -> JStr (hex c)
   VRef n -> JStr ("{" ++ dotted n ++ "}")
   VPx n -> JStr (show n ++ "px")
+  VFontSize n -> JStr (show n ++ "px")
   VMs n -> JStr (show n ++ "ms")
   VHundredths n -> JStr (hundredths n)
   VInt n -> JInt n

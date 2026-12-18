@@ -7,22 +7,22 @@ What this project promises to keep, what may change, and what has actually been 
 The Haskell package follows the [PVP](https://pvp.haskell.org/): `A.B.C.D`, where a change in `A.B` may break you. The npm
 package `@bombay-boyz/rasika-theme` uses the **first three components** of the same number (`0.6.0.0` is `0.6.0`; a fourth
 component bump is a documentation or test change that needs no npm release). A script checks they agree
-(`conformance/check-package.mjs`).
+([`conformance/check-package.mjs`](../conformance/check-package.mjs)).
 
 ## What is public
 
 | Surface | Stability |
 |---|---|
-| Module `Rasika` and the `Rasika.Terminal*` modules | **public.** Breaking changes only in `A.B`, listed in `CHANGELOG.md` |
+| Module `Rasika` and the `Rasika.Terminal*` modules | **public.** Breaking changes only in `A.B`, listed in [`CHANGELOG.md`](../CHANGELOG.md) |
 | The generated `--rasika-*` CSS variables and `.rk-*` / `.hs-*` classes | **public** |
 | `dtcg/*.tokens.json` (DTCG 2025.10) | **public**, versioned with the specification; a spec upgrade is a breaking change |
 | `tokens/*.json`, `themes/*.json` | **public** (Rasika's own format) |
 | `Rasika.Core.*`, `Rasika.Adapter.*` | **provisional**: may change in any `A.B` release |
-| `rasika-theme:port`, `rasika-theme-vty` | public, separate packages, versioned on their own |
-| `rasika-theme:generate`, `gen/`, `scripts/`, `smoke/`, `conformance/` | internal tooling |
+| `rasika-theme:port`, [`rasika-theme-vty`](../rasika-theme-vty/) | public, separate packages, versioned on their own |
+| `rasika-theme:generate`, [`gen/`](../gen/), [`scripts/`](../scripts/), [`smoke/`](../smoke/), [`conformance/`](../conformance/) | internal tooling |
 
-`api/rasika-theme.api` is a snapshot of every exported name and type of the main library. CI compares it
-(`scripts/check-api.sh`), so any change to the public surface is a visible diff in review. The snapshot is produced by GHC
+[`api/rasika-theme.api`](../api/rasika-theme.api) is a snapshot of every exported name and type of the main library. CI compares it
+([`scripts/check-api.sh`](../scripts/check-api.sh)), so any change to the public surface is a visible diff in review. The snapshot is produced by GHC
 9.4.7 and is only compared under that compiler.
 
 ## Support matrix: claimed versus measured
@@ -45,7 +45,7 @@ checked. This table is updated when evidence changes, never because time passed.
 
 The contrast audit passes everywhere: there are no waivers (since 0.6.0.0). The light theme's "you are here" marks (caret,
 active-tab marker, rail marker) use `SaffronMark`, `#B7770A`, 3.07:1 on the worst ground, instead of the guide's raw saffron at
-1.56 to 1.89:1; the brand `Saffron` `#F4B03E` is unchanged in both themes (decision D4 in `docs/decisions.md`). The waiver list
+1.56 to 1.89:1; the brand `Saffron` `#F4B03E` is unchanged in both themes (decision D4 in [`docs/decisions.md`](decisions.md)). The waiver list
 is kept, empty and pinned by a test, so any future exception has to be added by name. The audit is a calculation: nobody has
 yet judged the new colour by eye in a real editor.
 

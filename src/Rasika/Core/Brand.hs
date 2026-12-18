@@ -12,7 +12,7 @@
 -- Departures from the guide (decisions C2 and D3, docs/decisions.md). Two kinds, both recorded and both tested:
 --
 -- * 'LineStrong' is ours: the edge of a control whose boundary is what identifies it (WCAG 1.4.11 asks 3:1 for that).
---   The guide's 'Line' stays the decorative hairline.
+--   The guide's @Line@ swatch stays the decorative hairline.
 -- * 'departures' lists every swatch whose value is NOT the guide's, with the guide's value. Each was a text colour the
 --   guide itself sets below AA (4.5:1) on some backdrop; each is the smallest move from the guide's value, along the
 --   line toward black (accents) or toward the body-text colour (comments), that reaches at least 4.55:1 on every
@@ -31,8 +31,11 @@ module Rasika.Core.Brand (Mode (..), Swatch (..), swatch, departures) where
 
 import Rasika.Core.Colour (Rgb (..))
 
+-- | The two themes. The only axis a consumer chooses besides density.
 data Mode = Dark | Light deriving (Eq, Ord, Show, Enum, Bounded)
 
+-- | A named brand colour, the raw material of every meaning. Application code asks for a 'Rasika.Core.Meaning.Meaning'
+-- instead; a swatch is for drawing the brand itself. Each has one value per 'Mode' (see 'swatch').
 data Swatch
   = Ink | Surface | Raised | Line | LineStrong | Text | Muted
   | Violet | Saffron | Cardamom | Chili | Indigo | Lotus

@@ -12,12 +12,22 @@ module Rasika.Terminal.Session (Modes (..), defaultModes, enterBytes, leaveBytes
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as BS
 
-data Modes = Modes { altScreen :: Bool, mouse :: Bool, bracketedPaste :: Bool, focusEvents :: Bool, kittyKeys :: Bool }
+-- | Which terminal modes a program switches on for its session. 'leaveBytes' undoes 'enterBytes' in reverse order and
+-- always restores the cursor and attributes.
+data Modes = Modes
+  { altScreen :: Bool       -- ^ use the alternate screen (the shell's scrollback is untouched)
+  , mouse :: Bool           -- ^ report mouse events
+  , bracketedPaste :: Bool  -- ^ deliver pastes as one event, not as typed keys
+  , focusEvents :: Bool     -- ^ report the terminal gaining and losing focus
+  , kittyKeys :: Bool       -- ^ ask for the kitty keyboard protocol (key releases and unambiguous keys)
+  }
   deriving (Eq, Show)
 
+-- | Every mode on.
 defaultModes :: Modes
 defaultModes = Modes True True True True True
 
+-- | The bytes that switch the selected modes on, in a fixed order.
 enterBytes :: Modes -> ByteString
 enterBytes m = BS.concat $
   ["\ESC[?1049h" | altScreen m] ++ ["\ESC[?7l"] ++ ["\ESC[?1002h\ESC[?1006h" | mouse m]

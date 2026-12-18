@@ -35,10 +35,18 @@ detectOutput isTty env
     clicolorOff = lookup "CLICOLOR" env == Just "0"
     truthy k = maybe False (\v -> not (null v) && v /= "0") (lookup k env)
 
+-- | How many colours the terminal can show, least to most. The ordering is meaningful: @d >= Xterm256@ reads naturally.
 data Depth = NoColour | Ansi16 | Xterm256 | TrueColour deriving (Eq, Ord, Show, Enum, Bounded)
 
-data Caps = Caps { depth :: Depth, curly :: Bool, italics :: Bool } deriving (Eq, Show)
+-- | What a terminal can display.
+data Caps = Caps
+  { depth :: Depth    -- ^ colour depth
+  , curly :: Bool     -- ^ curly underlines (otherwise straight)
+  , italics :: Bool   -- ^ italic text
+  } deriving (Eq, Show)
 
+-- | Capabilities from an environment (@COLORTERM@, @TERM@, @NO_COLOR@, …), as a pure function of the variables passed in.
+-- It does not look at the output stream: see @detectOutput@ for the pipe and terminal rules.
 detect :: [(String, String)] -> Caps
 detect env = Caps colour curliness (term `notElem` ["linux", "dumb"])
   where

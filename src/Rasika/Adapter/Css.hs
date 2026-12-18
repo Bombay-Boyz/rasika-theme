@@ -1,5 +1,5 @@
 -- | CSS custom properties plus a generated component layer. Both are RENDERINGS of the canon:
--- tokens come from 'canonical'; component rules come from 'visual'. Nothing here decides a colour.
+-- tokens come from @canonical@; component rules come from 'visual'. Nothing here decides a colour.
 --
 -- Dark is the default (architecture doc, decision 4). An OS-following page is opt-in: @data-theme="auto"@.
 --
@@ -20,11 +20,19 @@ import Rasika.Core.Syntax (Syntax, syntaxStyle)
 import Rasika.Core.Token
 import Rasika.Core.Typography (FontFile (..), Role (..), familyName, fontFiles, fontPath, unicodeRange, weightValue)
 
+-- | @n@ px as rem against the 16px reference root, exactly: sixteenths have a finite decimal expansion, so this is integer
+-- arithmetic (14 -> @0.875rem@, 13 -> @0.8125rem@, 56 -> @3.5rem@) and never a rounded 'Double'.
+remText :: Int -> String
+remText n = show whole ++ (if null frac then "" else '.' : frac) ++ "rem"
+  where (whole, r) = (n * 625) `divMod` 10000
+        frac = reverse (dropWhile (== '0') (reverse (let t = show r in replicate (4 - length t) '0' ++ t)))
+
 val :: Mode -> Val -> String
 val m v = case forMode m v of
   VRgb c -> hex c
   VRef n -> "var(" ++ cssVar n ++ ")"
   VPx n -> show n ++ "px"
+  VFontSize n -> remText n
   VMs n -> show n ++ "ms"
   VHundredths n -> hundredths n
   VInt n -> show n
@@ -126,7 +134,8 @@ typeClass r = [".rk-type-" ++ slug r ++ " {"] ++ map ("  " ++) (typeDecls r ++ [
 
 baseRules :: String
 baseRules = unlines
-  [ "html { background: " ++ groundVar Floor ++ "; color: " ++ sem "foreground" ++ "; " ++ unwords (typeDecls Body) ++ " }"
+  [ "html { background: " ++ groundVar Floor ++ "; color: " ++ sem "foreground" ++ "; }"
+  , "body { " ++ unwords (typeDecls Body) ++ " }"
   , "a { color: " ++ sem "link" ++ "; }"
   , ":focus-visible { outline: var(--rasika-focus-ring-width) solid " ++ sem "focus" ++ "; outline-offset: var(--rasika-focus-ring-offset); }"
   , "::selection { background: var(--rasika-editor-selection); }"

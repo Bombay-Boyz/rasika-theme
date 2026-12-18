@@ -9,7 +9,7 @@
 -- > Rasika            DTCG
 -- > VRgb / VByMode    color        {colorSpace: "srgb", components: [r, g, b] in [0,1], hex}, resolved for the file's mode
 -- > VRef              the alias {a.b}, with the resolved $type stated
--- > VPx               dimension    {value, unit: "px"}
+-- > VPx, VFontSize   dimension    {value, unit: "px"}   (CSS renders VFontSize as rem; tokens stay px)
 -- > VMs               duration     {value, unit: "ms"}
 -- > VHundredths, VInt number
 -- > VWeight           fontWeight
@@ -66,6 +66,7 @@ direct = \case
   VByMode _ _ -> Nothing                       -- resolved by 'forMode' before this is called
   VRef _ -> Nothing
   VPx n -> Just (Typed "dimension" (JObj [("value", JInt n), ("unit", JStr "px")]))
+  VFontSize n -> Just (Typed "dimension" (JObj [("value", JInt n), ("unit", JStr "px")]))
   VMs n -> Just (Typed "duration" (JObj [("value", JInt n), ("unit", JStr "ms")]))
   VHundredths n -> Just (Typed "number" (JNum (fixed 2 n)))
   VInt n -> Just (Typed "number" (JInt n))

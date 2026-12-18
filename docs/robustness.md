@@ -60,8 +60,8 @@ every pair legible; each is enforced by a test that fails without it:
 3. A state that changes the fill also states the text colour, so two states that apply together cannot leave one state's fill
    under the other's text.
 
-Tested by computation (`test/CascadeSpec.hs`: the cascade resolved for every component under every state combination) and
-in an engine (`smoke/states.mjs`: real mouse hover and press, checking contrast of what the browser computes). Run
+Tested by computation ([`test/CascadeSpec.hs`](../test/CascadeSpec.hs): the cascade resolved for every component under every state combination) and
+in an engine ([`smoke/states.mjs`](../smoke/states.mjs): real mouse hover and press, checking contrast of what the browser computes). Run
 `BROWSER=firefox node states.mjs` to test another engine.
 
 ## The generator
@@ -72,26 +72,26 @@ unique temporary name and renames it into place after a backup; if any replaceme
 and anything that could not be restored is named, so a failure never silently leaves a mix (no ordinary filesystem offers a
 multi-file atomic rename, so the rollback is best effort, and there is no `fsync`). Unchanged files are not touched, concurrent
 runs are serialised by a lock the operating system releases on exit, and obsolete generated files are reported and removed.
-`gen/Rasika/Generate.hs` states the guarantee exactly and `test/GenerateSpec.hs` injects every failure. `Json.themeFile` is total;
-`aliasProblems` reports dangling and cyclic aliases and the build refuses to generate from one. `scripts/test-generate.sh`
+[`gen/Rasika/Generate.hs`](../gen/Rasika/Generate.hs) states the guarantee exactly and [`test/GenerateSpec.hs`](../test/GenerateSpec.hs) injects every failure. `Json.themeFile` is total;
+`aliasProblems` reports dangling and cyclic aliases and the build refuses to generate from one. [`scripts/test-generate.sh`](../scripts/test-generate.sh)
 tests the failure paths in both modes.
 
 ## Verification status
 
-What was run, on what, and what was not. Dated 2026-11-27, at 0.5.1.0.
+What was run, on what, and what was not. Dated 2026-11-27, at 0.5.1.0; the Compilers, Generated CSS, Contrast and CI rows were updated for 0.6.0.0 on 2026-12-06.
 
 | Area | Verified | Not exercised |
 |---|---|---|
-| Compilers | GHC 9.4.7 (the pinned version) and GHC 9.14.1: build with `-Werror`, both test suites | GHC 9.6 to 9.12 (a non-blocking CI job measures them); macOS; Windows (the POSIX-only parts are `buildable: False` there) |
+| Compilers | GHC 9.4.7 (the pinned version): build with `-Werror`, both test suites; GHC 9.6, 9.8, 9.10 and 9.12: build and tests pass in CI (warnings tolerated; required jobs); GHC 9.14.1 was verified at 0.5.1.0 | GHC 9.14 at 0.6.0.0 (a non-blocking canary); macOS; Windows (the POSIX-only parts are `buildable: False` there) |
 | Parser, frame, presenter, port | the Haskell test suites, including the stress properties above; the port over a real pty | terminals other than kitty |
 | Real terminal | kitty with the keyboard protocol active (flags 1 and 2): ordinary keys arrive as `Press` then `Release`; focus events; keystroke-to-frame about 1.5 ms median | **Keypad keys.** The parser is tested with private-use codes across the block, including the keypad range, but no keypad key was pressed on real hardware (the keys tried sent ordinary codes), so what kitty sends for them under these flags is unobserved. Other terminals' behaviour is unobserved. |
-| Generated CSS | the cascade by computation; Chromium 156 and 158 and Firefox, with real mouse input (the browser state test: all 64 checks in each) | **Safari / WebKit**; touch input |
+| Generated CSS | the cascade by computation; Chromium 156 and 158 and Firefox, with real mouse input (the browser state test: all 64 checks in each); at 0.6.0.0 the gallery smoke and state tests run in CI in Chromium, Firefox and WebKit, and a phone-width touch test passes | real iOS Safari, real touch hardware, screen readers, and how forced-colour mode renders (the block parses; nobody has seen it) |
 | Contrast | the WCAG audit at 24 bits, with no waivers (decision D4) | **Sixteen colours:** the slots are the user's terminal palette, which no library can audit (ANSI 8 can be nearly invisible in some popular schemes). `enter` / `withTheme` set the sixteen slots where the terminal honours OSC 4. |
-| CI | the full workflow is green on GitHub Actions (build, both test suites, hlint, the browser tests, the source-distribution round trip), and the gallery deploys to Pages | the non-blocking compiler-compatibility jobs measure other GHC versions; the Actions page, not this table, is the record of their current state |
+| CI | the full workflow is green on GitHub Actions at 0.6.0.0 (28 checks on PR #7), and the gallery deploys to Pages (one transient GitHub-side failure at "Found 0 artifact(s)", then green) | the GHC 9.14 canary (non-blocking); the Actions page, not this table, is the record of current state |
 | Tests that prove themselves | the CSS cascade test and the browser state test were run against the **original** stylesheet and fail there (34 of 64 browser checks) | a mutation-testing harness: the older changelog entries that say "mutation-tested" describe manual checks, not a tool in this repository |
 
 ## Not guaranteed
 
-The API surface under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release (see `README.md`). `tokens/*.json` follows the shape of the W3C design-tokens format but carries a `$provenance` key,
+The API surface under `Rasika.Core.*` and `Rasika.Adapter.*` may change in a minor release (see [`README.md`](../README.md)). `tokens/*.json` follows the shape of the W3C design-tokens format but carries a `$provenance` key,
 per-mode objects and no `$type`, so it is not strict DTCG (the conformance suite checks that a strict validator rejects it).
-For strict DTCG 2025.10 use `dtcg/*.tokens.json` (`docs/dtcg.md`).
+For strict DTCG 2025.10 use `dtcg/*.tokens.json` ([`docs/dtcg.md`](dtcg.md)).

@@ -96,31 +96,31 @@
   --rasika-type-family-jet-brains-mono: "JetBrains Mono", ui-monospace, monospace;
   --rasika-type-display-family: var(--rasika-type-family-fraunces);
   --rasika-type-display-weight: 600;
-  --rasika-type-display-size: 56px;
+  --rasika-type-display-size: 3.5rem;
   --rasika-type-display-leading: 1.05;
   --rasika-type-heading-family: var(--rasika-type-family-fraunces);
   --rasika-type-heading-weight: 600;
-  --rasika-type-heading-size: 32px;
+  --rasika-type-heading-size: 2rem;
   --rasika-type-heading-leading: 1.15;
   --rasika-type-title-family: var(--rasika-type-family-figtree);
   --rasika-type-title-weight: 600;
-  --rasika-type-title-size: 18px;
+  --rasika-type-title-size: 1.125rem;
   --rasika-type-title-leading: 1.30;
   --rasika-type-body-family: var(--rasika-type-family-figtree);
   --rasika-type-body-weight: 400;
-  --rasika-type-body-size: 14px;
+  --rasika-type-body-size: 0.875rem;
   --rasika-type-body-leading: 1.50;
   --rasika-type-label-family: var(--rasika-type-family-figtree);
   --rasika-type-label-weight: 500;
-  --rasika-type-label-size: 14px;
+  --rasika-type-label-size: 0.875rem;
   --rasika-type-label-leading: 1.30;
   --rasika-type-caption-family: var(--rasika-type-family-figtree);
   --rasika-type-caption-weight: 400;
-  --rasika-type-caption-size: 12px;
+  --rasika-type-caption-size: 0.75rem;
   --rasika-type-caption-leading: 1.50;
   --rasika-type-code-family: var(--rasika-type-family-jet-brains-mono);
   --rasika-type-code-weight: 400;
-  --rasika-type-code-size: 13px;
+  --rasika-type-code-size: 0.8125rem;
   --rasika-type-code-leading: 1.75;
   --rasika-type-code-ligatures: on;
   --rasika-space-1: 4px;
@@ -461,7 +461,8 @@
   [data-state="disabled"], :where([class^="rk-"], [class*=" rk-"]):disabled, [aria-disabled="true"] { color: GrayText; border-color: GrayText; border-style: dotted; }
 }
 
-html { background: var(--rasika-semantic-canvas); color: var(--rasika-semantic-foreground); font-family: var(--rasika-type-body-family); font-size: var(--rasika-type-body-size); font-weight: var(--rasika-type-body-weight); line-height: var(--rasika-type-body-leading); }
+html { background: var(--rasika-semantic-canvas); color: var(--rasika-semantic-foreground); }
+body { font-family: var(--rasika-type-body-family); font-size: var(--rasika-type-body-size); font-weight: var(--rasika-type-body-weight); line-height: var(--rasika-type-body-leading); }
 a { color: var(--rasika-semantic-link); }
 :focus-visible { outline: var(--rasika-focus-ring-width) solid var(--rasika-semantic-focus); outline-offset: var(--rasika-focus-ring-offset); }
 ::selection { background: var(--rasika-editor-selection); }

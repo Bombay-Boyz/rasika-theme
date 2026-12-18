@@ -17,8 +17,15 @@ import Rasika.Terminal.Diff (diffFrame, encode)
 import Rasika.Terminal.Frame (Frame, blankFrame, frameCols, frameHeight)
 import Rasika.Terminal.Input.Encode (encodeUtf8)
 
-data Presenter = Presenter { lastFrame :: Maybe Frame, pen :: Attr, lastCursor :: Maybe (Maybe (Int, Int)) }
+-- | What the presenter remembers so that each draw sends only the difference: the last frame shown, the attributes
+-- the terminal is currently set to, and the last cursor position it was given.
+data Presenter = Presenter
+  { lastFrame :: Maybe Frame                  -- ^ the frame on screen, if one has been drawn
+  , pen :: Attr                               -- ^ the attributes the terminal is currently in
+  , lastCursor :: Maybe (Maybe (Int, Int))    -- ^ the last cursor request: never given, hidden, or placed
+  }
 
+-- | Nothing drawn yet, so the first draw paints everything.
 initialPresenter :: Presenter
 initialPresenter = Presenter Nothing plain Nothing
 
