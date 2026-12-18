@@ -70,7 +70,7 @@ architectureSpec = describe "architecture (docs/architecture.md, 'Module layerin
         reach seen [] = seen
         reach seen (x : xs) | x `elem` seen = reach seen xs
                             | otherwise = reach (x : seen) (succs x ++ xs)
-    [m | (m, _) <- srcs, m `elem` concatMap (reach [] . succs) [m]] `shouldBe` []
+    [m | (m, _) <- srcs, m `elem` (reach [] . succs) m] `shouldBe` []
   it "the Core layer is pure: no System, IORef or concurrency imports (the one data-file lookup, Core.Mark, is the sole IO)" $ do
     let impure l = any (`isPrefixOf` l) ["import System.", "import qualified System.", "import Data.IORef", "import Control.Concurrent", "import GHC.IO"]
         offenders = sort [m | (m, s) <- srcs, layerOf m == Core, any (impure . dropWhile isSpace) (lines s)]
