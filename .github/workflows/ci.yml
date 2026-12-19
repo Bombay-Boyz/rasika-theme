@@ -168,3 +168,24 @@ jobs:
         run: |
           cabal build all --allow-newer --ghc-options=-Wwarn
           cabal test all --allow-newer --ghc-options=-Wwarn
+  macos:
+    # The same build and the portable checks on macOS, whose userland is BSD: sed, stat, touch and shasum differ from GNU, and the
+    # author's Mac found script portability bugs that Linux CI could not. Non-blocking until seen green (the same rule as every
+    # other new job); promote it by removing `continue-on-error`.
+    runs-on: macos-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with: { ghc-version: '9.4.7', cabal-version: '3.12.1.0' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: conformance/package-lock.json }
+      - run: cabal build all --enable-tests
+      - run: cabal test all
+      - run: cabal run rasika-generate -- --check
+      - run: scripts/test-generate.sh "$(cabal list-bin rasika-generate)"
+      - run: scripts/test-website-server.sh
+      - run: scripts/check-style.sh
+      - run: scripts/check-landing.sh
+      - run: npm ci && npm test
+        working-directory: conformance

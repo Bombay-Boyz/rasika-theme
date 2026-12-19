@@ -70,6 +70,16 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 - `docs/robustness.md`, the README and `docs/releasing.md` no longer describe the Firefox, WebKit, touch and GHC 9.6 to 9.12
   jobs as non-blocking.
 
+### Fixed (found on a Mac)
+
+- `scripts/test-generate.sh` and `scripts/check-landing.sh` used GNU-only `sed -i`, `0,/re/` addresses, `touch -d`, `stat -c` and
+  `sha256sum`; they now work with both GNU and BSD tools (macOS). The generator itself was not at fault.
+- `conformance/check-package.mjs` accepts either shape of `npm pack --json` output and, if it is neither, reports what it got and
+  which npm printed it.
+- The conformance tooling is updated (ajv 8.20.0, Style Dictionary 5.8.1): `npm audit` reports 0 vulnerabilities (it was 3
+  moderate advisories, in test-only tooling that is never published), and Dependabot now watches `conformance/` too.
+- CI gains a non-blocking `macos` job running the build and the portable checks.
+
 ### Also in this release (previously unreleased)
 
 These were non-breaking additions made before the changes above.

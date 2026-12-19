@@ -61,11 +61,11 @@ Haskell generator, so it is also a worked example.
 [`conformance/schemas/`](../conformance/schemas/), with the upstream commit and licence recorded there), checks the rules a schema cannot express
 (aliases resolve to a token of the same type, no cycles, every token has a type, names contain no `.`, `{` or `}`), compares every
 colour and dimension with `tokens/*.json`, and confirms the validator rejects deliberately broken copies. A second check ([`conformance/style-dictionary.mjs`](../conformance/style-dictionary.mjs)) feeds both files to
-**Style Dictionary 5.8.0** in strict mode (every warning an error) and confirms that its resolved output agrees with our own
+**Style Dictionary 5.8.1** in strict mode (every warning an error) and confirms that its resolved output agrees with our own
 consumer: every token read, aliases resolved, every colour the same hex, dimensions as CSS units.
 
 ## Not covered
 
-Only one third-party DTCG tool has been run against these files: Style Dictionary 5.8.0. Others (Tokens Studio, Figma imports and
+Only one third-party DTCG tool has been run against these files: Style Dictionary 5.8.1. Others (Tokens Studio, Figma imports and
 so on) have not. Composite types (`typography`, `shadow`, `border`) are not emitted. The 2025.10 Resolver
 specification (which would tie the two mode files into one theme with a modifier) is not implemented.

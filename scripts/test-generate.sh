@@ -67,11 +67,17 @@ expect_write() {
 }
 
 tpl=examples/website/index.template.html
+# Portable in-place edits. BSD sed (macOS) has no `sed -i 'script' file` (it wants a backup suffix) and no GNU `0,/re/` address, so these
+# use sed without -i and awk with plain-string matching, through a temporary file; likewise `stat` and `touch` differ.
+crlf() { sed "s/\$/$(printf '\r')/" "$1" > "$1.new" && mv "$1.new" "$1"; }
+cut_first() { awk -v m="$2" '!d && (i = index($0, m)) { $0 = substr($0, 1, i - 1) substr($0, i + length(m)); d = 1 } { print }' "$1" > "$1.new" && mv "$1.new" "$1"; }
+swap_first() { awk -v m="$2" -v r="$3" '!d && (i = index($0, m)) { $0 = substr($0, 1, i - 1) r substr($0, i + length(m)); d = 1 } { print }' "$1" > "$1.new" && mv "$1.new" "$1"; }
+mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1"; }
 fresh; printf '\377\376' >> "$tmp/t/$tpl";                               expect_write "write: invalid UTF-8 template is refused, nothing truncated" nz '^cannot read examples/website/index\.template\.html: '
-fresh; sed -i 's/$/\r/' "$tmp/t/$tpl";                                   expect_write "write: CRLF template renders like an LF one" 0 ''
-fresh; sed -i 's/$/\r/' "$tmp/t/$tpl";                                   expect "check: CRLF template matches the committed output" 0 ''
-fresh; sed -i '0,/<!--@colours-->/s///' "$tmp/t/$tpl";                   expect_write "write: a missing marker is refused" nz 'marker missing from the template'
-fresh; sed -i '0,/<!--@colours-->/s//<!--@colors-->/' "$tmp/t/$tpl";    expect "check: a misspelt marker is refused" nz 'unknown marker'
+fresh; crlf "$tmp/t/$tpl";                                               expect_write "write: CRLF template renders like an LF one" 0 ''
+fresh; crlf "$tmp/t/$tpl";                                               expect "check: CRLF template matches the committed output" 0 ''
+fresh; cut_first "$tmp/t/$tpl" '<!--@colours-->';                        expect_write "write: a missing marker is refused" nz 'marker missing from the template'
+fresh; swap_first "$tmp/t/$tpl" '<!--@colours-->' '<!--@colors-->';      expect "check: a misspelt marker is refused" nz 'unknown marker'
 fresh;                                                                   expect_write "write: a pristine tree regenerates identically" 0 '^generated$'
 
 
@@ -89,9 +95,10 @@ mode=$(stat -c %a "$tmp/t/css/rasika.css" 2>/dev/null || stat -f %Lp "$tmp/t/css
 [ "$mode" = 640 ] && echo "ok    write: a rewritten file keeps its permissions" || { echo "FAIL  write: mode became $mode, wanted 640"; failures=$((failures + 1)); }
 
 # --- unchanged files are not rewritten ------------------------------------------------------------------------------------
-fresh; touch -d '2001-01-01 00:00:00' "$tmp/t/css/rasika.css"
+fresh; touch -t 200101010000 "$tmp/t/css/rasika.css"
+m0=$(mtime "$tmp/t/css/rasika.css")
 (cd "$tmp/t" && "$gen" >/dev/null 2>&1)
-[ "$(stat -c %Y "$tmp/t/css/rasika.css" 2>/dev/null)" = 978307200 ] && echo "ok    write: an unchanged file keeps its modification time" || { echo "FAIL  write: an unchanged file was rewritten"; failures=$((failures + 1)); }
+[ "$(mtime "$tmp/t/css/rasika.css")" = "$m0" ] && echo "ok    write: an unchanged file keeps its modification time" || { echo "FAIL  write: an unchanged file was rewritten"; failures=$((failures + 1)); }
 
 # --- concurrency: several generators at once against a damaged tree ---------------------------------------------------------
 fresh; echo drift >> "$tmp/t/css/rasika.css"; echo drift >> "$tmp/t/tokens/color.json"; rm "$tmp/t/themes/dark.json"

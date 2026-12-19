@@ -11,5 +11,5 @@ for f in $(grep -o 'url("fonts/[^"]*")' index.html | sed 's/url("//; s/")//' | s
   [ -f "$f" ] || { echo "missing: $f" >&2; missing=1; }
 done
 [ "$missing" = 0 ] || exit 1
-(cd fonts && sha256sum -c --quiet SHA256SUMS)
+if command -v sha256sum >/dev/null 2>&1; then (cd fonts && sha256sum -c --quiet SHA256SUMS); else (cd fonts && shasum -a 256 -c SHA256SUMS >/dev/null); fi   # macOS has shasum, not sha256sum
 echo "landing page is self-contained"
