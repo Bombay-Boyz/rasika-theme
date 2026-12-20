@@ -103,7 +103,7 @@ change in a minor release. [`api/rasika-theme.api`](api/rasika-theme.api) snapsh
 
 `-Werror` is on in `cabal.project` and CI but off for consumers (a future GHC's new warnings must not break them).
 CI pins GHC 9.4.7 and runs hlint, shellcheck, the vty adapter, the browser tests of the gallery in Chromium, Firefox and WebKit (that it loads, and
-that every state resolves legibly), DTCG and npm conformance, a clean-room consumer and a source-distribution round trip, a phone-width touch test and GHC 9.6 to 9.12; a GHC 9.14 canary is the only non-blocking job. The mark (`assets/mark/rasika-mark.png`) is used unmodified: minimum
+that every state resolves legibly), DTCG and npm conformance, a clean-room consumer and a source-distribution round trip, a phone-width touch test, GHC 9.6 to 9.12 and macOS; a GHC 9.14 canary is the only non-blocking job. The mark (`assets/mark/rasika-mark.png`) is used unmodified: minimum
 20px (lockup 24px), clear space 25% of its width; `Rasika.Core.Mark.installedAsset` locates it after installation.
 
 MIT licence. Fonts: SIL OFL 1.1 ([`assets/fonts`](assets/fonts/)).

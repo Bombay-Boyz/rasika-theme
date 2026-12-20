@@ -170,10 +170,9 @@ jobs:
           cabal test all --allow-newer --ghc-options=-Wwarn
   macos:
     # The same build and the portable checks on macOS, whose userland is BSD: sed, stat, touch and shasum differ from GNU, and the
-    # author's Mac found script portability bugs that Linux CI could not. Non-blocking until seen green (the same rule as every
-    # other new job); promote it by removing `continue-on-error`.
+    # author's Mac found script portability bugs that Linux CI could not. Required: it was seen green (run 50614878677) before it
+    # was promoted, the same rule as every other new job.
     runs-on: macos-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: haskell-actions/setup@v2
