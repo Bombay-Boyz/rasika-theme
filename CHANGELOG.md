@@ -74,8 +74,9 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
 
 - `scripts/test-generate.sh` and `scripts/check-landing.sh` used GNU-only `sed -i`, `0,/re/` addresses, `touch -d`, `stat -c` and
   `sha256sum`; they now work with both GNU and BSD tools (macOS). The generator itself was not at fault.
-- `conformance/check-package.mjs` accepts either shape of `npm pack --json` output and, if it is neither, reports what it got and
-  which npm printed it.
+- `conformance/check-package.mjs` crashed on npm 12, whose `npm pack --json` prints an object keyed by the package name where npm 10
+  and 11 print a one-element array. It now accepts both and, if the output is neither, reports what it got and which npm printed it.
+  The whole check passes under npm 12.2.3 with Node 24 (and under npm 10 with Node 22, which CI runs).
 - The conformance tooling is updated (ajv 8.20.0, Style Dictionary 5.8.1): `npm audit` reports 0 vulnerabilities (it was 3
   moderate advisories, in test-only tooling that is never published), and Dependabot now watches `conformance/` too.
 - CI gains a non-blocking `macos` job running the build and the portable checks.
