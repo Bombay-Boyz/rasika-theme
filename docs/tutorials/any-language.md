@@ -50,6 +50,6 @@ parsing the files, resolving aliases and checking types; port it if you want a c
 
 ## Not verified
 
-Style Dictionary 5.8.0 reads these files in strict mode and agrees with our own consumer ([`conformance/style-dictionary.mjs`](../../conformance/style-dictionary.mjs)).
+Style Dictionary 5.8.1 reads these files in strict mode and agrees with our own consumer ([`conformance/style-dictionary.mjs`](../../conformance/style-dictionary.mjs)).
 Other tools (Tokens Studio, Figma imports and so on) have not been tried. If one rejects the files, that is a bug in this
 repository: please report it with the tool and version.

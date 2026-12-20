@@ -19,7 +19,19 @@ check('the npm version is the first three components of the Cabal version', () =
   assert.equal(pkg.version, cabal.split('.').slice(0, 3).join('.'));
 });
 
-const packed = JSON.parse(run('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], root))[0];
+// `npm pack --json` has printed a one-element array in every npm we tried; accept an object too, and when the output is not what we
+// expect say exactly what it was (and which npm) instead of crashing on `undefined`.
+const npmVersion = run('npm', ['--version'], root).trim();
+const packJson = (args, cwd = root) => {
+  const raw = run('npm', ['pack', '--json', '--ignore-scripts', ...args], cwd);
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch { throw new Error(`npm ${npmVersion}: "npm pack --json" did not print JSON; first 300 characters: ${JSON.stringify(raw.slice(0, 300))}`); }
+  const entry = Array.isArray(parsed) ? parsed[0] : parsed;
+  if (!entry) throw new Error(`npm ${npmVersion}: "npm pack --json" printed no package entry: ${JSON.stringify(raw.slice(0, 300))}`);
+  return entry;
+};
+const packed = packJson(['--dry-run']);
+if (!Array.isArray(packed.files)) throw new Error(`npm ${npmVersion}: the pack entry has no file list; its keys are ${Object.keys(packed)}`);
 const files = packed.files.map((f) => f.path);
 const has = (p) => files.includes(p);
 check('the package ships the CSS, both DTCG files, the Rasika JSON, the fonts with their licences, the icons and the licence', () => {
@@ -41,8 +53,7 @@ check(`the package is small (${packed.size} bytes packed)`, () => assert.ok(pack
 // A real consumer: install the tarball into a scratch project and build it with Vite.
 check('a Vite project that imports the package CSS builds, and emits the fonts it references', () => {
   const work = mkdtempSync(path.join(tmpdir(), 'rasika-vite-'));
-  const tgz = run('npm', ['pack', '--json', '--ignore-scripts', '--pack-destination', work], root);
-  const tarball = path.join(work, JSON.parse(tgz)[0].filename);
+  const tarball = path.join(work, packJson(['--pack-destination', work]).filename);
   const app = path.join(work, 'app');
   mkdirSync(app);
   writeFileSync(path.join(app, 'package.json'), JSON.stringify({ name: 'consumer', private: true, type: 'module' }));
@@ -59,7 +70,7 @@ check('a Vite project that imports the package CSS builds, and emits the fonts i
 });
 check('the exports map resolves the documented subpaths and refuses undocumented ones', () => {
   const work = mkdtempSync(path.join(tmpdir(), 'rasika-exports-'));
-  const tgz = JSON.parse(run('npm', ['pack', '--json', '--ignore-scripts', '--pack-destination', work], root))[0].filename;
+  const tgz = packJson(['--pack-destination', work]).filename;
   writeFileSync(path.join(work, 'package.json'), JSON.stringify({ name: 'c2', private: true, type: 'module' }));
   run('npm', ['install', '--no-audit', '--no-fund', '--silent', path.join(work, tgz)], work);
   writeFileSync(path.join(work, 't.mjs'), `import { createRequire } from 'node:module';
