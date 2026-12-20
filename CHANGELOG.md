@@ -79,7 +79,7 @@ This project follows the PVP. The public surface is `Rasika`, the generated `--r
   The whole check passes under npm 12.2.3 with Node 24 (and under npm 10 with Node 22, which CI runs).
 - The conformance tooling is updated (ajv 8.20.0, Style Dictionary 5.8.1): `npm audit` reports 0 vulnerabilities (it was 3
   moderate advisories, in test-only tooling that is never published), and Dependabot now watches `conformance/` too.
-- CI gains a non-blocking `macos` job running the build and the portable checks.
+- CI gains a `macos` job running the build and the portable checks. It was seen green and is now required.
 
 ### Also in this release (previously unreleased)
 
