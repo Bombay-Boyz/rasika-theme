@@ -19,14 +19,15 @@ check('the npm version is the first three components of the Cabal version', () =
   assert.equal(pkg.version, cabal.split('.').slice(0, 3).join('.'));
 });
 
-// `npm pack --json` has printed a one-element array in every npm we tried; accept an object too, and when the output is not what we
-// expect say exactly what it was (and which npm) instead of crashing on `undefined`.
+// `npm pack --json` prints a one-element ARRAY in npm 10 and 11, and an OBJECT keyed by the package name in npm 12 (found on a Mac with
+// npm 12.2.3); both carry the same entry. Accept either, and when the output is neither say exactly what it was (and which npm) instead
+// of crashing on `undefined`.
 const npmVersion = run('npm', ['--version'], root).trim();
 const packJson = (args, cwd = root) => {
   const raw = run('npm', ['pack', '--json', '--ignore-scripts', ...args], cwd);
   let parsed;
   try { parsed = JSON.parse(raw); } catch { throw new Error(`npm ${npmVersion}: "npm pack --json" did not print JSON; first 300 characters: ${JSON.stringify(raw.slice(0, 300))}`); }
-  const entry = Array.isArray(parsed) ? parsed[0] : parsed;
+  const entry = Array.isArray(parsed) ? parsed[0] : ('files' in parsed || 'filename' in parsed ? parsed : Object.values(parsed)[0]);
   if (!entry) throw new Error(`npm ${npmVersion}: "npm pack --json" printed no package entry: ${JSON.stringify(raw.slice(0, 300))}`);
   return entry;
 };

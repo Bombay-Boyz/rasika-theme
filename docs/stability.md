@@ -36,7 +36,7 @@ checked. This table is updated when evidence changes, never because time passed.
 | OS | Linux (Ubuntu 24.04) | macOS; Windows (the POSIX port is `buildable: False` there) |
 | Vty adapter | vty 5.38: build and tests | vty 6 (opt-in flag `vty6`, never compiled) |
 | DTCG export | specification 2025.10 JSON Schema; own consumer; Style Dictionary 5.8.1 in strict mode (CI) | other DTCG tools (Tokens Studio, Figma) |
-| npm package | `npm pack` contents; install of the tarball into a scratch project; a Vite 6 production build; the exports map | an actual publish; bundlers other than Vite; Node versions other than 22 |
+| npm package | `npm pack` contents; install of the tarball into a scratch project; a Vite 6 production build; the exports map. CI runs Node 22 with npm 10; the same check was also run under Node 24 with npm 12.2.3 | an actual publish; bundlers other than Vite; other Node and npm versions |
 | Browsers | Chromium, Firefox and WebKit run the gallery smoke tests in CI, and a phone-width touch test passes (all green on PR #7; required jobs) | real devices, other browser versions, assistive technology |
 | Forced colours (Windows High Contrast) | the stylesheet parses | how it renders: no forced-colour browser was available |
 | GitHub Actions | full run of this tree green on PR #7 (28 checks) | the deployed gallery has not been inspected by the author. The Pages deploy from the staged site failed once at GitHub's deploy step ("Found 0 artifact(s)" although the upload step reported success) and succeeded on the next run |
