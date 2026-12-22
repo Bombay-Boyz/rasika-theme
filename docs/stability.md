@@ -33,7 +33,7 @@ checked. This table is updated when evidence changes, never because time passed.
 | Area | Verified (2026-12-01, 0.6.0.0) | Not verified |
 |---|---|---|
 | GHC | 9.4.7: build with `-Werror`, both test suites, hlint, `cabal check`, source-archive round trip, clean-room consumer. 9.6, 9.8, 9.10 and 9.12: build and test pass in CI with warnings tolerated (PR #7; required jobs) | 9.14 (non-blocking canary); `-Werror` cleanliness on anything but 9.4.7; the `base` upper bound is `<5` for convenience, not a tested claim; `tested-with` still lists only 9.4.7 |
-| OS | Linux (Ubuntu 24.04). macOS: a required CI job on GitHub's macOS runner (build, tests, generated-file drift, the generator and server scripts, style, landing page, conformance), and a local run on a Mac (macOS Tahoe, Apple silicon) of the build, the tests and the conformance suite | Windows (the POSIX port is `buildable: False` there). On macOS, nobody has yet looked at the gallery or the terminal demo by eye |
+| OS | Linux (Ubuntu 24.04). macOS: a required CI job on GitHub's macOS runner (build, tests, generated-file drift, the generator and server scripts, style, landing page, conformance), and a local run on a Mac (macOS Tahoe, Apple silicon) of the build, the tests and the conformance suite. The maintainer also looked at the gallery and the terminal demo on that Mac and judged both right (an informal check: no screenshots, and which browsers and terminals were used was not recorded) | Windows (the POSIX port is `buildable: False` there) |
 | Vty adapter | vty 5.38: build and tests | vty 6 (opt-in flag `vty6`, never compiled) |
 | DTCG export | specification 2025.10 JSON Schema; own consumer; Style Dictionary 5.8.1 in strict mode (CI) | other DTCG tools (Tokens Studio, Figma) |
 | npm package | `npm pack` contents; install of the tarball into a scratch project; a Vite 6 production build; the exports map. CI runs Node 22 with npm 10; the same check was also run under Node 24 with npm 12.2.3 | an actual publish; bundlers other than Vite; other Node and npm versions |
@@ -61,8 +61,8 @@ not measured.
 - **Visual correctness is computed and browser-asserted, not reviewed by eye in CI.** Contrast is audited by calculation, layout and
   state rules by automated checks in three engines; there is no screenshot-comparison suite, and forced-colour rendering and
   screen readers have not been observed.
-- **Platforms:** Linux and macOS are built, tested and script-checked (macOS in CI and on a Mac). Windows is untested. On macOS the gallery
-  and the terminal demo have not been inspected by eye.
+- **Platforms:** Linux and macOS are built, tested and script-checked (macOS in CI and on a Mac), and the gallery and the terminal demo
+  were looked at on a Mac and judged right (informally; nothing was recorded about which browsers or terminals). Windows is untested.
 - **The original design documents are partly superseded** (see the banner of [`docs/architecture.md`](architecture.md)); the
   generated documents under `docs/generated/` and `docs/decisions.md` win where they differ.
 - **Last full review:** 2026-12-18 (engineering, code, architecture, documentation, UI); its findings are fixed in 0.6.0.0
