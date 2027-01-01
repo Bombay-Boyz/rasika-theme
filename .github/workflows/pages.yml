@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Assemble site (the same staging the local server uses; keeps the gallery's relative paths intact)
         run: scripts/stage-site.sh _site
       - uses: actions/configure-pages@v5
